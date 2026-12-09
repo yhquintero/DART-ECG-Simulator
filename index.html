@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DART Sim Pro — Simulador ECG Offline</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- ===== TOP BAR ===== -->
+  <header id="topbar">
+    <button class="tbtn icon-only" id="btnSettings" title="Settings">⚙️</button>
+    <div id="clock">00:00:00</div>
+    <button class="tbtn" id="btnPrev"><span class="ticon">⏮</span><small>Previous</small></button>
+    <button class="tbtn" id="btnNext"><span class="ticon">⏭</span><small>Next</small></button>
+    <button class="tbtn" id="btnManual"><span class="ticon">✋</span><small>Manual</small></button>
+    <button class="tbtn" id="btnResume"><span class="ticon">▶</span><small>Resume</small></button>
+    <button class="tbtn green" id="btnStop"><span class="ticon">⏸</span><small>Stop</small></button>
+    <button class="tbtn red" id="btnReset"><span class="ticon">↺</span><small>Reset</small></button>
+    <button class="tbtn" id="btnTasks"><span class="ticon">☰</span><small>Tasks</small></button>
+    <button class="tbtn" id="btnHelp"><span class="ticon">?</span><small>Help</small></button>
+    <button class="tbtn" id="btnMax"><span class="ticon">⛶</span><small>Maximize</small></button>
+    <div id="scenarioBadge" title="Escenario activo">NSR · 60 bpm</div>
+  </header>
+
+  <!-- ===== MAIN: WAVEFORMS + RIGHT PANEL ===== -->
+  <main id="main">
+    <section id="monitors">
+      <!-- ECG -->
+      <div class="wave-row" id="row-ecg">
+        <canvas class="wave" id="cv-ecg"></canvas>
+        <div class="wave-meta">
+          <div class="wave-label">Heart<br>Rate</div>
+          <div class="wave-value cyan" id="v-hr">60</div>
+          <div class="lead-box">LEAD<br><b>II</b></div>
+        </div>
+      </div>
+      <!-- CPR bar (hidden unless CPR mode) -->
+      <div class="wave-row hidden" id="row-cpr">
+        <canvas class="wave" id="cv-cpr"></canvas>
+        <div class="wave-meta">
+          <div class="wave-label">Depth (in)<br>Rate (bpm)</div>
+          <div class="cpr-nums"><span class="cyan" id="v-depth">0.00</span><span class="cyan" id="v-cprrate">0</span></div>
+        </div>
+      </div>
+      <!-- BP -->
+      <div class="wave-row" id="row-bp">
+        <canvas class="wave" id="cv-bp"></canvas>
+        <div class="wave-meta">
+          <div class="wave-label">Blood<br>Pressure</div>
+          <div class="wave-value red"><span id="v-sys">120</span>/<span id="v-dia">80</span><small id="v-map">(93)</small></div>
+        </div>
+      </div>
+      <!-- SpO2 -->
+      <div class="wave-row" id="row-spo2">
+        <canvas class="wave" id="cv-spo2"></canvas>
+        <div class="wave-meta">
+          <div class="wave-label">SPO2<br>Level</div>
+          <div class="wave-value purple" id="v-spo2">97</div>
+        </div>
+      </div>
+      <!-- CO2 -->
+      <div class="wave-row" id="row-co2">
+        <canvas class="wave" id="cv-co2"></canvas>
+        <div class="wave-meta">
+          <div class="wave-label">CO2 level<br>mmHg</div>
+          <div class="wave-value yellow" id="v-co2">40</div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="rightpanel">
+      <div class="rp-box alarms">
+        <div class="alarms-head">ALARMS</div>
+        <div id="alarmTimer">00:00</div>
+      </div>
+      <button class="rp-btn" id="btnNibp">NIBP</button>
+      <div class="rp-box">
+        <button class="rp-btn small" id="btn12Lead">∿ 12 LEAD</button>
+        <button class="rp-btn small" id="btnMeds">💊 Meds</button>
+        <div class="rp-icons">
+          <button id="btnMedia1" title="Media">🖼</button>
+          <button id="btnMedia2" title="Audio">🎧</button>
+          <button id="btnMedia3" title="Video">🎥</button>
+        </div>
+        <small class="rp-cap">Media</small>
+        <div class="rp-icons">
+          <button id="btnCpr" title="CPR">❤</button>
+          <button id="btnCpr2" title="CPR monitor">◎</button>
+        </div>
+        <small class="rp-cap">CPR</small>
+      </div>
+      <div class="rp-box" id="rhythmNow">
+        <small>RITMO ACTUAL</small>
+        <b id="rhythmName">Sinus Rhythm</b>
+        <small id="rhythmDesc">Normal</small>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== BOTTOM DECK ===== -->
+  <section id="deck">
+    <div class="deck-panel" id="hidePanel">
+      <button data-hide="row-ecg">Hide HR</button>
+      <button data-hide="row-bp">Hide BP</button>
+      <button data-hide="row-spo2">Hide SPO2</button>
+      <button data-hide="row-co2">Hide CO2</button>
+      <button data-hide="deck">Hide Controls</button>
+    </div>
+
+    <div class="deck-panel" id="schedulePanel">
+      <button class="primary" id="btnRunSchedule">Run Schedule</button>
+      <button id="btnScenarios">Scenarios</button>
+      <button id="btnKeypad">Rhythm Keypad</button>
+      <button id="btnMediaPanel">Media Panel</button>
+    </div>
+
+    <div class="deck-panel center" id="pacerDisplay">
+      <h3>Pacer</h3>
+      <div class="big-num" id="pacerRate">70</div><small>Rate</small>
+      <div class="big-num" id="pacerAmp">4</div><small>mAMP</small>
+    </div>
+
+    <div class="deck-panel" id="pacerControls">
+      <button class="pacer-toggle" id="btnPacerOn">⏻ PACER <span id="pacerState">OFF</span></button>
+      <div class="stepper"><button id="pRateDown">↓</button><span>Rate</span><button id="pRateUp">↑</button></div>
+      <div class="stepper"><button id="pAmpDown">↓</button><span>mAMP</span><button id="pAmpUp">↑</button></div>
+      <button id="btnPacerPause">⏸ PAUSE</button>
+    </div>
+
+    <div class="deck-panel center" id="vitalsPanel">
+      <div class="vitals-grid">
+        <div><small class="orange">Temperature</small><div class="orange big" id="v-temp">98.6 °F</div></div>
+        <div><small class="yellow">Respiration</small><div class="yellow big" id="v-resp">12</div></div>
+      </div>
+      <button id="btnSync">◎ SYNC</button>
+    </div>
+
+    <div class="deck-panel" id="aedPanel">
+      <h3>AED MODE</h3>
+      <button id="btnAnalyze">◎ ANALYZE</button>
+      <div class="stepper"><button id="eDown">↓</button><span>ENERGY<br>SELECT</span><button id="eUp">↑</button></div>
+      <button class="charge" id="btnCharge">⚠ Charge</button>
+      <button class="shock" id="btnShock" disabled>⚡ SHOCK</button>
+    </div>
+
+    <div class="deck-panel center" id="energyPanel">
+      <small>Energy Selected</small>
+      <div class="huge" id="v-energy">150j</div>
+      <small id="v-shockCount">Shock - 0</small>
+      <button id="btnDisarm">Disarm</button>
+    </div>
+
+    <!-- CPR monitor (replaces schedule panel in CPR mode) -->
+    <div class="deck-panel center hidden" id="cprPanel">
+      <h3 class="cyan">SimCPR Monitor</h3>
+      <div class="cpr-gauges">
+        <div><div class="gauge-bar"><div id="depthFill"></div></div><small>Depth (in)<br><b id="cprDepthTxt">0.00</b></small></div>
+        <div class="gauge-dial"><div id="rateNeedle">➤</div><small>CPR Rate (bpm)<br><b id="cprRateTxt">0</b></small></div>
+      </div>
+      <small>CCF Score (%) <b id="ccfScore">—</b> <span id="ccfLabel"></span></small>
+      <button id="btnCompress">COMPRESS (Space)</button>
+      <button id="btnCprClose">Close</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal hidden" id="modalScenarios">
+  <div class="modal-card">
+    <h2>Scenarios</h2>
+    <div class="tabs" id="scenarioTabs"></div>
+    <div class="scenario-list" id="scenarioList"></div>
+    <button class="modal-close" data-close="modalScenarios">Cancel</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalSettings">
+  <div class="modal-card">
+    <h2>Settings</h2>
+    <label>Rhythms</label><button id="setRhythms">Manage</button>
+    <label>Pacer Parameters</label><button id="setPacer">Edit</button>
+    <label>Shock Standby Rhythms</label><button id="setShock">Manage</button>
+    <label>Temperature Unit</label>
+    <div class="radio-row"><label><input type="radio" name="temp" value="F" checked> °F</label><label><input type="radio" name="temp" value="C"> °C</label></div>
+    <label>Length Unit</label>
+    <div class="radio-row"><label><input type="radio" name="len" value="in" checked> in</label><label><input type="radio" name="len" value="cm"> cm</label></div>
+    <label>Media</label><button id="setMedia">Open Media Panel</button>
+    <button class="modal-close" data-close="modalSettings">Close</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalBeat">
+  <div class="modal-card wide">
+    <h2>Beat Editor</h2>
+    <div class="beat-layout">
+      <div class="beat-side">
+        <b>Pulse</b>
+        <label><input type="radio" name="pulse" value="normal" checked> Normal pulse</label>
+        <label><input type="radio" name="pulse" value="nopacer"> No pacer</label>
+        <label><input type="radio" name="pulse" value="nosync"> No sync</label>
+        <label><input type="radio" name="pulse" value="nobeep"> No beep</label>
+        <div class="stepper"><button id="thickDown">−</button><span>Thickness<br><b id="thickVal">10</b></span><button id="thickUp">+</button></div>
+      </div>
+      <canvas id="cv-beat" width="520" height="260"></canvas>
+      <div class="beat-side">
+        <b>Filling</b>
+        <label>Color</label>
+        <div class="colors" id="beatColors">
+          <button data-color="#2dd4d4" style="background:#2dd4d4"></button>
+          <button data-color="#4ade80" style="background:#4ade80"></button>
+          <button data-color="#facc15" style="background:#facc15"></button>
+          <button data-color="#f87171" style="background:#f87171"></button>
+          <button data-color="#a78bfa" style="background:#a78bfa"></button>
+        </div>
+        <small>El color y grosor se aplican al ECG principal.</small>
+      </div>
+    </div>
+    <div class="modal-actions"><button id="beatOk">OK</button><button data-close="modalBeat">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalKeypad">
+  <div class="modal-card">
+    <h2>Rhythm Keypad</h2>
+    <p class="hint">Toca un ritmo para cargarlo al instante en el monitor.</p>
+    <div class="keypad-grid" id="keypadGrid"></div>
+    <button class="modal-close" data-close="modalKeypad">Close</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalHelp">
+  <div class="modal-card">
+    <h2 id="helpTitle">Help / Tasks</h2>
+    <div id="helpBody"></div>
+    <button class="modal-close" data-close="modalHelp">Close</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalMeds">
+  <div class="modal-card">
+    <h2>Meds</h2>
+    <div class="meds-list" id="medsList"></div>
+    <button class="modal-close" data-close="modalMeds">Close</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal12">
+  <div class="modal-card wide">
+    <h2>12 LEAD</h2>
+    <canvas id="cv-12lead" width="700" height="300"></canvas>
+    <p class="hint">Vista educativa: 12 derivaciones generadas desde el mismo ritmo (offline, sin datos reales).</p>
+    <button class="modal-close" data-close="modal12">Close</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
