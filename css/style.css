@@ -1,0 +1,95 @@
+/* DART Sim Pro — offline, sin fuentes externas. Paleta copiada de las capturas. */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#141b22; --panel:#232f3a; --panel2:#1c2630; --line:#2f3e4d;
+  --cyan:#2dd4d4; --red:#ef4444; --purple:#a855f7; --yellow:#d4e157;
+  --blue:#3b82f6; --orange:#f59e0b; --green:#22c55e; --text:#e5e7eb; --dim:#9ca3af;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:hidden}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 10px;font-size:13px}
+button:hover{filter:brightness(1.2)} button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}
+#app{max-width:1280px;margin:0 auto;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:100vh}
+/* TOP */
+#topbar{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.tbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:74px;padding:8px 6px;gap:2px}
+.tbtn small{font-size:10px;color:var(--dim)} .ticon{font-size:20px}
+.tbtn.green .ticon{color:var(--green)} .tbtn.red .ticon{color:var(--red)}
+#clock{flex:1;min-width:180px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--blue);font-size:38px;font-weight:800;letter-spacing:2px}
+#scenarioBadge{display:flex;align-items:center;background:#0f2a1a;border:1px solid #14532d;color:#86efac;border-radius:10px;padding:0 12px;font-size:12px;font-weight:700}
+/* MAIN */
+#main{display:grid;grid-template-columns:1fr 150px;gap:10px}
+#monitors{display:flex;flex-direction:column;gap:8px}
+.wave-row{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:12px;overflow:hidden;min-height:92px}
+.wave{flex:1;height:92px;min-width:0}
+.wave-meta{width:170px;display:flex;align-items:center;gap:10px;padding:8px;border-left:1px solid var(--line)}
+.wave-label{font-size:11px;color:var(--dim);line-height:1.3}
+.wave-value{font-size:42px;font-weight:800;line-height:1}
+.wave-value small{display:block;font-size:16px}
+.cyan{color:var(--cyan)} .red{color:var(--red)} .purple{color:var(--purple)} .yellow{color:var(--yellow)} .orange{color:var(--orange)}
+.lead-box{background:#111827;border-radius:8px;padding:6px 8px;font-size:11px;text-align:center}
+.cpr-nums{display:flex;flex-direction:column;font-size:24px;font-weight:800}
+/* RIGHT */
+#rightpanel{display:flex;flex-direction:column;gap:8px}
+.rp-box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.alarms-head{background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;font-weight:800;border-radius:8px;padding:4px 14px;font-size:13px}
+#alarmTimer{color:var(--green);font-size:30px;font-weight:800}
+.rp-btn{width:100%} .rp-btn.small{padding:6px}
+.rp-icons{display:flex;gap:6px} .rp-icons button{width:42px;height:42px;font-size:18px;color:var(--green)}
+.rp-cap{font-size:10px;color:var(--dim)}
+#rhythmNow b{color:var(--cyan);font-size:14px} #rhythmNow small{color:var(--dim);font-size:11px}
+/* DECK */
+#deck{display:grid;grid-template-columns:130px 170px 130px 170px 170px 170px 1fr;gap:8px}
+.deck-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.deck-panel h3{text-align:center;font-size:16px}
+.deck-panel.center{align-items:center;text-align:center}
+#hidePanel button,#schedulePanel button{width:100%}
+#schedulePanel .primary{background:linear-gradient(180deg,#38bdf8,#2563eb);border-color:#1d4ed8;font-weight:800}
+.big-num{font-size:38px;font-weight:800;line-height:1}
+.huge{font-size:44px;font-weight:800}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stepper button{width:38px;height:38px;border-radius:50%}
+.stepper span{text-align:center;font-size:11px;color:var(--dim)}
+.pacer-toggle{font-weight:800}
+.vitals-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.vitals-grid .big{font-size:30px;font-weight:800}
+#aedPanel .charge{background:linear-gradient(180deg,#fde68a,#f59e0b);color:#111;font-weight:800}
+#aedPanel .shock{background:linear-gradient(180deg,#fca5a5,#b91c1c);color:#fff;font-weight:800}
+#btnDisarm{background:linear-gradient(180deg,#22d3ee,#0891b2);color:#fff;font-weight:800}
+#btnSync.on{background:#1e3a5f;border-color:var(--blue);color:#93c5fd}
+.cpr-gauges{display:flex;gap:14px;align-items:center}
+.gauge-bar{width:44px;height:90px;background:#111827;border-radius:8px;overflow:hidden;display:flex;align-items:flex-end}
+#depthFill{width:100%;height:0%;background:linear-gradient(180deg,#facc15,#22c55e);transition:height .15s}
+.gauge-dial{width:90px;height:90px;border-radius:50%;background:conic-gradient(#22c55e 0 40%,#facc15 40% 70%,#ef4444 70% 100%);display:flex;align-items:center;justify-content:center}
+#rateNeedle{background:#111827;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s}
+/* MODALS */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal-card{background:#1f2937;border:1px solid var(--line);border-radius:16px;padding:20px;width:min(560px,96vw);max-height:88vh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.modal-card.wide{width:min(860px,96vw)}
+.modal-card h2{color:var(--blue);text-align:center;font-size:20px}
+.modal-card label{color:var(--blue);font-size:14px}
+.modal-close{align-self:center;background:#111827;color:var(--blue);font-weight:700;padding:10px 22px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{padding:6px 10px;font-size:12px}
+.tabs button.active{background:#374151;color:#fff;border-color:#6b7280}
+.scenario-list{display:flex;flex-direction:column;gap:6px;max-height:46vh;overflow:auto}
+.scenario-item{text-align:left;padding:10px 12px;background:#111827}
+.scenario-item b{color:#fff} .scenario-item small{color:var(--dim);display:block}
+.radio-row{display:flex;gap:18px} .radio-row label{color:var(--text)}
+.beat-layout{display:grid;grid-template-columns:150px 1fr 130px;gap:12px;align-items:start}
+.beat-side{display:flex;flex-direction:column;gap:8px;background:#111827;padding:10px;border-radius:10px}
+#cv-beat{background:#111827;border-radius:10px;width:100%;height:auto}
+.colors{display:flex;gap:6px} .colors button{width:30px;height:30px;border-radius:8px;border:2px solid #374151}
+.modal-actions{display:flex;gap:10px;justify-content:center}
+.keypad-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.keypad-grid button{padding:14px;font-weight:700}
+.hint{color:var(--dim);font-size:13px}
+.meds-list{display:flex;flex-direction:column;gap:8px}
+.meds-list button{text-align:left}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#111827;border:1px solid var(--cyan);color:#fff;padding:12px 18px;border-radius:12px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media(max-width:900px){
+  #main{grid-template-columns:1fr} #rightpanel{flex-direction:row;flex-wrap:wrap}
+  #deck{grid-template-columns:1fr 1fr} .wave-meta{width:130px} .wave-value{font-size:30px}
+  .beat-layout{grid-template-columns:1fr}
+}
