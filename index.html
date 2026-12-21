@@ -2,94 +2,126 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#141b22">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Simulador educativo de ECG, ritmos cardíacos y RCP que funciona sin servicios externos.">
 <title>DART Sim Pro — Simulador ECG Offline</title>
-<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141b22'/%3E%3Cpath d='M5 33h13l6-13 9 28 8-20 5 5h13' fill='none' stroke='%232dd4d4' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css" id="appStyles">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.3a2 2 0 0 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 0 1 0-4h.2a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1A1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1h.3a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M18 5 8 12l10 7V5Z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7V5Z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.3-1.8L4 14.5a1.6 1.6 0 0 1 2.3-2.2L8 14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 6.4M3 11V5m0 6h6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l3-7 5 14 3-7h5"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M9 4a5 5 0 0 1 7 7l-5 5a5 5 0 0 1-7-7l5-5Zm-2 2 7 7"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v7H5a2 2 0 0 1-2-2v-5Zm18 0h-3v7h1a2 2 0 0 0 2-2v-5Z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10m5-8a9 9 0 1 1-10 0"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+</svg>
+<div id="assetNotice" class="asset-notice" role="status">Cargando el simulador… Si solo ves texto, activa JavaScript y abre el proyecto completo desde un servidor HTTP/HTTPS o usa <a href="./standalone.html">la versión de un solo archivo</a>.</div>
+<noscript><div class="asset-notice">JavaScript está desactivado. Actívalo para ver las ondas y usar los controles del simulador.</div></noscript>
 <div id="app">
   <!-- ===== TOP BAR ===== -->
-  <header id="topbar">
-    <button class="tbtn icon-only" id="btnSettings" title="Settings">⚙️</button>
-    <div id="clock">00:00:00</div>
-    <button class="tbtn" id="btnPrev"><span class="ticon">⏮</span><small>Previous</small></button>
-    <button class="tbtn" id="btnNext"><span class="ticon">⏭</span><small>Next</small></button>
-    <button class="tbtn" id="btnManual"><span class="ticon">✋</span><small>Manual</small></button>
-    <button class="tbtn" id="btnResume"><span class="ticon">▶</span><small>Resume</small></button>
-    <button class="tbtn green" id="btnStop"><span class="ticon">⏸</span><small>Stop</small></button>
-    <button class="tbtn red" id="btnReset"><span class="ticon">↺</span><small>Reset</small></button>
-    <button class="tbtn" id="btnTasks"><span class="ticon">☰</span><small>Tasks</small></button>
-    <button class="tbtn" id="btnHelp"><span class="ticon">?</span><small>Help</small></button>
-    <button class="tbtn" id="btnMax"><span class="ticon">⛶</span><small>Maximize</small></button>
+  <header id="topbar" aria-label="Controles del simulador">
+    <button type="button" class="tbtn icon-only" id="btnSettings" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-settings" xlink:href="#i-settings"/></svg></button>
+    <div id="clock" aria-label="Hora actual">00:00:00</div>
+    <button type="button" class="tbtn" id="btnPrev" title="Previous"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-prev" xlink:href="#i-prev"/></svg></span><small>Previous</small></button>
+    <button type="button" class="tbtn" id="btnNext" title="Next"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-next" xlink:href="#i-next"/></svg></span><small>Next</small></button>
+    <button type="button" class="tbtn" id="btnManual" title="Manual"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-hand" xlink:href="#i-hand"/></svg></span><small>Manual</small></button>
+    <button type="button" class="tbtn" id="btnResume" title="Resume" aria-pressed="true"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-play" xlink:href="#i-play"/></svg></span><small>Resume</small></button>
+    <button type="button" class="tbtn green" id="btnStop" title="Stop" aria-pressed="false"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-pause" xlink:href="#i-pause"/></svg></span><small>Stop</small></button>
+    <button type="button" class="tbtn red" id="btnReset" title="Reset"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-reset" xlink:href="#i-reset"/></svg></span><small>Reset</small></button>
+    <button type="button" class="tbtn" id="btnTasks" title="Tasks" aria-haspopup="dialog"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-menu" xlink:href="#i-menu"/></svg></span><small>Tasks</small></button>
+    <button type="button" class="tbtn" id="btnHelp" title="Help" aria-haspopup="dialog"><span class="ticon" aria-hidden="true">?</span><small>Help</small></button>
+    <button type="button" class="tbtn" id="btnMax" title="Maximize" aria-label="Maximize" aria-pressed="false"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-max" xlink:href="#i-max"/></svg></span><small>Maximize</small></button>
+    <button type="button" class="tbtn hidden" id="btnShowControls" title="Show Controls"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-grid" xlink:href="#i-grid"/></svg></span><small>Show Controls</small></button>
     <div id="scenarioBadge" title="Escenario activo">NSR · 60 bpm</div>
   </header>
+  <div id="canvasNotice" class="asset-notice hidden" role="status">Este navegador no puede dibujar Canvas. Los valores y controles siguen disponibles; para ver las ondas usa un navegador actualizado.</div>
 
   <!-- ===== MAIN: WAVEFORMS + RIGHT PANEL ===== -->
   <main id="main">
-    <section id="monitors">
+    <section id="monitors" aria-label="Monitor de signos vitales">
       <!-- ECG -->
       <div class="wave-row" id="row-ecg">
-        <canvas class="wave" id="cv-ecg"></canvas>
+        <canvas class="wave" id="cv-ecg" role="img" aria-label="Electrocardiograma, derivación II">Electrocardiograma (ECG)</canvas>
         <div class="wave-meta">
-          <div class="wave-label">Heart<br>Rate</div>
+          <div class="wave-label">Heart<br> Rate</div>
           <div class="wave-value cyan" id="v-hr">60</div>
           <div class="lead-box">LEAD<br><b>II</b></div>
         </div>
       </div>
       <!-- CPR bar (hidden unless CPR mode) -->
       <div class="wave-row hidden" id="row-cpr">
-        <canvas class="wave" id="cv-cpr"></canvas>
+        <canvas class="wave" id="cv-cpr" role="img" aria-label="Monitor de compresiones RCP">Monitor de compresiones</canvas>
         <div class="wave-meta">
-          <div class="wave-label">Depth (in)<br>Rate (bpm)</div>
+          <div class="wave-label"><span id="cprDepthLabel">Depth (in)</span><br> Rate (bpm)</div>
           <div class="cpr-nums"><span class="cyan" id="v-depth">0.00</span><span class="cyan" id="v-cprrate">0</span></div>
         </div>
       </div>
       <!-- BP -->
       <div class="wave-row" id="row-bp">
-        <canvas class="wave" id="cv-bp"></canvas>
+        <canvas class="wave" id="cv-bp" role="img" aria-label="Onda de presión arterial">Presión arterial</canvas>
         <div class="wave-meta">
-          <div class="wave-label">Blood<br>Pressure</div>
+          <div class="wave-label">Blood<br> Pressure</div>
           <div class="wave-value red"><span id="v-sys">120</span>/<span id="v-dia">80</span><small id="v-map">(93)</small></div>
         </div>
       </div>
       <!-- SpO2 -->
       <div class="wave-row" id="row-spo2">
-        <canvas class="wave" id="cv-spo2"></canvas>
+        <canvas class="wave" id="cv-spo2" role="img" aria-label="Onda de saturación de oxígeno">Saturación de oxígeno</canvas>
         <div class="wave-meta">
-          <div class="wave-label">SPO2<br>Level</div>
+          <div class="wave-label">SPO2<br> Level</div>
           <div class="wave-value purple" id="v-spo2">97</div>
         </div>
       </div>
       <!-- CO2 -->
       <div class="wave-row" id="row-co2">
-        <canvas class="wave" id="cv-co2"></canvas>
+        <canvas class="wave" id="cv-co2" role="img" aria-label="Onda de dióxido de carbono">Dióxido de carbono</canvas>
         <div class="wave-meta">
-          <div class="wave-label">CO2 level<br>mmHg</div>
+          <div class="wave-label">CO2 level<br> mmHg</div>
           <div class="wave-value yellow" id="v-co2">40</div>
         </div>
       </div>
     </section>
 
-    <aside id="rightpanel">
+    <aside id="rightpanel" aria-label="Herramientas del monitor">
       <div class="rp-box alarms">
         <div class="alarms-head">ALARMS</div>
         <div id="alarmTimer">00:00</div>
       </div>
-      <button class="rp-btn" id="btnNibp">NIBP</button>
-      <div class="rp-box">
-        <button class="rp-btn small" id="btn12Lead">∿ 12 LEAD</button>
-        <button class="rp-btn small" id="btnMeds">💊 Meds</button>
-        <div class="rp-icons">
-          <button id="btnMedia1" title="Media">🖼</button>
-          <button id="btnMedia2" title="Audio">🎧</button>
-          <button id="btnMedia3" title="Video">🎥</button>
+      <button type="button" class="rp-btn" id="btnNibp">NIBP</button>
+      <div class="rp-box media-box">
+        <button type="button" class="rp-btn small" id="btn12Lead" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wave" xlink:href="#i-wave"/></svg>12 LEAD</button>
+        <button type="button" class="rp-btn small" id="btnMeds" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pill" xlink:href="#i-pill"/></svg>Meds</button>
+        <div class="rp-icons media-icons">
+          <button type="button" id="btnMedia1" title="Media" aria-label="Abrir imagen" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image" xlink:href="#i-image"/></svg></button>
+          <button type="button" id="btnMedia2" title="Audio" aria-label="Abrir audio" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio" xlink:href="#i-audio"/></svg></button>
+          <button type="button" id="btnMedia3" title="Video" aria-label="Abrir video" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-video" xlink:href="#i-video"/></svg></button>
         </div>
-        <small class="rp-cap">Media</small>
-        <div class="rp-icons">
-          <button id="btnCpr" title="CPR">❤</button>
-          <button id="btnCpr2" title="CPR monitor">◎</button>
+        <small class="rp-cap media-cap">Media</small>
+        <div class="rp-icons cpr-icons">
+          <button type="button" id="btnCpr" title="CPR" aria-label="Activar o desactivar RCP" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-heart" xlink:href="#i-heart"/></svg></button>
+          <button type="button" id="btnCpr2" title="CPR monitor" aria-label="Abrir monitor RCP"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target" xlink:href="#i-target"/></svg></button>
         </div>
-        <small class="rp-cap">CPR</small>
+        <small class="rp-cap cpr-cap">CPR</small>
       </div>
       <div class="rp-box" id="rhythmNow">
         <small>RITMO ACTUAL</small>
@@ -100,20 +132,20 @@
   </main>
 
   <!-- ===== BOTTOM DECK ===== -->
-  <section id="deck">
+  <section id="deck" aria-label="Controles de simulación">
     <div class="deck-panel" id="hidePanel">
-      <button data-hide="row-ecg">Hide HR</button>
-      <button data-hide="row-bp">Hide BP</button>
-      <button data-hide="row-spo2">Hide SPO2</button>
-      <button data-hide="row-co2">Hide CO2</button>
-      <button data-hide="deck">Hide Controls</button>
+      <button type="button" data-hide="row-ecg" aria-controls="row-ecg" aria-pressed="false">Hide HR</button>
+      <button type="button" data-hide="row-bp" aria-controls="row-bp" aria-pressed="false">Hide BP</button>
+      <button type="button" data-hide="row-spo2" aria-controls="row-spo2" aria-pressed="false">Hide SPO2</button>
+      <button type="button" data-hide="row-co2" aria-controls="row-co2" aria-pressed="false">Hide CO2</button>
+      <button type="button" data-hide="deck" aria-controls="deck" aria-pressed="false">Hide Controls</button>
     </div>
 
     <div class="deck-panel" id="schedulePanel">
-      <button class="primary" id="btnRunSchedule">Run Schedule</button>
-      <button id="btnScenarios">Scenarios</button>
-      <button id="btnKeypad">Rhythm Keypad</button>
-      <button id="btnMediaPanel">Media Panel</button>
+      <button type="button" class="primary" id="btnRunSchedule">Run Schedule</button>
+      <button type="button" id="btnScenarios" aria-haspopup="dialog">Scenarios</button>
+      <button type="button" id="btnKeypad" aria-haspopup="dialog">Rhythm Keypad</button>
+      <button type="button" id="btnMediaPanel" aria-haspopup="dialog">Media Panel</button>
     </div>
 
     <div class="deck-panel center" id="pacerDisplay">
@@ -123,10 +155,10 @@
     </div>
 
     <div class="deck-panel" id="pacerControls">
-      <button class="pacer-toggle" id="btnPacerOn">⏻ PACER <span id="pacerState">OFF</span></button>
-      <div class="stepper"><button id="pRateDown">↓</button><span>Rate</span><button id="pRateUp">↑</button></div>
-      <div class="stepper"><button id="pAmpDown">↓</button><span>mAMP</span><button id="pAmpUp">↑</button></div>
-      <button id="btnPacerPause">⏸ PAUSE</button>
+      <button type="button" class="pacer-toggle" id="btnPacerOn" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-power" xlink:href="#i-power"/></svg>PACER <span id="pacerState">OFF</span></button>
+      <div class="stepper"><button type="button" id="pRateDown" aria-label="Disminuir frecuencia del marcapasos">↓</button><span>Rate</span><button type="button" id="pRateUp" aria-label="Aumentar frecuencia del marcapasos">↑</button></div>
+      <div class="stepper"><button type="button" id="pAmpDown" aria-label="Disminuir amplitud del marcapasos">↓</button><span>mAMP</span><button type="button" id="pAmpUp" aria-label="Aumentar amplitud del marcapasos">↑</button></div>
+      <button type="button" id="btnPacerPause" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pause" xlink:href="#i-pause"/></svg>PAUSE</button>
     </div>
 
     <div class="deck-panel center" id="vitalsPanel">
@@ -134,66 +166,66 @@
         <div><small class="orange">Temperature</small><div class="orange big" id="v-temp">98.6 °F</div></div>
         <div><small class="yellow">Respiration</small><div class="yellow big" id="v-resp">12</div></div>
       </div>
-      <button id="btnSync">◎ SYNC</button>
+      <button type="button" id="btnSync" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target" xlink:href="#i-target"/></svg>SYNC</button>
     </div>
 
     <div class="deck-panel" id="aedPanel">
       <h3>AED MODE</h3>
-      <button id="btnAnalyze">◎ ANALYZE</button>
-      <div class="stepper"><button id="eDown">↓</button><span>ENERGY<br>SELECT</span><button id="eUp">↑</button></div>
-      <button class="charge" id="btnCharge">⚠ Charge</button>
-      <button class="shock" id="btnShock" disabled>⚡ SHOCK</button>
+      <button type="button" id="btnAnalyze"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target" xlink:href="#i-target"/></svg>ANALYZE</button>
+      <div class="stepper"><button type="button" id="eDown" aria-label="Disminuir energía">↓</button><span>ENERGY<br>SELECT</span><button type="button" id="eUp" aria-label="Aumentar energía">↑</button></div>
+      <button type="button" class="charge" id="btnCharge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-warning" xlink:href="#i-warning"/></svg>Charge</button>
+      <button type="button" class="shock" id="btnShock" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bolt" xlink:href="#i-bolt"/></svg>SHOCK</button>
     </div>
 
     <div class="deck-panel center" id="energyPanel">
       <small>Energy Selected</small>
       <div class="huge" id="v-energy">150j</div>
       <small id="v-shockCount">Shock - 0</small>
-      <button id="btnDisarm">Disarm</button>
+      <button type="button" id="btnDisarm">Disarm</button>
     </div>
 
     <!-- CPR monitor (replaces schedule panel in CPR mode) -->
     <div class="deck-panel center hidden" id="cprPanel">
       <h3 class="cyan">SimCPR Monitor</h3>
       <div class="cpr-gauges">
-        <div><div class="gauge-bar"><div id="depthFill"></div></div><small>Depth (in)<br><b id="cprDepthTxt">0.00</b></small></div>
-        <div class="gauge-dial"><div id="rateNeedle">➤</div><small>CPR Rate (bpm)<br><b id="cprRateTxt">0</b></small></div>
+        <div class="gauge-item"><div class="gauge-bar"><div id="depthFill"></div></div><small><span id="cprGaugeLabel">Depth (in)</span><br><b id="cprDepthTxt">0.00</b></small></div>
+        <div class="gauge-item"><div class="gauge-dial"><div id="rateNeedle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-play" xlink:href="#i-play"/></svg></div></div><small>CPR Rate (bpm)<br><b id="cprRateTxt">0</b></small></div>
       </div>
       <small>CCF Score (%) <b id="ccfScore">—</b> <span id="ccfLabel"></span></small>
-      <button id="btnCompress">COMPRESS (Space)</button>
-      <button id="btnCprClose">Close</button>
+      <button type="button" id="btnCompress">COMPRESS (Space)</button>
+      <button type="button" id="btnCprClose">Close</button>
     </div>
   </section>
 </div>
 
 <!-- ===== MODALS ===== -->
-<div class="modal hidden" id="modalScenarios">
-  <div class="modal-card">
-    <h2>Scenarios</h2>
+<div class="modal hidden" id="modalScenarios" role="dialog" aria-modal="true" aria-labelledby="scenariosTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="scenariosTitle">Scenarios</h2>
     <div class="tabs" id="scenarioTabs"></div>
     <div class="scenario-list" id="scenarioList"></div>
-    <button class="modal-close" data-close="modalScenarios">Cancel</button>
+    <button type="button" class="modal-close" data-close="modalScenarios">Cancel</button>
   </div>
 </div>
 
-<div class="modal hidden" id="modalSettings">
-  <div class="modal-card">
-    <h2>Settings</h2>
-    <label>Rhythms</label><button id="setRhythms">Manage</button>
-    <label>Pacer Parameters</label><button id="setPacer">Edit</button>
-    <label>Shock Standby Rhythms</label><button id="setShock">Manage</button>
+<div class="modal hidden" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="settingsTitle">Settings</h2>
+    <label>Rhythms</label><button type="button" id="setRhythms" aria-haspopup="dialog">Manage</button>
+    <label>Pacer Parameters</label><button type="button" id="setPacer">Edit</button>
+    <label>Shock Standby Rhythms</label><button type="button" id="setShock">Manage</button>
     <label>Temperature Unit</label>
     <div class="radio-row"><label><input type="radio" name="temp" value="F" checked> °F</label><label><input type="radio" name="temp" value="C"> °C</label></div>
     <label>Length Unit</label>
     <div class="radio-row"><label><input type="radio" name="len" value="in" checked> in</label><label><input type="radio" name="len" value="cm"> cm</label></div>
-    <label>Media</label><button id="setMedia">Open Media Panel</button>
-    <button class="modal-close" data-close="modalSettings">Close</button>
+    <label>Media</label><button type="button" id="setMedia" aria-haspopup="dialog">Open Media Panel</button>
+    <button type="button" class="modal-close" data-close="modalSettings">Close</button>
   </div>
 </div>
 
-<div class="modal hidden" id="modalBeat">
-  <div class="modal-card wide">
-    <h2>Beat Editor</h2>
+<div class="modal hidden" id="modalBeat" role="dialog" aria-modal="true" aria-labelledby="beatTitle" aria-hidden="true">
+  <div class="modal-card wide" tabindex="-1">
+    <h2 id="beatTitle">Beat Editor</h2>
     <div class="beat-layout">
       <div class="beat-side">
         <b>Pulse</b>
@@ -201,62 +233,73 @@
         <label><input type="radio" name="pulse" value="nopacer"> No pacer</label>
         <label><input type="radio" name="pulse" value="nosync"> No sync</label>
         <label><input type="radio" name="pulse" value="nobeep"> No beep</label>
-        <div class="stepper"><button id="thickDown">−</button><span>Thickness<br><b id="thickVal">10</b></span><button id="thickUp">+</button></div>
+        <div class="stepper"><button type="button" id="thickDown" aria-label="Disminuir grosor">−</button><span>Thickness<br><b id="thickVal">10</b></span><button type="button" id="thickUp" aria-label="Aumentar grosor">+</button></div>
       </div>
-      <canvas id="cv-beat" width="520" height="260"></canvas>
+      <canvas id="cv-beat" width="520" height="260" role="img" aria-label="Vista previa del ECG">Vista previa del ECG</canvas>
       <div class="beat-side">
         <b>Filling</b>
         <label>Color</label>
         <div class="colors" id="beatColors">
-          <button data-color="#2dd4d4" style="background:#2dd4d4"></button>
-          <button data-color="#4ade80" style="background:#4ade80"></button>
-          <button data-color="#facc15" style="background:#facc15"></button>
-          <button data-color="#f87171" style="background:#f87171"></button>
-          <button data-color="#a78bfa" style="background:#a78bfa"></button>
+          <button type="button" data-color="#2dd4d4" style="background:#2dd4d4" aria-label="Cian"></button>
+          <button type="button" data-color="#4ade80" style="background:#4ade80" aria-label="Verde"></button>
+          <button type="button" data-color="#facc15" style="background:#facc15" aria-label="Amarillo"></button>
+          <button type="button" data-color="#f87171" style="background:#f87171" aria-label="Rojo"></button>
+          <button type="button" data-color="#a78bfa" style="background:#a78bfa" aria-label="Morado"></button>
         </div>
         <small>El color y grosor se aplican al ECG principal.</small>
       </div>
     </div>
-    <div class="modal-actions"><button id="beatOk">OK</button><button data-close="modalBeat">Cancel</button></div>
+    <div class="modal-actions"><button type="button" id="beatOk">OK</button><button type="button" data-close="modalBeat">Cancel</button></div>
   </div>
 </div>
 
-<div class="modal hidden" id="modalKeypad">
-  <div class="modal-card">
-    <h2>Rhythm Keypad</h2>
+<div class="modal hidden" id="modalKeypad" role="dialog" aria-modal="true" aria-labelledby="keypadTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="keypadTitle">Rhythm Keypad</h2>
     <p class="hint">Toca un ritmo para cargarlo al instante en el monitor.</p>
     <div class="keypad-grid" id="keypadGrid"></div>
-    <button class="modal-close" data-close="modalKeypad">Close</button>
+    <button type="button" class="modal-close" data-close="modalKeypad">Close</button>
   </div>
 </div>
 
-<div class="modal hidden" id="modalHelp">
-  <div class="modal-card">
+<div class="modal hidden" id="modalHelp" role="dialog" aria-modal="true" aria-labelledby="helpTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
     <h2 id="helpTitle">Help / Tasks</h2>
     <div id="helpBody"></div>
-    <button class="modal-close" data-close="modalHelp">Close</button>
+    <button type="button" class="modal-close" data-close="modalHelp">Close</button>
   </div>
 </div>
 
-<div class="modal hidden" id="modalMeds">
-  <div class="modal-card">
-    <h2>Meds</h2>
+<div class="modal hidden" id="modalMeds" role="dialog" aria-modal="true" aria-labelledby="medsTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="medsTitle">Meds</h2>
     <div class="meds-list" id="medsList"></div>
-    <button class="modal-close" data-close="modalMeds">Close</button>
+    <button type="button" class="modal-close" data-close="modalMeds">Close</button>
   </div>
 </div>
 
-<div class="modal hidden" id="modal12">
-  <div class="modal-card wide">
-    <h2>12 LEAD</h2>
-    <canvas id="cv-12lead" width="700" height="300"></canvas>
+<div class="modal hidden" id="modal12" role="dialog" aria-modal="true" aria-labelledby="leadTitle" aria-hidden="true">
+  <div class="modal-card wide" tabindex="-1">
+    <h2 id="leadTitle">12 LEAD</h2>
+    <canvas id="cv-12lead" width="700" height="300" role="img" aria-label="Vista educativa de las doce derivaciones">Vista de doce derivaciones</canvas>
     <p class="hint">Vista educativa: 12 derivaciones generadas desde el mismo ritmo (offline, sin datos reales).</p>
-    <button class="modal-close" data-close="modal12">Close</button>
+    <button type="button" class="modal-close" data-close="modal12">Close</button>
   </div>
 </div>
 
-<div id="toast" class="hidden"></div>
+<div class="modal hidden" id="modalMedia" role="dialog" aria-modal="true" aria-labelledby="mediaTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="mediaTitle">Media Panel</h2>
+    <p class="hint">Abre archivos de este dispositivo. No se suben a internet; la reproducción depende de los formatos compatibles con tu navegador.</p>
+    <div class="media-field"><label for="mediaImage">Imagen</label><input type="file" id="mediaImage" accept="image/*"><img class="media-preview hidden" id="mediaImagePreview" alt="Imagen seleccionada"></div>
+    <div class="media-field"><label for="mediaAudio">Audio</label><input type="file" id="mediaAudio" accept="audio/*"><audio class="media-preview hidden" id="mediaAudioPreview" controls preload="metadata"></audio></div>
+    <div class="media-field"><label for="mediaVideo">Video</label><input type="file" id="mediaVideo" accept="video/*"><video class="media-preview hidden" id="mediaVideoPreview" controls playsinline webkit-playsinline preload="metadata"></video></div>
+    <div class="modal-actions"><button type="button" id="btnClearMedia">Clear media</button><button type="button" class="modal-close" data-close="modalMedia">Close</button></div>
+  </div>
+</div>
 
-<script src="js/app.js"></script>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+<script src="./js/app.js" id="appScript" defer></script>
 </body>
 </html>

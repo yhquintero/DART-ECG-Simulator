@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#141b22">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Simulador educativo de ECG, ritmos cardíacos y RCP que funciona sin servicios externos.">
+<title>DART Sim Pro — Simulador ECG Offline</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141b22'/%3E%3Cpath d='M5 33h13l6-13 9 28 8-20 5 5h13' fill='none' stroke='%232dd4d4' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style id="appStyles">
+/* DART Sim Pro — sin fuentes externas; colores y diseño originales. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; -webkit-text-size-adjust: 100%; }
+body { min-height: 100%; background: #141b22; color: #e5e7eb; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; overflow-x: hidden; }
+button, input { font-family: inherit; }
+button { cursor: pointer; border: 1px solid #2f3e4d; background: #232f3a; color: #e5e7eb; border-radius: 10px; padding: 8px 10px; font-size: 13px; min-height: 36px; touch-action: manipulation; -webkit-tap-highlight-color: rgba(45, 212, 212, .25); }
+button:hover { filter: brightness(1.2); }
+button:focus, input:focus, a:focus { outline: 2px solid #60a5fa; outline-offset: 2px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
+.icon { display: inline-block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; }
+.hidden { display: none !important; }
+#app { max-width: 1280px; margin: 0 auto; padding: 10px; display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; min-height: 100vh; min-height: 100dvh; }
+#app.maximized { max-width: none; }
+.asset-notice { margin: 10px auto; padding: 10px 14px; max-width: 760px; width: calc(100% - 20px); background: #232f3a; border: 1px solid #3b82f6; border-radius: 10px; color: #e5e7eb; font-size: 14px; line-height: 1.45; }
+.asset-notice a { color: #67e8f9; }
+#app > .asset-notice { margin: 0 0 10px; }
+
+/* TOP */
+#topbar { display: -ms-flexbox; display: flex; -ms-flex-align: stretch; align-items: stretch; -ms-flex-wrap: wrap; flex-wrap: wrap; margin: -4px; }
+#topbar > * { margin: 4px; }
+.tbtn { display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; min-width: 74px; padding: 8px 6px; }
+.tbtn small { font-size: 10px; color: #9ca3af; line-height: 1.1; margin-top: 2px; white-space: nowrap; }
+.ticon { font-size: 20px; line-height: 1.1; display: inline-flex; align-items: center; justify-content: center; }
+.ticon .icon, #btnSettings .icon { width: 22px; height: 22px; vertical-align: middle; }
+#btnResume .icon { fill: currentColor; }
+.tbtn.green .ticon { color: #22c55e; }
+.tbtn.red .ticon { color: #ef4444; }
+#btnSettings { font-size: 20px; }
+#clock { -ms-flex: 1 1 180px; flex: 1 1 180px; min-width: 180px; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; background: #232f3a; border: 1px solid #2f3e4d; border-radius: 12px; color: #3b82f6; font-size: 38px; font-weight: 800; letter-spacing: 2px; white-space: nowrap; }
+#scenarioBadge { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; background: #0f2a1a; border: 1px solid #14532d; color: #86efac; border-radius: 10px; padding: 0 12px; font-size: 12px; font-weight: 700; min-height: 44px; white-space: nowrap; }
+
+/* MAIN */
+#main { display: -ms-flexbox; display: flex; margin-top: 10px; min-width: 0; }
+#monitors { display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; -ms-flex: 1 1 0%; flex: 1 1 0%; min-width: 0; }
+.wave-row { display: -ms-flexbox; display: flex; background: #1c2630; border: 1px solid #2f3e4d; border-radius: 12px; overflow: hidden; min-height: 92px; min-width: 0; }
+.wave-row + .wave-row { margin-top: 8px; }
+.wave { display: block; -ms-flex: 1 1 0%; flex: 1 1 0%; width: 0; min-width: 0; height: 92px; }
+.wave-meta { -ms-flex: 0 0 170px; flex: 0 0 170px; width: 170px; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; padding: 8px; border-left: 1px solid #2f3e4d; min-width: 0; }
+.wave-meta > * + * { margin-left: 10px; }
+#row-bp .wave-meta { -ms-flex: 0 0 240px; flex: 0 0 240px; width: 240px; }
+.wave-label { font-size: 11px; color: #9ca3af; line-height: 1.3; }
+.wave-value { font-size: 42px; font-weight: 800; line-height: 1; white-space: nowrap; }
+.wave-value small { display: block; font-size: 16px; }
+.cyan { color: #2dd4d4; } .red { color: #ef4444; } .purple { color: #a855f7; } .yellow { color: #d4e157; } .orange { color: #f59e0b; }
+.lead-box { background: #111827; border-radius: 8px; padding: 6px 8px; font-size: 11px; text-align: center; white-space: nowrap; }
+.cpr-nums { display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; font-size: 24px; font-weight: 800; }
+
+/* RIGHT */
+#rightpanel { display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; -ms-flex: 0 0 150px; flex: 0 0 150px; width: 150px; margin-left: 10px; min-width: 0; }
+#rightpanel > * + * { margin-top: 8px; }
+.rp-box { background: #232f3a; border: 1px solid #2f3e4d; border-radius: 12px; padding: 10px; display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; -ms-flex-align: center; align-items: center; text-align: center; min-width: 0; }
+.rp-box > * + * { margin-top: 8px; }
+.alarms-head { background: #ef741b; background: linear-gradient(180deg, #fb923c, #ea580c); color: #fff; font-weight: 800; border-radius: 8px; padding: 4px 14px; font-size: 13px; }
+#alarmTimer { color: #22c55e; font-size: 30px; font-weight: 800; white-space: nowrap; }
+.rp-btn { width: 100%; }
+.rp-btn.small { padding: 6px; }
+.rp-btn .icon, .deck-panel button .icon { margin-right: 4px; }
+.rp-icons { display: -ms-flexbox; display: flex; -ms-flex-pack: center; justify-content: center; }
+.rp-icons button { width: 40px; height: 40px; min-height: 40px; padding: 0; font-size: 18px; color: #22c55e; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; }
+.rp-icons button .icon { width: 20px; height: 20px; vertical-align: middle; }
+.rp-icons button + button { margin-left: 4px; }
+.rp-cap { font-size: 10px; color: #9ca3af; }
+#rhythmNow b { color: #2dd4d4; font-size: 14px; overflow-wrap: break-word; }
+#rhythmNow small { color: #9ca3af; font-size: 11px; }
+
+/* DECK */
+#deck { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; margin: 10px -4px -4px; min-width: 0; }
+.deck-panel { background: #232f3a; border: 1px solid #2f3e4d; border-radius: 12px; padding: 10px; display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; -ms-flex: 1 1 140px; flex: 1 1 140px; min-width: 0; margin: 4px; }
+.deck-panel > * + * { margin-top: 8px; }
+.deck-panel h3 { text-align: center; font-size: 16px; }
+.deck-panel.center { -ms-flex-align: center; align-items: center; text-align: center; }
+#hidePanel, #pacerDisplay { -ms-flex: 1 1 130px; flex: 1 1 130px; }
+#schedulePanel, #pacerControls, #vitalsPanel, #aedPanel { -ms-flex: 1 1 170px; flex: 1 1 170px; }
+#hidePanel button, #schedulePanel button { width: 100%; }
+#hidePanel button { padding-left: 6px; padding-right: 6px; white-space: nowrap; }
+#schedulePanel .primary { background: #2563eb; background: linear-gradient(180deg, #38bdf8, #2563eb); border-color: #1d4ed8; font-weight: 800; }
+.big-num { font-size: 38px; font-weight: 800; line-height: 1; }
+.huge { font-size: 44px; font-weight: 800; }
+.stepper { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: justify; justify-content: space-between; width: 100%; }
+.stepper button { width: 38px; height: 38px; min-height: 38px; padding: 0; border-radius: 50%; -ms-flex: 0 0 38px; flex: 0 0 38px; }
+.stepper > * + * { margin-left: 6px; }
+.stepper span { text-align: center; font-size: 11px; color: #9ca3af; }
+.pacer-toggle { font-weight: 800; }
+.vitals-grid { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; width: 100%; }
+.vitals-grid > * { -ms-flex: 1 1 50px; flex: 1 1 50px; min-width: 0; }
+.vitals-grid > * + * { margin-left: 8px; }
+.vitals-grid .big { font-size: 30px; font-weight: 800; white-space: nowrap; }
+.vitals-grid small { font-size: 10px; }
+#aedPanel .charge { background: #f59e0b; background: linear-gradient(180deg, #fde68a, #f59e0b); color: #111; font-weight: 800; }
+#aedPanel .shock { background: #b91c1c; background: linear-gradient(180deg, #fca5a5, #b91c1c); color: #fff; font-weight: 800; }
+#btnDisarm { background: #0891b2; background: linear-gradient(180deg, #22d3ee, #0891b2); color: #fff; font-weight: 800; }
+#btnSync.on { background: #1e3a5f; border-color: #3b82f6; color: #93c5fd; }
+.cpr-gauges { display: -ms-flexbox; display: flex; -ms-flex-align: start; align-items: flex-start; -ms-flex-pack: center; justify-content: center; }
+.gauge-item { display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; -ms-flex-align: center; align-items: center; }
+.gauge-item + .gauge-item { margin-left: 14px; }
+.gauge-item small { margin-top: 5px; white-space: nowrap; }
+.gauge-bar { width: 44px; height: 90px; background: #111827; border-radius: 8px; overflow: hidden; display: -ms-flexbox; display: flex; -ms-flex-align: end; align-items: flex-end; }
+#depthFill { width: 100%; height: 0%; background: #22c55e; background: linear-gradient(180deg, #facc15, #22c55e); transition: height .15s; }
+.gauge-dial { width: 90px; height: 90px; border-radius: 50%; background: #22c55e; background: conic-gradient(#22c55e 0 40%, #facc15 40% 70%, #ef4444 70% 100%); display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; }
+#rateNeedle { background: #111827; width: 64px; height: 64px; border-radius: 50%; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; font-size: 22px; transition: transform .2s; }
+#rateNeedle .icon { width: 22px; height: 22px; fill: currentColor; }
+
+/* MODALS */
+.modal { position: fixed; top: 0; right: 0; bottom: 0; left: 0; background: rgba(0, 0, 0, .72); display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; z-index: 50; padding: 16px; }
+.modal-card { background: #1f2937; border: 1px solid #2f3e4d; border-radius: 16px; padding: 20px; width: 560px; max-width: 96%; max-height: 88%; max-height: 88vh; overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; }
+.modal-card > * + * { margin-top: 12px; }
+.modal-card.wide { width: 860px; }
+.modal-card h2 { color: #3b82f6; text-align: center; font-size: 20px; }
+.modal-card label { color: #3b82f6; font-size: 14px; }
+.modal-close { -ms-flex-item-align: center; align-self: center; background: #111827; color: #3b82f6; font-weight: 700; padding: 10px 22px; }
+.tabs { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; margin: 9px -3px -3px; }
+.tabs button { padding: 6px 10px; margin: 3px; font-size: 12px; }
+.tabs button.active { background: #374151; color: #fff; border-color: #6b7280; }
+.scenario-list { display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; max-height: 46vh; overflow: auto; -webkit-overflow-scrolling: touch; }
+.scenario-item { text-align: left; padding: 10px 12px; background: #111827; }
+.scenario-item + .scenario-item { margin-top: 6px; }
+.scenario-item b { color: #fff; }
+.scenario-item small { color: #9ca3af; display: block; }
+.radio-row { display: -ms-flexbox; display: flex; }
+.radio-row label { color: #e5e7eb; }
+.radio-row label + label { margin-left: 18px; }
+.beat-layout { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; -ms-flex-align: start; align-items: flex-start; }
+.beat-side { display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; -ms-flex: 0 1 150px; flex: 0 1 150px; background: #111827; padding: 10px; border-radius: 10px; min-width: 0; }
+.beat-side > * + * { margin-top: 8px; }
+.beat-side:last-child { -ms-flex: 0 1 130px; flex: 0 1 130px; }
+#cv-beat { display: block; background: #111827; border-radius: 10px; -ms-flex: 1 1 260px; flex: 1 1 260px; width: 100%; min-width: 0; height: 260px; margin: 0 12px; }
+.colors { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; }
+.colors button { width: 30px; height: 30px; min-height: 30px; padding: 0; border-radius: 8px; border: 2px solid #374151; margin: 0 3px 3px 0; }
+.modal-actions { display: -ms-flexbox; display: flex; -ms-flex-pack: center; justify-content: center; -ms-flex-wrap: wrap; flex-wrap: wrap; }
+.modal-actions button + button { margin-left: 10px; }
+.keypad-grid { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; margin: 8px -4px -4px; }
+.keypad-grid button { -ms-flex: 1 1 calc(50% - 8px); flex: 1 1 calc(50% - 8px); min-width: 0; margin: 4px; padding: 14px; font-weight: 700; }
+.keypad-grid small { display: block; margin-top: 4px; color: #9ca3af; font-weight: 400; }
+.hint { color: #9ca3af; font-size: 13px; line-height: 1.4; }
+.meds-list { display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; }
+.meds-list button { text-align: left; }
+.meds-list button + button { margin-top: 8px; }
+#cv-12lead { display: block; width: 100%; height: 300px; max-width: 100%; background: #0b1220; border-radius: 8px; }
+.media-field { display: -ms-flexbox; display: flex; -ms-flex-direction: column; flex-direction: column; min-width: 0; }
+.media-field > * + * { margin-top: 6px; }
+.media-field input { width: 100%; min-width: 0; min-height: 44px; color: #e5e7eb; }
+.media-preview { display: block; width: 100%; max-width: 100%; max-height: 260px; object-fit: contain; background: #111827; border-radius: 8px; }
+#toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #111827; border: 1px solid #2dd4d4; color: #fff; padding: 12px 18px; border-radius: 12px; z-index: 99; box-shadow: 0 10px 30px rgba(0, 0, 0, .5); max-width: calc(100% - 32px); text-align: center; overflow-wrap: break-word; }
+
+@supports (display: grid) {
+  #deck { display: grid; grid-template-columns: 130px 170px 130px 170px 170px 170px minmax(130px, 1fr); grid-gap: 8px; margin: 10px 0 0; }
+  .deck-panel { margin: 0; }
+}
+
+@media (max-width: 1100px) {
+  .tbtn { min-width: 64px; }
+  #deck { margin: 10px -4px -4px; }
+  .deck-panel { -ms-flex: 1 1 150px; flex: 1 1 150px; }
+  @supports (display: grid) {
+    #deck { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 10px 0 0; }
+  }
+}
+
+@media (max-width: 900px) {
+  #main { -ms-flex-direction: column; flex-direction: column; }
+  #rightpanel { -ms-flex-direction: row; flex-direction: row; -ms-flex-wrap: wrap; flex-wrap: wrap; -ms-flex: 1 1 auto; flex: 1 1 auto; width: auto; margin: 6px -4px -4px; }
+  #rightpanel > * { -ms-flex: 1 1 130px; flex: 1 1 130px; margin: 4px; width: auto; }
+  #rightpanel > * + * { margin-top: 4px; }
+  .wave-meta { -ms-flex: 0 0 140px; flex: 0 0 140px; width: 140px; }
+  #row-bp .wave-meta { -ms-flex: 0 0 210px; flex: 0 0 210px; width: 210px; }
+  .wave-value { font-size: 34px; }
+  .beat-layout { -ms-flex-direction: column; flex-direction: column; }
+  .beat-side, .beat-side:last-child { -ms-flex: 1 1 auto; flex: 1 1 auto; width: 100%; }
+  #cv-beat { -ms-flex: 1 1 auto; flex: 1 1 auto; margin: 12px 0; height: 220px; }
+  .beat-side:last-child { margin-top: 0; }
+}
+
+@media (max-width: 600px) {
+  #app { padding: 8px; }
+  button { min-height: 44px; }
+  #topbar { margin: -3px; }
+  #topbar > * { margin: 3px; }
+  #btnSettings { -ms-flex: 0 0 48px; flex: 0 0 48px; min-width: 48px; -ms-flex-order: 0; order: 0; }
+  #clock { -ms-flex: 1 1 calc(100% - 65px); flex: 1 1 calc(100% - 65px); min-width: 0; font-size: 29px; min-height: 48px; -ms-flex-order: 1; order: 1; }
+  .tbtn { -ms-flex: 1 1 60px; flex: 1 1 60px; min-width: 60px; -ms-flex-order: 2; order: 2; }
+  #scenarioBadge { -ms-flex: 1 1 100%; flex: 1 1 100%; -ms-flex-order: 3; order: 3; min-height: 34px; }
+  .wave-row { min-height: 82px; }
+  .wave { height: 82px; }
+  .wave-meta { -ms-flex: 0 0 108px; flex: 0 0 108px; width: 108px; -ms-flex-wrap: wrap; flex-wrap: wrap; -ms-flex-pack: justify; justify-content: space-between; -ms-flex-line-pack: center; align-content: center; padding: 5px; }
+  #row-bp .wave-meta { -ms-flex: 0 0 116px; flex: 0 0 116px; width: 116px; -ms-flex-wrap: wrap; flex-wrap: wrap; -ms-flex-pack: justify; justify-content: space-between; -ms-flex-line-pack: center; align-content: center; padding: 5px; }
+  .wave-meta > * + * { margin-left: 0; }
+  .wave-label { width: 100%; font-size: 9px; line-height: 1.1; margin-bottom: 3px; }
+  .wave-label br { display: none; }
+  .wave-value { font-size: 27px; }
+  .wave-value small { font-size: 11px; }
+  .lead-box { font-size: 8px; padding: 3px 4px; }
+  .cpr-nums { font-size: 20px; }
+  #rightpanel { margin: 6px -4px -4px; }
+  #rightpanel > * { -ms-flex: 1 1 115px; flex: 1 1 115px; }
+  #rightpanel > .media-box { -ms-flex: 1 1 100%; flex: 1 1 100%; }
+  #rightpanel > #rhythmNow { -ms-flex: 1 1 100%; flex: 1 1 100%; }
+  .rp-icons button { width: 44px; height: 44px; min-height: 44px; }
+  .rp-icons button + button { margin-left: 4px; }
+  #deck { margin: 8px -4px -4px; }
+  .deck-panel { -ms-flex: 1 1 calc(50% - 8px); flex: 1 1 calc(50% - 8px); padding: 8px; }
+  #hidePanel, #pacerDisplay, #schedulePanel, #pacerControls, #vitalsPanel, #aedPanel { -ms-flex: 1 1 calc(50% - 8px); flex: 1 1 calc(50% - 8px); }
+  .deck-panel button { font-size: 12px; padding-left: 4px; padding-right: 4px; }
+  .stepper button { width: 44px; height: 44px; min-height: 44px; -ms-flex: 0 0 44px; flex: 0 0 44px; }
+  .stepper > * + * { margin-left: 4px; }
+  .stepper span { font-size: 10px; }
+  .vitals-grid .big { font-size: 23px; }
+  .vitals-grid small { font-size: 10px; }
+  .modal { padding: 8px; }
+  .modal-card { padding: 14px; max-width: 100%; max-height: 90%; max-height: 90vh; }
+  #cv-beat { height: 180px; }
+  #cv-12lead { height: 450px; }
+  .colors button { width: 40px; height: 40px; min-height: 40px; margin-right: 6px; }
+  #toast { bottom: 12px; width: calc(100% - 32px); }
+  @supports (display: grid) {
+    #deck { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 8px 0 0; }
+    #rightpanel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 8px; margin: 8px 0 0; }
+    #rightpanel > * { margin: 0; }
+    #rightpanel > .media-box, #rightpanel > #rhythmNow { grid-column: 1 / -1; }
+    .media-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-gap: 6px; align-items: center; justify-items: center; padding: 6px; }
+    .media-box > * + * { margin-top: 0; }
+    .media-box #btn12Lead { grid-column: 1; grid-row: 1; }
+    .media-box #btnMeds { grid-column: 2; grid-row: 1; }
+    .media-box .media-icons { grid-column: 1; grid-row: 2; }
+    .media-box .media-cap { grid-column: 1; grid-row: 3; }
+    .media-box .cpr-icons { grid-column: 2; grid-row: 2; }
+    .media-box .cpr-cap { grid-column: 2; grid-row: 3; }
+  }
+}
+
+@media (max-width: 340px) {
+  #app { padding: 6px; }
+  .tbtn { min-width: 54px; -ms-flex-basis: 54px; flex-basis: 54px; }
+  #deck { margin-left: -3px; margin-right: -3px; }
+  .deck-panel { margin: 3px; padding: 6px; }
+  .deck-panel button { font-size: 11px; }
+  .stepper > * + * { margin-left: 3px; }
+  .gauge-item + .gauge-item { margin-left: 6px; }
+  .gauge-dial { width: 68px; height: 68px; }
+  #rateNeedle { width: 48px; height: 48px; }
+  .gauge-bar { height: 68px; }
+  @supports (display: grid) { #deck { margin: 8px 0 0; } }
+}
+
+@supports (padding: max(0px)) {
+  #app { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); padding-bottom: max(10px, env(safe-area-inset-bottom)); }
+  @media (max-width: 600px) {
+    #app { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  }
+  @media (max-width: 340px) {
+    #app { padding-left: max(6px, env(safe-area-inset-left)); padding-right: max(6px, env(safe-area-inset-right)); padding-bottom: max(6px, env(safe-area-inset-bottom)); }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 0 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.3a2 2 0 0 1-4 0v-.2a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 0 1 0-4h.2a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h.1A1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1h.3a2 2 0 0 1 0 4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M5 5v14M18 5 8 12l10 7V5Z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M19 5v14M6 5l10 7-10 7V5Z"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.3-1.8L4 14.5a1.6 1.6 0 0 1 2.3-2.2L8 14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.7 6.4M3 11V5m0 6h6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-max" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h4l3-7 5 14 3-7h5"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M9 4a5 5 0 0 1 7 7l-5 5a5 5 0 0 1-7-7l5-5Zm-2 2 7 7"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M3 14v-3a9 9 0 0 1 18 0v3M3 13h3v7H5a2 2 0 0 1-2-2v-5Zm18 0h-3v7h1a2 2 0 0 0 2-2v-5Z"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10m5-8a9 9 0 1 1-10 0"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+</svg>
+<div id="assetNotice" class="asset-notice" role="status">Cargando el simulador… Si solo ves texto, activa JavaScript y abre el proyecto completo desde un servidor HTTP/HTTPS o usa <a href="./standalone.html">la versión de un solo archivo</a>.</div>
+<noscript><div class="asset-notice">JavaScript está desactivado. Actívalo para ver las ondas y usar los controles del simulador.</div></noscript>
+<div id="app">
+  <!-- ===== TOP BAR ===== -->
+  <header id="topbar" aria-label="Controles del simulador">
+    <button type="button" class="tbtn icon-only" id="btnSettings" title="Settings" aria-label="Settings" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-settings" xlink:href="#i-settings"/></svg></button>
+    <div id="clock" aria-label="Hora actual">00:00:00</div>
+    <button type="button" class="tbtn" id="btnPrev" title="Previous"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-prev" xlink:href="#i-prev"/></svg></span><small>Previous</small></button>
+    <button type="button" class="tbtn" id="btnNext" title="Next"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-next" xlink:href="#i-next"/></svg></span><small>Next</small></button>
+    <button type="button" class="tbtn" id="btnManual" title="Manual"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-hand" xlink:href="#i-hand"/></svg></span><small>Manual</small></button>
+    <button type="button" class="tbtn" id="btnResume" title="Resume" aria-pressed="true"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-play" xlink:href="#i-play"/></svg></span><small>Resume</small></button>
+    <button type="button" class="tbtn green" id="btnStop" title="Stop" aria-pressed="false"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-pause" xlink:href="#i-pause"/></svg></span><small>Stop</small></button>
+    <button type="button" class="tbtn red" id="btnReset" title="Reset"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-reset" xlink:href="#i-reset"/></svg></span><small>Reset</small></button>
+    <button type="button" class="tbtn" id="btnTasks" title="Tasks" aria-haspopup="dialog"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-menu" xlink:href="#i-menu"/></svg></span><small>Tasks</small></button>
+    <button type="button" class="tbtn" id="btnHelp" title="Help" aria-haspopup="dialog"><span class="ticon" aria-hidden="true">?</span><small>Help</small></button>
+    <button type="button" class="tbtn" id="btnMax" title="Maximize" aria-label="Maximize" aria-pressed="false"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-max" xlink:href="#i-max"/></svg></span><small>Maximize</small></button>
+    <button type="button" class="tbtn hidden" id="btnShowControls" title="Show Controls"><span class="ticon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" focusable="false"><use href="#i-grid" xlink:href="#i-grid"/></svg></span><small>Show Controls</small></button>
+    <div id="scenarioBadge" title="Escenario activo">NSR · 60 bpm</div>
+  </header>
+  <div id="canvasNotice" class="asset-notice hidden" role="status">Este navegador no puede dibujar Canvas. Los valores y controles siguen disponibles; para ver las ondas usa un navegador actualizado.</div>
+
+  <!-- ===== MAIN: WAVEFORMS + RIGHT PANEL ===== -->
+  <main id="main">
+    <section id="monitors" aria-label="Monitor de signos vitales">
+      <!-- ECG -->
+      <div class="wave-row" id="row-ecg">
+        <canvas class="wave" id="cv-ecg" role="img" aria-label="Electrocardiograma, derivación II">Electrocardiograma (ECG)</canvas>
+        <div class="wave-meta">
+          <div class="wave-label">Heart<br> Rate</div>
+          <div class="wave-value cyan" id="v-hr">60</div>
+          <div class="lead-box">LEAD<br><b>II</b></div>
+        </div>
+      </div>
+      <!-- CPR bar (hidden unless CPR mode) -->
+      <div class="wave-row hidden" id="row-cpr">
+        <canvas class="wave" id="cv-cpr" role="img" aria-label="Monitor de compresiones RCP">Monitor de compresiones</canvas>
+        <div class="wave-meta">
+          <div class="wave-label"><span id="cprDepthLabel">Depth (in)</span><br> Rate (bpm)</div>
+          <div class="cpr-nums"><span class="cyan" id="v-depth">0.00</span><span class="cyan" id="v-cprrate">0</span></div>
+        </div>
+      </div>
+      <!-- BP -->
+      <div class="wave-row" id="row-bp">
+        <canvas class="wave" id="cv-bp" role="img" aria-label="Onda de presión arterial">Presión arterial</canvas>
+        <div class="wave-meta">
+          <div class="wave-label">Blood<br> Pressure</div>
+          <div class="wave-value red"><span id="v-sys">120</span>/<span id="v-dia">80</span><small id="v-map">(93)</small></div>
+        </div>
+      </div>
+      <!-- SpO2 -->
+      <div class="wave-row" id="row-spo2">
+        <canvas class="wave" id="cv-spo2" role="img" aria-label="Onda de saturación de oxígeno">Saturación de oxígeno</canvas>
+        <div class="wave-meta">
+          <div class="wave-label">SPO2<br> Level</div>
+          <div class="wave-value purple" id="v-spo2">97</div>
+        </div>
+      </div>
+      <!-- CO2 -->
+      <div class="wave-row" id="row-co2">
+        <canvas class="wave" id="cv-co2" role="img" aria-label="Onda de dióxido de carbono">Dióxido de carbono</canvas>
+        <div class="wave-meta">
+          <div class="wave-label">CO2 level<br> mmHg</div>
+          <div class="wave-value yellow" id="v-co2">40</div>
+        </div>
+      </div>
+    </section>
+
+    <aside id="rightpanel" aria-label="Herramientas del monitor">
+      <div class="rp-box alarms">
+        <div class="alarms-head">ALARMS</div>
+        <div id="alarmTimer">00:00</div>
+      </div>
+      <button type="button" class="rp-btn" id="btnNibp">NIBP</button>
+      <div class="rp-box media-box">
+        <button type="button" class="rp-btn small" id="btn12Lead" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-wave" xlink:href="#i-wave"/></svg>12 LEAD</button>
+        <button type="button" class="rp-btn small" id="btnMeds" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pill" xlink:href="#i-pill"/></svg>Meds</button>
+        <div class="rp-icons media-icons">
+          <button type="button" id="btnMedia1" title="Media" aria-label="Abrir imagen" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-image" xlink:href="#i-image"/></svg></button>
+          <button type="button" id="btnMedia2" title="Audio" aria-label="Abrir audio" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-audio" xlink:href="#i-audio"/></svg></button>
+          <button type="button" id="btnMedia3" title="Video" aria-label="Abrir video" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-video" xlink:href="#i-video"/></svg></button>
+        </div>
+        <small class="rp-cap media-cap">Media</small>
+        <div class="rp-icons cpr-icons">
+          <button type="button" id="btnCpr" title="CPR" aria-label="Activar o desactivar RCP" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-heart" xlink:href="#i-heart"/></svg></button>
+          <button type="button" id="btnCpr2" title="CPR monitor" aria-label="Abrir monitor RCP"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target" xlink:href="#i-target"/></svg></button>
+        </div>
+        <small class="rp-cap cpr-cap">CPR</small>
+      </div>
+      <div class="rp-box" id="rhythmNow">
+        <small>RITMO ACTUAL</small>
+        <b id="rhythmName">Sinus Rhythm</b>
+        <small id="rhythmDesc">Normal</small>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ===== BOTTOM DECK ===== -->
+  <section id="deck" aria-label="Controles de simulación">
+    <div class="deck-panel" id="hidePanel">
+      <button type="button" data-hide="row-ecg" aria-controls="row-ecg" aria-pressed="false">Hide HR</button>
+      <button type="button" data-hide="row-bp" aria-controls="row-bp" aria-pressed="false">Hide BP</button>
+      <button type="button" data-hide="row-spo2" aria-controls="row-spo2" aria-pressed="false">Hide SPO2</button>
+      <button type="button" data-hide="row-co2" aria-controls="row-co2" aria-pressed="false">Hide CO2</button>
+      <button type="button" data-hide="deck" aria-controls="deck" aria-pressed="false">Hide Controls</button>
+    </div>
+
+    <div class="deck-panel" id="schedulePanel">
+      <button type="button" class="primary" id="btnRunSchedule">Run Schedule</button>
+      <button type="button" id="btnScenarios" aria-haspopup="dialog">Scenarios</button>
+      <button type="button" id="btnKeypad" aria-haspopup="dialog">Rhythm Keypad</button>
+      <button type="button" id="btnMediaPanel" aria-haspopup="dialog">Media Panel</button>
+    </div>
+
+    <div class="deck-panel center" id="pacerDisplay">
+      <h3>Pacer</h3>
+      <div class="big-num" id="pacerRate">70</div><small>Rate</small>
+      <div class="big-num" id="pacerAmp">4</div><small>mAMP</small>
+    </div>
+
+    <div class="deck-panel" id="pacerControls">
+      <button type="button" class="pacer-toggle" id="btnPacerOn" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-power" xlink:href="#i-power"/></svg>PACER <span id="pacerState">OFF</span></button>
+      <div class="stepper"><button type="button" id="pRateDown" aria-label="Disminuir frecuencia del marcapasos">↓</button><span>Rate</span><button type="button" id="pRateUp" aria-label="Aumentar frecuencia del marcapasos">↑</button></div>
+      <div class="stepper"><button type="button" id="pAmpDown" aria-label="Disminuir amplitud del marcapasos">↓</button><span>mAMP</span><button type="button" id="pAmpUp" aria-label="Aumentar amplitud del marcapasos">↑</button></div>
+      <button type="button" id="btnPacerPause" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pause" xlink:href="#i-pause"/></svg>PAUSE</button>
+    </div>
+
+    <div class="deck-panel center" id="vitalsPanel">
+      <div class="vitals-grid">
+        <div><small class="orange">Temperature</small><div class="orange big" id="v-temp">98.6 °F</div></div>
+        <div><small class="yellow">Respiration</small><div class="yellow big" id="v-resp">12</div></div>
+      </div>
+      <button type="button" id="btnSync" aria-pressed="false"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target" xlink:href="#i-target"/></svg>SYNC</button>
+    </div>
+
+    <div class="deck-panel" id="aedPanel">
+      <h3>AED MODE</h3>
+      <button type="button" id="btnAnalyze"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-target" xlink:href="#i-target"/></svg>ANALYZE</button>
+      <div class="stepper"><button type="button" id="eDown" aria-label="Disminuir energía">↓</button><span>ENERGY<br>SELECT</span><button type="button" id="eUp" aria-label="Aumentar energía">↑</button></div>
+      <button type="button" class="charge" id="btnCharge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-warning" xlink:href="#i-warning"/></svg>Charge</button>
+      <button type="button" class="shock" id="btnShock" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-bolt" xlink:href="#i-bolt"/></svg>SHOCK</button>
+    </div>
+
+    <div class="deck-panel center" id="energyPanel">
+      <small>Energy Selected</small>
+      <div class="huge" id="v-energy">150j</div>
+      <small id="v-shockCount">Shock - 0</small>
+      <button type="button" id="btnDisarm">Disarm</button>
+    </div>
+
+    <!-- CPR monitor (replaces schedule panel in CPR mode) -->
+    <div class="deck-panel center hidden" id="cprPanel">
+      <h3 class="cyan">SimCPR Monitor</h3>
+      <div class="cpr-gauges">
+        <div class="gauge-item"><div class="gauge-bar"><div id="depthFill"></div></div><small><span id="cprGaugeLabel">Depth (in)</span><br><b id="cprDepthTxt">0.00</b></small></div>
+        <div class="gauge-item"><div class="gauge-dial"><div id="rateNeedle"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-play" xlink:href="#i-play"/></svg></div></div><small>CPR Rate (bpm)<br><b id="cprRateTxt">0</b></small></div>
+      </div>
+      <small>CCF Score (%) <b id="ccfScore">—</b> <span id="ccfLabel"></span></small>
+      <button type="button" id="btnCompress">COMPRESS (Space)</button>
+      <button type="button" id="btnCprClose">Close</button>
+    </div>
+  </section>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal hidden" id="modalScenarios" role="dialog" aria-modal="true" aria-labelledby="scenariosTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="scenariosTitle">Scenarios</h2>
+    <div class="tabs" id="scenarioTabs"></div>
+    <div class="scenario-list" id="scenarioList"></div>
+    <button type="button" class="modal-close" data-close="modalScenarios">Cancel</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalSettings" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="settingsTitle">Settings</h2>
+    <label>Rhythms</label><button type="button" id="setRhythms" aria-haspopup="dialog">Manage</button>
+    <label>Pacer Parameters</label><button type="button" id="setPacer">Edit</button>
+    <label>Shock Standby Rhythms</label><button type="button" id="setShock">Manage</button>
+    <label>Temperature Unit</label>
+    <div class="radio-row"><label><input type="radio" name="temp" value="F" checked> °F</label><label><input type="radio" name="temp" value="C"> °C</label></div>
+    <label>Length Unit</label>
+    <div class="radio-row"><label><input type="radio" name="len" value="in" checked> in</label><label><input type="radio" name="len" value="cm"> cm</label></div>
+    <label>Media</label><button type="button" id="setMedia" aria-haspopup="dialog">Open Media Panel</button>
+    <button type="button" class="modal-close" data-close="modalSettings">Close</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalBeat" role="dialog" aria-modal="true" aria-labelledby="beatTitle" aria-hidden="true">
+  <div class="modal-card wide" tabindex="-1">
+    <h2 id="beatTitle">Beat Editor</h2>
+    <div class="beat-layout">
+      <div class="beat-side">
+        <b>Pulse</b>
+        <label><input type="radio" name="pulse" value="normal" checked> Normal pulse</label>
+        <label><input type="radio" name="pulse" value="nopacer"> No pacer</label>
+        <label><input type="radio" name="pulse" value="nosync"> No sync</label>
+        <label><input type="radio" name="pulse" value="nobeep"> No beep</label>
+        <div class="stepper"><button type="button" id="thickDown" aria-label="Disminuir grosor">−</button><span>Thickness<br><b id="thickVal">10</b></span><button type="button" id="thickUp" aria-label="Aumentar grosor">+</button></div>
+      </div>
+      <canvas id="cv-beat" width="520" height="260" role="img" aria-label="Vista previa del ECG">Vista previa del ECG</canvas>
+      <div class="beat-side">
+        <b>Filling</b>
+        <label>Color</label>
+        <div class="colors" id="beatColors">
+          <button type="button" data-color="#2dd4d4" style="background:#2dd4d4" aria-label="Cian"></button>
+          <button type="button" data-color="#4ade80" style="background:#4ade80" aria-label="Verde"></button>
+          <button type="button" data-color="#facc15" style="background:#facc15" aria-label="Amarillo"></button>
+          <button type="button" data-color="#f87171" style="background:#f87171" aria-label="Rojo"></button>
+          <button type="button" data-color="#a78bfa" style="background:#a78bfa" aria-label="Morado"></button>
+        </div>
+        <small>El color y grosor se aplican al ECG principal.</small>
+      </div>
+    </div>
+    <div class="modal-actions"><button type="button" id="beatOk">OK</button><button type="button" data-close="modalBeat">Cancel</button></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalKeypad" role="dialog" aria-modal="true" aria-labelledby="keypadTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="keypadTitle">Rhythm Keypad</h2>
+    <p class="hint">Toca un ritmo para cargarlo al instante en el monitor.</p>
+    <div class="keypad-grid" id="keypadGrid"></div>
+    <button type="button" class="modal-close" data-close="modalKeypad">Close</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalHelp" role="dialog" aria-modal="true" aria-labelledby="helpTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="helpTitle">Help / Tasks</h2>
+    <div id="helpBody"></div>
+    <button type="button" class="modal-close" data-close="modalHelp">Close</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalMeds" role="dialog" aria-modal="true" aria-labelledby="medsTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="medsTitle">Meds</h2>
+    <div class="meds-list" id="medsList"></div>
+    <button type="button" class="modal-close" data-close="modalMeds">Close</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modal12" role="dialog" aria-modal="true" aria-labelledby="leadTitle" aria-hidden="true">
+  <div class="modal-card wide" tabindex="-1">
+    <h2 id="leadTitle">12 LEAD</h2>
+    <canvas id="cv-12lead" width="700" height="300" role="img" aria-label="Vista educativa de las doce derivaciones">Vista de doce derivaciones</canvas>
+    <p class="hint">Vista educativa: 12 derivaciones generadas desde el mismo ritmo (offline, sin datos reales).</p>
+    <button type="button" class="modal-close" data-close="modal12">Close</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="modalMedia" role="dialog" aria-modal="true" aria-labelledby="mediaTitle" aria-hidden="true">
+  <div class="modal-card" tabindex="-1">
+    <h2 id="mediaTitle">Media Panel</h2>
+    <p class="hint">Abre archivos de este dispositivo. No se suben a internet; la reproducción depende de los formatos compatibles con tu navegador.</p>
+    <div class="media-field"><label for="mediaImage">Imagen</label><input type="file" id="mediaImage" accept="image/*"><img class="media-preview hidden" id="mediaImagePreview" alt="Imagen seleccionada"></div>
+    <div class="media-field"><label for="mediaAudio">Audio</label><input type="file" id="mediaAudio" accept="audio/*"><audio class="media-preview hidden" id="mediaAudioPreview" controls preload="metadata"></audio></div>
+    <div class="media-field"><label for="mediaVideo">Video</label><input type="file" id="mediaVideo" accept="video/*"><video class="media-preview hidden" id="mediaVideoPreview" controls playsinline webkit-playsinline preload="metadata"></video></div>
+    <div class="modal-actions"><button type="button" id="btnClearMedia">Clear media</button><button type="button" class="modal-close" data-close="modalMedia">Close</button></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+<script id="appScript">
+/* DART Sim Pro — Simulador ECG offline y multiplataforma (HTML5 Canvas). */
+(function () {
+  "use strict";
+
+  function $(selector) { return document.querySelector(selector); }
+  function $(selector) { var list = document.querySelectorAll(selector); var result = []; for (var i = 0; i < list.length; i++) result.push(list[i]); return result; }
+  function byId(id) { return document.getElementById(id); }
+  function each(items, fn) { for (var i = 0; i < items.length; i++) fn(items[i], i); }
+  function keys(object) { if (Object.keys) return Object.keys(object); var result = []; for (var key in object) if (Object.prototype.hasOwnProperty.call(object, key)) result.push(key); return result; }
+  function hasClass(el, name) { return el && (el.classList ? el.classList.contains(name) : (" " + el.className + " ").indexOf(" " + name + " ") !== -1); }
+  function setClass(el, name, enabled) {
+    if (!el) return;
+    if (el.classList) { if (enabled) el.classList.add(name); else el.classList.remove(name); }
+    else if (enabled && !hasClass(el, name)) el.className += (el.className ? " " : "") + name;
+    else if (!enabled && hasClass(el, name)) el.className = (" " + el.className + " ").replace(" " + name + " ", " ").replace(/^\s+|\s+$/g, "");
+  }
+  function setHidden(el, hidden) { setClass(el, "hidden", hidden); }
+  function setPressed(el, pressed) { if (el) el.setAttribute("aria-pressed", pressed ? "true" : "false"); }
+  function data(el, name) { return el.getAttribute("data-" + name); }
+  function setText(el, value) { if (!el) return; if ("textContent" in el) el.textContent = value; else el.innerText = value; }
+  function now() { return window.performance && window.performance.now ? window.performance.now() : new Date().getTime(); }
+  function pad(value) { return value < 10 ? "0" + value : String(value); }
+  function listen(el, type, fn) { if (el) { if (el.addEventListener) el.addEventListener(type, fn, false); else if (el.attachEvent) el.attachEvent("on" + type, fn); } }
+  function on(id, fn) { var el = byId(id); if (el) el.onclick = fn; }
+  function forEachKey(object, fn) { each(keys(object), function (key) { fn(key, object[key]); }); }
+
+  var RHYTHMS = {
+    NSR: { name: "Sinus Rhythm", desc: "Normal · P-QRS-T", hr: 60, sys: 120, dia: 80, spo2: 97, co2: 40, resp: 12, shockable: false },
+    BRADY: { name: "Sinus Bradycardia", desc: "Lento < 60 bpm", hr: 42, sys: 96, dia: 60, spo2: 94, co2: 36, resp: 10, shockable: false },
+    TACHY: { name: "Sinus Tachycardia", desc: "Rápido > 100 bpm", hr: 132, sys: 112, dia: 74, spo2: 96, co2: 35, resp: 22, shockable: false },
+    AFIB: { name: "Atrial Fibrillation", desc: "Irregular sin onda P", hr: 110, sys: 108, dia: 70, spo2: 95, co2: 37, resp: 18, shockable: false },
+    VT: { name: "Ventricular Tachycardia", desc: "QRS ancho · Desfibrilable", hr: 170, sys: 78, dia: 48, spo2: 86, co2: 26, resp: 24, shockable: true },
+    VF: { name: "Ventricular Fibrillation", desc: "Caótico · SIN pulso · Shock", hr: 0, sys: 0, dia: 0, spo2: 0, co2: 12, resp: 0, shockable: true },
+    PEA: { name: "PEA", desc: "Actividad eléctrica sin pulso", hr: 52, sys: 0, dia: 0, spo2: 0, co2: 14, resp: 0, shockable: false },
+    ASYSTOLE: { name: "Asystole", desc: "Línea isoeléctrica · No shock", hr: 0, sys: 0, dia: 0, spo2: 0, co2: 8, resp: 0, shockable: false },
+    HB3: { name: "3rd Degree AV Block", desc: "Disociación AV", hr: 36, sys: 84, dia: 52, spo2: 90, co2: 32, resp: 14, shockable: false }
+  };
+
+  var SCENARIOS = {
+    Default: [
+      { id: 101, title: "Normal Sinus Rhythm", steps: ["NSR"] },
+      { id: 102, title: "Symptomatic Bradycardia", steps: ["BRADY", "NSR"] }
+    ],
+    Acls: [
+      { id: 120, title: "Cardiac Arrest VF -> ROSC", steps: ["VF", "PEA", "NSR"] },
+      { id: 121, title: "Unstable VT -> Shock -> NSR", steps: ["VT", "NSR"] }
+    ],
+    Nrp: [{ id: 130, title: "Neonatal Bradycardia", steps: ["BRADY", "NSR"] }],
+    Pals: [{ id: 135, title: "Pediatric SVT / Tachy", steps: ["TACHY", "NSR"] }],
+    Acos: [{ id: 138, title: "AFib RVR", steps: ["AFIB", "NSR"] }],
+    Acls2020: [
+      { id: 140, title: "MegaCode 1 OH Unstable", steps: ["BRADY", "VT", "PEA", "NSR"] },
+      { id: 141, title: "MegaCode 2 OH Unstable", steps: ["BRADY", "VF", "ASYSTOLE", "PEA", "NSR"] },
+      { id: 142, title: "MegaCode 3 OH Unstable", steps: ["BRADY", "VT", "PEA", "NSR"] },
+      { id: 143, title: "MegaCode 4 OH Unstable", steps: ["VT", "VF", "PEA", "NSR"] },
+      { id: 144, title: "MegaCode 5 Unstable", steps: ["BRADY", "VF", "ASYSTOLE", "NSR"] },
+      { id: 145, title: "MegaCode 6 IH Unstable Brady 3rd Deg", steps: ["HB3", "VF", "PEA", "NSR"] },
+      { id: 146, title: "MegaCode 7 IH Unstable VT_VF_PEA_ROSC", steps: ["VT", "VF", "PEA", "NSR"] }
+    ]
+  };
+
+  var state = {
+    running: true, rhythmKey: "NSR", scenario: SCENARIOS.Acls2020[0], stepIdx: 0,
+    pacerOn: false, pacerPaused: false, pacerRate: 70, pacerAmp: 4, pulseMode: "normal", sync: false,
+    energy: 150, charged: false, shocks: 0, tempF: 98.6, tempUnit: "F", lenUnit: "in",
+    ecgColor: "#2dd4d4", ecgWidth: 2.2, ecgHidden: false, controlsHidden: false,
+    cprMode: false, cprHits: [], cprDepth: 0, cprRate: 0, seconds: 0
+  };
+  var toastTimer;
+  var modalStack = [];
+  var savedScroll = 0;
+  var beatDraft = null;
+  var lastClock = new Date().getTime();
+  var simTime = 0;
+  var lastFrame = 0;
+  var frameRequest = window.requestAnimationFrame || window.webkitRequestAnimationFrame || window.mozRequestAnimationFrame || function (fn) { return window.setTimeout(function () { fn(now()); }, 16); };
+  var frameCancel = window.cancelAnimationFrame || window.webkitCancelAnimationFrame || window.mozCancelAnimationFrame || window.clearTimeout;
+  var animationFrame = null;
+  var resizeTimer = null;
+  var canvasSupported = true;
+  var initialized = false;
+  var lastDrawRate = 60;
+  var canvasMetrics = {};
+  var cursors = {};
+  var lastY = {};
+  var mediaUrls = {};
+  var mediaReaders = {};
+
+  function toast(message) {
+    var el = byId("toast");
+    if (!el) return;
+    setText(el, message);
+    setHidden(el, false);
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { setHidden(el, true); }, 2600);
+  }
+
+  function currentRhythm() {
+    var base = RHYTHMS[state.rhythmKey];
+    if (state.pacerOn && !state.pacerPaused && state.pacerAmp >= 4 && base.hr < state.pacerRate && state.rhythmKey !== "VF" && state.rhythmKey !== "ASYSTOLE") {
+      var paced = {};
+      forEachKey(base, function (key, value) { paced[key] = value; });
+      paced.name = base.name + " (Paced)";
+      paced.hr = state.pacerRate;
+      paced.sys = Math.max(base.sys, 104);
+      paced.dia = Math.max(base.dia, 66);
+      paced.spo2 = Math.max(base.spo2, 95);
+      return paced;
+    }
+    return base;
+  }
+
+  function formatDepth() {
+    if (!state.cprDepth) return state.lenUnit === "cm" ? "0.0" : "0.00";
+    return state.lenUnit === "cm" ? (state.cprDepth * 2.54).toFixed(1) : state.cprDepth.toFixed(2);
+  }
+
+  function updateDepth() {
+    var unit = state.lenUnit === "cm" ? "cm" : "in";
+    var value = formatDepth();
+    setText(byId("cprDepthLabel"), "Depth (" + unit + ")");
+    setText(byId("cprGaugeLabel"), "Depth (" + unit + ")");
+    setText(byId("v-depth"), value);
+    setText(byId("cprDepthTxt"), value);
+  }
+
+  function applyRhythm(key) {
+    if (!RHYTHMS[key]) return;
+    var previousKey = state.rhythmKey;
+    state.rhythmKey = key;
+    var r = currentRhythm();
+    setText(byId("v-hr"), r.hr);
+    setText(byId("v-sys"), r.sys || "--");
+    setText(byId("v-dia"), r.dia || "--");
+    setText(byId("v-map"), r.sys ? "(" + Math.round((r.sys + 2 * r.dia) / 3) + ")" : "");
+    setText(byId("v-spo2"), r.spo2 || "--");
+    setText(byId("v-co2"), r.co2);
+    setText(byId("v-resp"), r.resp);
+    setText(byId("rhythmName"), r.name);
+    setText(byId("rhythmDesc"), r.desc);
+    setText(byId("scenarioBadge"), state.scenario.id + " · " + key + " (" + r.hr + " bpm)");
+    setText(byId("pacerRate"), state.pacerRate);
+    setText(byId("pacerAmp"), state.pacerAmp);
+    setText(byId("pacerState"), state.pacerOn ? (state.pacerPaused ? "PAUSED" : "ON") : "OFF");
+    setPressed(byId("btnPacerOn"), state.pacerOn);
+    setPressed(byId("btnPacerPause"), state.pacerPaused);
+    setText(byId("v-energy"), state.energy + "j");
+    setText(byId("v-shockCount"), "Shock - " + state.shocks);
+    setText(byId("v-temp"), state.tempUnit === "F" ? state.tempF.toFixed(1) + " °F" : (((state.tempF - 32) * 5) / 9).toFixed(1) + " °C");
+    setClass(byId("btnSync"), "on", state.sync);
+    setPressed(byId("btnSync"), state.sync);
+    byId("btnShock").disabled = !state.charged;
+    updateDepth();
+    if (initialized && (previousKey !== key || lastDrawRate !== r.hr)) primeWaves();
+    lastDrawRate = r.hr;
+  }
+
+  function setRunning(running) {
+    if (state.running !== running) { updateClock(); state.running = running; lastClock = new Date().getTime(); }
+    setPressed(byId("btnResume"), state.running);
+    setPressed(byId("btnStop"), !state.running);
+  }
+
+  function updateClock() {
+    var time = new Date();
+    setText(byId("clock"), pad(time.getHours()) + ":" + pad(time.getMinutes()) + ":" + pad(time.getSeconds()));
+    var timestamp = time.getTime();
+    if (state.running) state.seconds += Math.max(0, Math.floor((timestamp - lastClock) / 1000));
+    if (timestamp - lastClock >= 1000) lastClock += Math.floor((timestamp - lastClock) / 1000) * 1000;
+    if (!state.running) lastClock = timestamp;
+    setText(byId("alarmTimer"), pad(Math.floor(state.seconds / 60)) + ":" + pad(state.seconds % 60));
+  }
+
+  // ===== GENERADOR DE ONDAS =====
+  function gauss(x, mu, s) { return Math.exp(-Math.pow((x - mu) / s, 2)); }
+  function ecgSample(phase, key, t) {
+    if (key === "ASYSTOLE") return (Math.random() - 0.5) * 0.03;
+    if (key === "VF") return 0.45 * Math.sin(t * 21) + 0.3 * Math.sin(t * 34 + 1.1) + (Math.random() - 0.5) * 0.12;
+    if (key === "VT") return 0.75 * Math.sin(phase * Math.PI * 2) - 0.25 * Math.sin(phase * Math.PI * 4);
+    var p = key === "AFIB" ? (Math.random() - 0.5) * 0.08 : 0.14 * gauss(phase, 0.16, 0.035);
+    var q = -0.14 * gauss(phase, 0.28, 0.012);
+    var r = 0.95 * gauss(phase, 0.31, 0.015);
+    var s = -0.25 * gauss(phase, 0.34, 0.014);
+    var tw = 0.26 * gauss(phase, 0.55, 0.055);
+    var spike = 0;
+    if (state.pacerOn && !state.pacerPaused && state.pulseMode !== "nopacer" && phase > 0.25 && phase < 0.265) spike = 0.85;
+    return p + q + r + s + tw + spike;
+  }
+  function bpSample(phase, r) {
+    if (!r.sys) return 0;
+    return 0.75 * gauss(phase, 0.38, 0.08) + 0.32 * gauss(phase, 0.54, 0.12) - 0.15;
+  }
+  function spo2Sample(phase, r) {
+    if (!r.spo2) return 0;
+    return 0.7 * gauss(phase, 0.42, 0.09) + 0.25 * gauss(phase, 0.6, 0.11) - 0.1;
+  }
+  function co2Sample(t, r) {
+    if (!r.resp) return -0.35;
+    var p = ((t * (r.resp / 60)) % 1 + 1) % 1;
+    if (p < 0.45) return -0.35;
+    if (p < 0.52) return -0.35 + ((p - 0.45) / 0.07) * 0.75;
+    if (p < 0.88) return 0.4 + (p - 0.52) * 0.15;
+    return 0.45 - ((p - 0.88) / 0.12) * 0.8;
+  }
+
+  // ===== CANVAS Y ANIMACIÓN =====
+  var canvases = [
+    { id: "cv-ecg", color: function () { return state.ecgColor; }, fn: function (ph, r, t) { return ecgSample(ph, state.rhythmKey, t); } },
+    { id: "cv-bp", color: function () { return "#ef4444"; }, fn: function (ph, r) { return bpSample(ph, r); } },
+    { id: "cv-spo2", color: function () { return "#a855f7"; }, fn: function (ph, r) { return spo2Sample(ph, r); } },
+    { id: "cv-co2", color: function () { return "#d4e157"; }, fn: function (ph, r, t) { return co2Sample(t, r); } }
+  ];
+
+  function getCanvas(id) {
+    var el = byId(id);
+    if (!el || !el.getContext) return null;
+    var width = el.clientWidth || Math.round(el.getBoundingClientRect().width);
+    var height = el.clientHeight || Math.round(el.getBoundingClientRect().height);
+    if (!width || !height) return null;
+    var ratio = window.devicePixelRatio || 1;
+    ratio = Math.max(1, Math.min(3, ratio));
+    var pixelWidth = Math.round(width * ratio);
+    var pixelHeight = Math.round(height * ratio);
+    var ctx;
+    try { ctx = el.getContext("2d"); } catch (error) { return null; }
+    if (!ctx) return null;
+    var previous = canvasMetrics[id];
+    var changed = !previous || previous.width !== width || previous.height !== height || previous.ratio !== ratio || el.width !== pixelWidth || el.height !== pixelHeight;
+    if (changed) {
+      el.width = pixelWidth;
+      el.height = pixelHeight;
+      canvasMetrics[id] = { width: width, height: height, ratio: ratio };
+      cursors[id] = 0;
+      lastY[id] = undefined;
+      ctx.setTransform ? ctx.setTransform(ratio, 0, 0, ratio, 0, 0) : ctx.scale(ratio, ratio);
+    }
+    return { el: el, ctx: ctx, width: width, height: height, changed: changed };
+  }
+
+  function clearCanvas(canvas, color) {
+    canvas.ctx.fillStyle = color || "#1c2630";
+    canvas.ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function clearAhead(ctx, x, width, height) {
+    var gap = 14;
+    ctx.fillStyle = "#1c2630";
+    if (x + gap <= width) ctx.fillRect(x, 0, gap, height);
+    else { ctx.fillRect(x, 0, width - x, height); ctx.fillRect(0, 0, x + gap - width, height); }
+  }
+
+  function primeCanvas(c, canvas) {
+    if (!canvas) return;
+    clearCanvas(canvas);
+    var ctx = canvas.ctx;
+    var r = currentRhythm(); var bpm = r.hr || 60;
+    ctx.strokeStyle = c.color(); ctx.lineWidth = c.id === "cv-ecg" ? state.ecgWidth : 2; ctx.lineCap = "round"; ctx.lineJoin = "round";
+    ctx.beginPath();
+    var step = canvas.width < 400 ? 0.5 : 1;
+    for (var x = 0; x <= canvas.width; x += step) {
+      var t = simTime - 6 + (x / canvas.width) * 6;
+      var phase = ((t * (bpm / 60)) % 1 + 1) % 1;
+      var y = canvas.height * 0.55 - c.fn(phase, r, t) * (canvas.height * 0.38);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke(); cursors[c.id] = 0; lastY[c.id] = undefined;
+  }
+  function primeWaves() {
+    if (!canvasSupported) return;
+    each(canvases, function (c) { primeCanvas(c, getCanvas(c.id)); });
+  }
+
+  function resizeCanvases() {
+    each(canvases, function (c) {
+      var canvas = getCanvas(c.id);
+      if (canvas && canvas.changed) primeCanvas(c, canvas);
+    });
+    if (state.cprMode) drawCpr();
+    if (hasClass(byId("modalBeat"), "hidden") === false) drawBeatPreview();
+    if (hasClass(byId("modal12"), "hidden") === false) draw12Lead();
+  }
+
+  function drawWaves(delta) {
+    if (!canvasSupported) return;
+    var r = currentRhythm();
+    var bpm = r.hr || 60;
+    var phase = (simTime * (bpm / 60)) % 1;
+    each(canvases, function (c) {
+      var canvas = getCanvas(c.id);
+      if (!canvas) return;
+      var ctx = canvas.ctx;
+      var width = canvas.width;
+      var height = canvas.height;
+      if (canvas.changed) primeCanvas(c, canvas);
+      var x = cursors[c.id] || 0;
+      var nx = (x + (width / 6) * delta) % width;
+      clearAhead(ctx, nx, width, height);
+      var value = c.fn(phase, r, simTime);
+      var y = height * 0.55 - value * (height * 0.38);
+      ctx.strokeStyle = c.color();
+      ctx.lineWidth = c.id === "cv-ecg" ? state.ecgWidth : 2;
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      if (nx > x && lastY[c.id] !== undefined) { ctx.moveTo(x, lastY[c.id]); ctx.lineTo(nx, y); }
+      else { ctx.moveTo(nx, y); ctx.lineTo(nx + 1, y); }
+      ctx.stroke();
+      cursors[c.id] = nx;
+      lastY[c.id] = y;
+    });
+  }
+
+  function tick(timestamp) {
+    if (lastFrame === 0) lastFrame = timestamp;
+    var delta = Math.min(0.1, Math.max(0, (timestamp - lastFrame) / 1000));
+    lastFrame = timestamp;
+    if (state.running) { simTime += delta; drawWaves(delta); }
+    animationFrame = frameRequest.call(window, tick);
+  }
+
+  function queueResize() {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(resizeCanvases, 75);
+  }
+
+  function resetWaves() {
+    simTime = 0;
+    primeWaves();
+  }
+
+  function drawCpr() {
+    var canvas = getCanvas("cv-cpr");
+    if (!canvas) return;
+    clearCanvas(canvas);
+    if (!state.cprRate) return;
+    var bars = 28;
+    var barWidth = canvas.width / bars;
+    for (var i = 0; i < bars; i++) {
+      canvas.ctx.fillStyle = state.cprRate >= 100 && state.cprRate <= 120 ? "#16a34a" : "#ea580c";
+      canvas.ctx.fillRect(i * barWidth + 2, 12, Math.max(1, barWidth - 4), canvas.height - 24);
+    }
+  }
+
+  // ===== CONTROLES SUPERIORES =====
+  on("btnStop", function () { setRunning(false); toast("Monitor en pausa"); });
+  on("btnResume", function () { setRunning(true); toast("Monitor reanudado"); });
+  on("btnReset", function () {
+    state.stepIdx = 0; state.shocks = 0; state.charged = false; state.seconds = 0; lastClock = new Date().getTime();
+    applyRhythm(state.scenario.steps[0]); updateClock(); resetWaves(); toast("Escenario reiniciado");
+  });
+  on("btnPrev", function () { state.stepIdx = Math.max(0, state.stepIdx - 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
+  on("btnNext", function () { state.stepIdx = Math.min(state.scenario.steps.length - 1, state.stepIdx + 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
+  on("btnManual", function () { toast("Modo Manual: usa Rhythm Keypad o Previous/Next"); });
+
+  var fallbackFullscreen = false;
+  function isNativeFullscreen() { return document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement; }
+  function syncFullscreen() {
+    var active = !!isNativeFullscreen() || fallbackFullscreen;
+    setPressed(byId("btnMax"), active);
+    byId("btnMax").setAttribute("aria-label", active ? "Minimize" : "Maximize");
+    byId("btnMax").title = active ? "Minimize" : "Maximize";
+    setText($("#btnMax small"), active ? "Minimize" : "Maximize");
+    setClass(byId("app"), "maximized", active);
+    queueResize();
+  }
+  function toggleFallback() { fallbackFullscreen = !fallbackFullscreen; syncFullscreen(); }
+  function fallbackIfUnsupported() { if (!isNativeFullscreen()) { toggleFallback(); toast(fallbackFullscreen ? "Vista ampliada; pulsa de nuevo para salir" : "Vista normal"); } }
+  on("btnMax", function () {
+    if (fallbackFullscreen) { toggleFallback(); return; }
+    if (isNativeFullscreen()) {
+      var exit = document.exitFullscreen || document.webkitExitFullscreen || document.mozCancelFullScreen || document.msExitFullscreen;
+      if (exit) { try { var exiting = exit.call(document); if (exiting && exiting.then) exiting.then(syncFullscreen, syncFullscreen); } catch (error) { syncFullscreen(); } }
+      return;
+    }
+    var root = document.documentElement;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen || root.mozRequestFullScreen || root.msRequestFullscreen;
+    if (!enter) { fallbackIfUnsupported(); return; }
+    try {
+      var entering = enter.call(root);
+      if (entering && entering.then) entering.then(syncFullscreen, fallbackIfUnsupported);
+      else if (entering === false) fallbackIfUnsupported();
+    } catch (error) { fallbackIfUnsupported(); }
+  });
+  each(["fullscreenchange", "webkitfullscreenchange", "mozfullscreenchange", "MSFullscreenChange"], function (event) { listen(document, event, syncFullscreen); });
+
+  // ===== OCULTAR PANELES =====
+  function syncHidden() {
+    setHidden(byId("row-ecg"), state.cprMode || state.ecgHidden);
+    setHidden(byId("row-cpr"), !state.cprMode);
+    setHidden(byId("deck"), state.controlsHidden);
+    setHidden(byId("btnShowControls"), !state.controlsHidden);
+    each($("#hidePanel button"), function (button) {
+      var target = data(button, "hide");
+      var hidden = target === "row-ecg" ? state.ecgHidden : target === "deck" ? state.controlsHidden : hasClass(byId(target), "hidden");
+      setPressed(button, hidden);
+      if (target === "row-ecg") setText(button, hidden ? "Show HR" : "Hide HR");
+      if (target === "row-bp") setText(button, hidden ? "Show BP" : "Hide BP");
+      if (target === "row-spo2") setText(button, hidden ? "Show SPO2" : "Hide SPO2");
+      if (target === "row-co2") setText(button, hidden ? "Show CO2" : "Hide CO2");
+      if (target === "deck") setText(button, hidden ? "Show Controls" : "Hide Controls");
+    });
+    resizeCanvases();
+  }
+  each($("#hidePanel button"), function (button) {
+    button.onclick = function () {
+      var target = data(button, "hide");
+      if (target === "row-ecg") state.ecgHidden = !state.ecgHidden;
+      else if (target === "deck") state.controlsHidden = !state.controlsHidden;
+      else setHidden(byId(target), !hasClass(byId(target), "hidden"));
+      syncHidden();
+      if (target === "deck" && state.controlsHidden) byId("btnShowControls").focus();
+    };
+  });
+  on("btnShowControls", function () { state.controlsHidden = false; syncHidden(); $("#hidePanel [data-hide='deck']").focus(); });
+
+  // ===== PACER =====
+  on("btnPacerOn", function () { state.pacerOn = !state.pacerOn; applyRhythm(state.rhythmKey); });
+  on("btnPacerPause", function () { state.pacerPaused = !state.pacerPaused; applyRhythm(state.rhythmKey); });
+  on("pRateUp", function () { state.pacerRate = Math.min(180, state.pacerRate + 5); applyRhythm(state.rhythmKey); });
+  on("pRateDown", function () { state.pacerRate = Math.max(30, state.pacerRate - 5); applyRhythm(state.rhythmKey); });
+  on("pAmpUp", function () { state.pacerAmp = Math.min(20, state.pacerAmp + 1); applyRhythm(state.rhythmKey); });
+  on("pAmpDown", function () { state.pacerAmp = Math.max(0, state.pacerAmp - 1); applyRhythm(state.rhythmKey); });
+  on("btnSync", function () {
+    if (state.pulseMode === "nosync") { toast("SYNC desactivado por la opción No sync del editor"); return; }
+    state.sync = !state.sync; applyRhythm(state.rhythmKey); toast("SYNC " + (state.sync ? "ON" : "OFF"));
+  });
+
+  // ===== AED / DESFIBRILADOR =====
+  var ENERGIES = [50, 100, 120, 150, 200, 300, 360];
+  function energyIndex() { for (var i = 0; i < ENERGIES.length; i++) if (ENERGIES[i] === state.energy) return i; return 0; }
+  on("eUp", function () { state.energy = ENERGIES[Math.min(ENERGIES.length - 1, energyIndex() + 1)]; applyRhythm(state.rhythmKey); });
+  on("eDown", function () { state.energy = ENERGIES[Math.max(0, energyIndex() - 1)]; applyRhythm(state.rhythmKey); });
+  on("btnAnalyze", function () { var r = RHYTHMS[state.rhythmKey]; toast(r.shockable ? "⚡ Ritmo DESFIBRILABLE detectado: pulsa Charge" : "Ritmo NO desfibrilable — continúa RCP"); });
+  on("btnCharge", function () { state.charged = true; applyRhythm(state.rhythmKey); toast("Cargado a " + state.energy + "J"); });
+  on("btnDisarm", function () { state.charged = false; applyRhythm(state.rhythmKey); toast("Desarmado"); });
+  on("btnShock", function () {
+    if (!state.charged) return;
+    state.shocks++; state.charged = false;
+    if (RHYTHMS[state.rhythmKey].shockable) { applyRhythm("NSR"); toast("⚡ Shock " + state.energy + "J administrado → ROSC (Sinus Rhythm)"); }
+    else { applyRhythm(state.rhythmKey); toast("⚡ Shock " + state.energy + "J administrado"); }
+  });
+
+  // ===== MODALES =====
+  function modalFocus(modal) {
+    var card = modal.querySelector(".modal-card");
+    if (card && card.focus) card.focus();
+  }
+  function openModal(id) {
+    var modal = byId(id);
+    if (!modal || modalStack.length && modalStack[modalStack.length - 1].id === id) return;
+    if (!modalStack.length) {
+      savedScroll = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      document.body.style.position = "fixed";
+      document.body.style.top = "-" + savedScroll + "px";
+      document.body.style.width = "100%";
+      setClass(document.body, "modal-open", true);
+    }
+    var previous = modalStack[modalStack.length - 1];
+    if (previous) byId(previous.id).setAttribute("aria-hidden", "true");
+    modalStack.push({ id: id, focus: document.activeElement, z: 50 + modalStack.length });
+    modal.style.zIndex = 50 + modalStack.length - 1;
+    modal.setAttribute("aria-hidden", "false");
+    setHidden(modal, false);
+    modalFocus(modal);
+    if (id === "modalBeat") drawBeatPreview();
+    if (id === "modal12") draw12Lead();
+  }
+  function closeModal(id) {
+    if (!modalStack.length) return;
+    var current = modalStack[modalStack.length - 1];
+    if (id && current.id !== id) return;
+    modalStack.pop();
+    var modal = byId(current.id);
+    setHidden(modal, true); modal.setAttribute("aria-hidden", "true");
+    if (current.id === "modalBeat") beatDraft = null;
+    if (modalStack.length) {
+      var previous = modalStack[modalStack.length - 1];
+      byId(previous.id).setAttribute("aria-hidden", "false");
+    } else {
+      document.body.style.position = ""; document.body.style.top = ""; document.body.style.width = "";
+      setClass(document.body, "modal-open", false);
+      window.scrollTo(0, savedScroll);
+    }
+    if (current.focus && current.focus.focus) current.focus.focus();
+  }
+  each($(".modal-close, [data-close]"), function (button) { button.onclick = function () { closeModal(data(button, "close")); }; });
+  each($(".modal"), function (modal) {
+    listen(modal, "click", function (event) { if (event.target === modal) closeModal(modal.id); });
+  });
+  function trapFocus(event) {
+    if (!modalStack.length || (event.key !== "Tab" && event.keyCode !== 9)) return;
+    var modal = byId(modalStack[modalStack.length - 1].id);
+    var focusables = $("#" + modal.id + " button:not([disabled]), #" + modal.id + " input:not([disabled]), #" + modal.id + " a[href], #" + modal.id + " audio[controls], #" + modal.id + " video[controls]");
+    var visible = [];
+    each(focusables, function (el) { if (el.offsetWidth || el.offsetHeight || el.getClientRects().length) visible.push(el); });
+    focusables = visible;
+    if (!focusables.length) return;
+    var first = focusables[0]; var last = focusables[focusables.length - 1];
+    if (event.shiftKey && (document.activeElement === first || document.activeElement === modal.querySelector(".modal-card"))) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+  }
+  listen(document, "keydown", function (event) {
+    if (modalStack.length && (event.key === "Escape" || event.key === "Esc" || event.keyCode === 27)) { event.preventDefault(); closeModal(); return; }
+    trapFocus(event);
+  });
+
+  function renderScenarios(tab) {
+    tab = tab || "Acls2020";
+    var tabs = byId("scenarioTabs"); var list = byId("scenarioList");
+    tabs.innerHTML = ""; list.innerHTML = "";
+    forEachKey(SCENARIOS, function (key) {
+      var button = document.createElement("button"); button.type = "button"; setText(button, key); setClass(button, "active", key === tab); setPressed(button, key === tab);
+      button.onclick = function () { renderScenarios(key); };
+      tabs.appendChild(button);
+    });
+    each(SCENARIOS[tab], function (scenario) {
+      var item = document.createElement("button"); item.type = "button"; item.className = "scenario-item";
+      var title = document.createElement("b"); setText(title, scenario.id + " " + scenario.title);
+      var steps = document.createElement("small"); setText(steps, scenario.steps.join(" → "));
+      item.appendChild(title); item.appendChild(steps);
+      item.onclick = function () { state.scenario = scenario; state.stepIdx = 0; applyRhythm(scenario.steps[0]); closeModal("modalScenarios"); toast("Escenario " + scenario.id + " cargado"); };
+      list.appendChild(item);
+    });
+  }
+  on("btnScenarios", function () { renderScenarios(); openModal("modalScenarios"); });
+  on("btnRunSchedule", function () {
+    state.stepIdx = (state.stepIdx + 1) % state.scenario.steps.length;
+    applyRhythm(state.scenario.steps[state.stepIdx]);
+    toast("Paso " + (state.stepIdx + 1) + "/" + state.scenario.steps.length + ": " + state.rhythmKey);
+  });
+
+  var keypad = byId("keypadGrid");
+  forEachKey(RHYTHMS, function (key, rhythm) {
+    var button = document.createElement("button"); button.type = "button";
+    setText(button, rhythm.name); var description = document.createElement("small"); setText(description, rhythm.desc);
+    button.appendChild(description);
+    button.onclick = function () { applyRhythm(key); closeModal("modalKeypad"); };
+    keypad.appendChild(button);
+  });
+  on("btnKeypad", function () { openModal("modalKeypad"); });
+
+  // ===== CONFIGURACIÓN Y EDITOR =====
+  on("btnSettings", function () { openModal("modalSettings"); });
+  each($("input[name='temp']"), function (radio) { radio.onchange = function () { state.tempUnit = radio.value; applyRhythm(state.rhythmKey); }; });
+  each($("input[name='len']"), function (radio) { radio.onchange = function () { state.lenUnit = radio.value; updateDepth(); }; });
+  function updateBeatControls() {
+    if (!beatDraft) return;
+    setText(byId("thickVal"), Math.round(beatDraft.width * 4.5));
+    each($("#beatColors button"), function (button) { setPressed(button, data(button, "color") === beatDraft.color); });
+    each($("input[name='pulse']"), function (radio) { radio.checked = radio.value === beatDraft.pulse; });
+  }
+  on("setRhythms", function () {
+    beatDraft = { color: state.ecgColor, width: state.ecgWidth, pulse: state.pulseMode };
+    updateBeatControls(); openModal("modalBeat");
+  });
+  on("setPacer", function () { toast("Ajusta Rate y mAMP en el panel Pacer inferior"); });
+  on("setShock", function () { toast("Ritmos desfibrilables: VT y VF"); });
+  on("setMedia", function () { openModal("modalMedia"); });
+
+  function drawBeatPreview() {
+    var canvas = getCanvas("cv-beat");
+    if (!canvas) return;
+    clearCanvas(canvas, "#111827");
+    var ctx = canvas.ctx;
+    ctx.strokeStyle = beatDraft ? beatDraft.color : state.ecgColor;
+    ctx.lineWidth = (beatDraft ? beatDraft.width : state.ecgWidth) * 2;
+    ctx.beginPath();
+    for (var x = 0; x < canvas.width; x++) {
+      var phase = x / canvas.width;
+      var y = canvas.height * 0.65 - ecgSample(phase, state.rhythmKey, phase) * (canvas.height * 0.5);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  each($("#beatColors button"), function (button) { button.onclick = function () { if (beatDraft) { beatDraft.color = data(button, "color"); updateBeatControls(); drawBeatPreview(); } }; });
+  each($("input[name='pulse']"), function (radio) { radio.onchange = function () { if (beatDraft) { beatDraft.pulse = radio.value; drawBeatPreview(); } }; });
+  on("thickUp", function () { if (beatDraft) { beatDraft.width = Math.min(5, beatDraft.width + 0.5); updateBeatControls(); drawBeatPreview(); } });
+  on("thickDown", function () { if (beatDraft) { beatDraft.width = Math.max(1, beatDraft.width - 0.5); updateBeatControls(); drawBeatPreview(); } });
+  on("beatOk", function () {
+    if (beatDraft) { state.ecgColor = beatDraft.color; state.ecgWidth = beatDraft.width; state.pulseMode = beatDraft.pulse; if (state.pulseMode === "nosync") state.sync = false; applyRhythm(state.rhythmKey); primeWaves(); }
+    closeModal("modalBeat");
+  });
+
+  // ===== 12 DERIVACIONES, MEDICACIÓN Y AYUDA =====
+  function draw12Lead() {
+    var canvas = getCanvas("cv-12lead");
+    if (!canvas) return;
+    clearCanvas(canvas, "#0b1220");
+    var names = ["I", "II", "III", "aVR", "aVL", "aVF", "V1", "V2", "V3", "V4", "V5", "V6"];
+    var cols = canvas.width < 520 ? 2 : 4;
+    var rows = Math.ceil(names.length / cols);
+    var cellWidth = canvas.width / cols; var cellHeight = canvas.height / rows;
+    var ctx = canvas.ctx;
+    each(names, function (name, index) {
+      var col = index % cols; var row = Math.floor(index / cols);
+      var x0 = col * cellWidth + 8; var y0 = row * cellHeight + cellHeight * 0.63;
+      ctx.fillStyle = "#9ca3af"; ctx.font = "11px sans-serif"; ctx.fillText(name, x0, row * cellHeight + 15);
+      ctx.strokeStyle = state.ecgColor; ctx.lineWidth = 1.5; ctx.beginPath();
+      var available = cellWidth - 16;
+      for (var x = 0; x < available; x++) {
+        var phase = (x % (available / 3)) / (available / 3);
+        var amp = name === "aVR" ? -1 : 1;
+        var y = y0 - amp * ecgSample(phase, state.rhythmKey, phase) * (cellHeight * 0.3);
+        if (x === 0) ctx.moveTo(x0 + x, y); else ctx.lineTo(x0 + x, y);
+      }
+      ctx.stroke();
+    });
+  }
+  on("btn12Lead", function () { openModal("modal12"); });
+  var MEDS = [
+    { name: "Epinephrine 1 mg IV", action: function () { toast("Epinephrine 1 mg IV administrada"); } },
+    { name: "Amiodarone 300 mg IV", action: function () { toast("Amiodarone 300 mg IV administrada"); } },
+    { name: "Atropine 1 mg IV", action: function () { if (state.rhythmKey === "BRADY") applyRhythm("NSR"); toast("Atropine 1 mg IV administrada"); } },
+    { name: "Adenosine 6 mg IV", action: function () { if (state.rhythmKey === "TACHY") applyRhythm("NSR"); toast("Adenosine 6 mg IV administrada"); } }
+  ];
+  each(MEDS, function (med) {
+    var button = document.createElement("button"); button.type = "button"; setText(button, med.name);
+    button.onclick = function () { med.action(); closeModal("modalMeds"); };
+    byId("medsList").appendChild(button);
+  });
+  on("btnMeds", function () { openModal("modalMeds"); });
+  on("btnNibp", function () { toast("NIBP: " + byId("v-sys").textContent + "/" + byId("v-dia").textContent + " mmHg"); });
+  on("btnHelp", function () {
+    setText(byId("helpTitle"), "Help — Guía rápida");
+    byId("helpBody").innerHTML = "<p>1. Elige un ritmo en <b>Rhythm Keypad</b> o un caso en <b>Scenarios</b>.<br>2. Prueba <b>AED MODE</b> (Analyze → Charge → Shock) en VT o VF.<br>3. Activa <b>PACER</b> en bradicardia.<br>4. Pulsa <b>CPR</b> (❤) y usa <b>Espacio</b> o el botón <b>COMPRESS</b> para practicar compresiones.</p>";
+    openModal("modalHelp");
+  });
+  on("btnTasks", function () {
+    setText(byId("helpTitle"), "Tasks — Escenario actual");
+    byId("helpBody").innerHTML = "<p><b>" + state.scenario.id + " " + state.scenario.title + "</b><br>Secuencia: " + state.scenario.steps.join(" → ") + "</p>";
+    openModal("modalHelp");
+  });
+
+  // ===== MEDIOS LOCALES (SIN SUBIR ARCHIVOS) =====
+  function clearMedia(kind) {
+    var preview = byId("media" + kind + "Preview");
+    var input = byId("media" + kind);
+    if (preview && preview.pause) preview.pause();
+    if (preview) { preview.removeAttribute("src"); if (preview.load) preview.load(); }
+    if (input) input.value = "";
+    setHidden(preview, true);
+    if (mediaUrls[kind] && window.URL && window.URL.revokeObjectURL) window.URL.revokeObjectURL(mediaUrls[kind]);
+    delete mediaUrls[kind];
+    if (mediaReaders[kind] && mediaReaders[kind].readyState === 1) mediaReaders[kind].abort();
+    delete mediaReaders[kind];
+  }
+  function showMedia(kind, input) {
+    var file = input.files && input.files[0];
+    clearMedia(kind);
+    if (!file) return;
+    var preview = byId("media" + kind + "Preview");
+    if (!preview) return;
+    function display(url) { preview.src = url; setHidden(preview, false); }
+    if (window.URL && window.URL.createObjectURL) {
+      var url = window.URL.createObjectURL(file); mediaUrls[kind] = url; display(url);
+    } else if (window.FileReader) {
+      var reader = new window.FileReader(); mediaReaders[kind] = reader;
+      reader.onload = function () { if (mediaReaders[kind] === reader) { display(reader.result); delete mediaReaders[kind]; } };
+      reader.onerror = function () { toast("No se pudo abrir el archivo seleccionado"); };
+      reader.readAsDataURL(file);
+    } else toast("Este navegador no puede abrir archivos locales");
+  }
+  var mediaKinds = ["Image", "Audio", "Video"];
+  each(mediaKinds, function (kind) {
+    var input = byId("media" + kind);
+    listen(input, "change", function () { showMedia(kind, input); });
+    var preview = byId("media" + kind + "Preview");
+    listen(preview, "error", function () { if (preview.getAttribute("src")) toast("Formato no compatible con este navegador"); });
+  });
+  function openMedia(kind) { openModal("modalMedia"); if (kind) byId("media" + kind).focus(); }
+  on("btnMediaPanel", function () { openMedia(); });
+  on("btnMedia1", function () { openMedia("Image"); });
+  on("btnMedia2", function () { openMedia("Audio"); });
+  on("btnMedia3", function () { openMedia("Video"); });
+  on("btnClearMedia", function () { each(mediaKinds, clearMedia); });
+  listen(window, "beforeunload", function () { each(mediaKinds, clearMedia); });
+
+  // ===== MODO CPR =====
+  function toggleCpr(on) {
+    state.cprMode = on;
+    setHidden(byId("schedulePanel"), on); setHidden(byId("cprPanel"), !on);
+    setPressed(byId("btnCpr"), on); setPressed(byId("btnCpr2"), on);
+    syncHidden(); if (on) drawCpr();
+  }
+  on("btnCpr", function () { toggleCpr(!state.cprMode); });
+  on("btnCpr2", function () { toggleCpr(true); });
+  on("btnCprClose", function () { toggleCpr(false); });
+  function doCompress() {
+    if (!state.cprMode) return;
+    var time = now();
+    state.cprHits.push(time);
+    var recent = [];
+    each(state.cprHits, function (hit) { if (time - hit < 5000) recent.push(hit); });
+    state.cprHits = recent;
+    var elapsed = time - state.cprHits[0];
+    var rate = state.cprHits.length > 1 && elapsed > 0 ? Math.round((state.cprHits.length - 1) / (elapsed / 60000)) : 105;
+    rate = Math.max(0, Math.min(300, rate));
+    state.cprRate = rate; state.cprDepth = +(1.8 + Math.random() * 0.5).toFixed(2);
+    updateDepth(); setText(byId("v-cprrate"), rate); setText(byId("cprRateTxt"), rate);
+    byId("depthFill").style.height = Math.min(100, (state.cprDepth / 2.5) * 100) + "%";
+    var deg = Math.max(-70, Math.min(70, (rate - 110) * 1.5));
+    byId("rateNeedle").style.transform = "rotate(" + deg + "deg)";
+    var ccf = rate >= 100 && rate <= 120 ? 85 : 65;
+    setText(byId("ccfScore"), ccf); setText(byId("ccfLabel"), ccf >= 80 ? "Very Good" : "Adjust Rate");
+    drawCpr();
+  }
+  on("btnCompress", doCompress);
+  listen(window, "keydown", function (event) {
+    var target = event.target || event.srcElement;
+    var tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+    if ((event.code === "Space" || event.key === " " || event.keyCode === 32) && state.cprMode && !modalStack.length && tag !== "button" && tag !== "input" && tag !== "textarea" && tag !== "select") {
+      event.preventDefault(); if (!event.repeat) doCompress();
+    }
+  });
+
+  // ===== INICIALIZACIÓN Y FALLBACK DE RECURSOS =====
+  function checkStyles() {
+    var link = byId("appStyles");
+    var loaded = !!(link && link.sheet);
+    if (!loaded && window.getComputedStyle) {
+      var display = window.getComputedStyle(byId("app"), null).display;
+      loaded = display === "flex" || display === "-ms-flexbox";
+    }
+    if (loaded) setHidden(byId("assetNotice"), true);
+    else byId("assetNotice").innerHTML = "El JavaScript está activo, pero no se pudo cargar el CSS. Abre el proyecto completo desde un servidor HTTP/HTTPS o usa <a href='./standalone.html'>la versión de un solo archivo</a>.";
+  }
+  function checkCanvas() {
+    var canvas = byId("cv-ecg");
+    try { canvasSupported = !!(canvas && canvas.getContext && canvas.getContext("2d")); } catch (error) { canvasSupported = false; }
+    setHidden(byId("canvasNotice"), canvasSupported);
+  }
+
+  listen(window, "resize", queueResize);
+  listen(window, "orientationchange", queueResize);
+  listen(byId("appStyles"), "load", checkStyles);
+  if (window.ResizeObserver) {
+    var observer = new window.ResizeObserver(queueResize);
+    observer.observe(byId("app"));
+  }
+  applyRhythm("NSR"); syncHidden(); updateClock(); checkCanvas(); checkStyles(); primeWaves(); initialized = true;
+  byId("app").setAttribute("data-ready", "true");
+  window.setInterval(updateClock, 1000);
+  if (canvasSupported) animationFrame = frameRequest.call(window, tick);
+  if (window.addEventListener) listen(window, "pagehide", function () { if (animationFrame !== null && frameCancel) frameCancel.call(window, animationFrame); });
+  listen(window, "pageshow", function (event) { if (event.persisted && canvasSupported) { lastFrame = 0; animationFrame = frameRequest.call(window, tick); } });
+})();
+</script>
+</body>
+</html>
