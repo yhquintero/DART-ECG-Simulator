@@ -8,8 +8,8 @@ const root = path.resolve(__dirname, '..');
 
 function planTrust(platform, home, files, exists = fs.existsSync) {
   if (platform === 'win32') return [
-    { command: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.Security; $store = [System.Security.Cryptography.X509Certificates.X509Store]::new([System.Security.Cryptography.X509Certificates.StoreName]::Root, [System.Security.Cryptography.X509Certificates.StoreLocation]::CurrentUser); $store.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite); try { $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($env:DART_CA_FILE); $store.Add($certificate); } finally { $store.Close(); }"], environment: { DART_CA_FILE: files.caCer }, alternative: true },
-    { command: 'certutil.exe', args: ['-silent', '-f', '-user', '-addstore', 'Root', files.caCer], alternative: true, last: true }
+    { command: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Import-Module Microsoft.PowerShell.Security -ErrorAction Stop; Import-Module PKI -ErrorAction Stop; if (-not (Get-PSDrive -Name Cert -ErrorAction SilentlyContinue)) { New-PSDrive -Name Cert -PSProvider Certificate -Root '\\' | Out-Null }; Import-Certificate -FilePath $env:DART_CA_FILE -CertStoreLocation 'Cert:\\CurrentUser\\Root' -Confirm:$false | Out-Null"], environment: { DART_CA_FILE: files.caCer }, alternative: true },
+    { command: 'certutil.exe', args: ['-addstore', '-f', '-user', 'Root', files.caCer], input: 'Y\n', alternative: true, last: true }
   ];
   if (platform === 'darwin') {
     const database = path.posix.join(home, 'Library', 'Keychains', 'login.keychain-db');
@@ -33,17 +33,17 @@ function trustCertificate(options = {}) {
   const home = options.home || os.homedir();
   const directory = options.directory || process.env.TLS_DIR || path.join(root, '.tls');
   const certificates = options.certificates || ensureCertificates({ directory });
-  const run = options.run || ((command, args, environment) => spawnSync(command, args, { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], timeout: 15000, env: { ...process.env, ...(environment || {}) } }));
+  const run = options.run || ((command, args, environment, input) => spawnSync(command, args, { encoding: 'utf8', windowsHide: true, stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'], input, timeout: 15000, env: { ...process.env, ...(environment || {}) } }));
   const commands = planTrust(platform, home, certificates.files, options.exists || fs.existsSync);
   const failures = [];
   let alternativeSucceeded = false;
   for (const entry of commands) {
     if (entry.alternative && alternativeSucceeded) continue;
     if (entry.directory && !options.exists) fs.mkdirSync(entry.directory, { recursive: true });
-    const result = run(entry.command, entry.args, entry.environment);
+    const result = run(entry.command, entry.args, entry.environment, entry.input);
     let failure = '';
     if (result && result.error && result.error.code === 'ENOENT') failure = platform === 'linux' ? 'No se encontró certutil. Instala libnss3-tools (Debian/Ubuntu) o nss-tools (Fedora) y vuelve a ejecutar npm run trust.' : 'No se encontró ' + entry.command + '. Importa manualmente el certificado público de la CA.';
-    else if (result && result.error && result.error.code === 'ETIMEDOUT') failure = 'La instalación de la CA excedió el tiempo permitido. Importa manualmente el certificado público de la CA.';
+    else if (result && result.error && result.error.code === 'ETIMEDOUT') failure = 'La instalación de la CA excedió el tiempo permitido. Importa manualmente el certificado público de la CA.' + (result.stdout || result.stderr ? ' ' + String(result.stdout || result.stderr).trim() : '');
     else if (result && result.status !== 0 && !entry.optional) failure = (result.stderr || result.stdout || (result.error && result.error.message) || 'No se pudo instalar la CA').trim();
     if (entry.alternative) {
       if (failure) { failures.push(entry.command + ': ' + failure); if (entry.last) throw new Error(failures.join(' | ')); }

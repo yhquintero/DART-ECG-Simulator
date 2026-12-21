@@ -7,8 +7,8 @@ const files = { ca: '/tmp/example/localhost-ca.pem', caCer: 'C:\\example\\localh
 test('Windows trust imports only the public CA into the current user store without prompts', () => {
   const plan = planTrust('win32', 'C:\\Users\\example', files, () => false);
   assert.equal(plan.length, 2); assert.equal(plan[0].command, 'powershell.exe'); assert.equal(plan[1].command, 'certutil.exe');
-  assert.ok(plan[0].args.includes('-NonInteractive')); assert.ok(plan[0].args.some(value => value.includes('CurrentUser'))); assert.ok(plan[0].args.some(value => value.includes('$store.Add($certificate)')));
-  assert.deepEqual(plan[0].environment, { DART_CA_FILE: files.caCer }); assert.deepEqual(plan[1].args, ['-silent', '-f', '-user', '-addstore', 'Root', files.caCer]);
+  assert.ok(plan[0].args.includes('-NonInteractive')); assert.ok(plan[0].args.some(value => value.includes('CurrentUser'))); assert.ok(plan[0].args.some(value => value.includes('Import-Certificate'))); assert.ok(plan[0].args.some(value => value.includes('New-PSDrive')));
+  assert.deepEqual(plan[0].environment, { DART_CA_FILE: files.caCer }); assert.deepEqual(plan[1].args, ['-addstore', '-f', '-user', 'Root', files.caCer]); assert.equal(plan[1].input, 'Y\n');
   assert.ok(!JSON.stringify(plan).includes('-key.pem'));
 });
 
