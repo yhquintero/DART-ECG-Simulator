@@ -42,8 +42,10 @@
     <rect x="630" y="201" width="538" height="179" rx="9" fill="url(#micro)"/>
     <rect x="630" y="201" width="538" height="179" rx="9" fill="url(#grid)"/>
     <g clip-path="url(#waveClip)">
-      <path d="M638 314h38l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20" stroke="#38e8d8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".11"/>
-      <path d="M638 314h38l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20" stroke="url(#line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(638 0) scale(.88 1) translate(-638 0)">
+        <path d="M638 314h38l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20" stroke="#38e8d8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".11"/>
+        <path d="M638 314h38l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20" stroke="url(#line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
     </g>
     <text x="639" y="416" fill="#91a3bc" font-size="9" font-weight="700" letter-spacing="1.2">HEART RATE</text>
     <text x="639" y="454" fill="#38e8d8" font-size="33" font-weight="750">60<tspan fill="#a6b6cb" font-size="12" font-weight="600"> bpm</tspan></text>
