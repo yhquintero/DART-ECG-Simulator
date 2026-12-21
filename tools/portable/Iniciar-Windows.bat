@@ -7,6 +7,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+echo Para el candado HTTPS, ejecuta Confiar-CA-Windows.bat una vez y reinicia Chrome o Edge.
 node tools/server.js %*
 if errorlevel 1 pause
 endlocal

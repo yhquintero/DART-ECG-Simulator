@@ -3,15 +3,17 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const http = require('node:http');
 const https = require('node:https');
 const crypto = require('node:crypto');
 const { ensureCertificates, certificateInfo, hostnames } = require('../tools/tls');
-const { createServer, argumentsFor } = require('../tools/server');
+const { createServer, createDualServer, argumentsFor, redirectHost } = require('../tools/server');
 
 function temporary(t) { const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'dart-security-')); t.after(() => fs.rmSync(directory, { recursive: true, force: true })); return directory; }
 function listen(server) { return new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', () => resolve(server.address().port)); }); }
 function close(server) { return new Promise(resolve => server.close(resolve)); }
 function request(port, ca) { return new Promise((resolve, reject) => { const req = https.get({ hostname: '127.0.0.1', port, path: '/', ca }, response => { let body = ''; response.on('data', chunk => body += chunk); response.on('end', () => resolve({ status: response.statusCode, body, headers: response.headers })); }); req.on('error', reject); }); }
+function plainRequest(port, host) { return new Promise((resolve, reject) => { const req = http.get({ hostname: '127.0.0.1', port, path: '/', headers: { host } }, response => { response.resume(); response.on('end', () => resolve({ status: response.statusCode, location: response.headers.location })); }); req.on('error', reject); }); }
 
 test('EC P-256 CA and leaf have localhost/IP SANs and reusable keys', t => {
   const directory = temporary(t);
@@ -49,6 +51,7 @@ test('custom DNS and IPs are included and invalid values are rejected', t => {
   const args = argumentsFor(['--lan', '--ip', '192.168.10.25', '--dns', 'aula.example.local', '--port', '3443']);
   assert.deepEqual(args.ips, ['192.168.10.25']); assert.deepEqual(args.dns, ['aula.example.local']); assert.equal(args.port, 3443); assert.equal(args.lan, true);
   assert.throws(() => argumentsFor(['--port', '0']), /Puerto/);
+  assert.equal(argumentsFor([]).http, false); assert.equal(argumentsFor(['--http']).http, true); assert.equal(argumentsFor(['--trust']).trust, true);
 });
 
 test('static HTTP allowlist exposes only public assets and public CA', async t => {
@@ -77,4 +80,18 @@ test('HTTPS validates against the generated public CA', async t => {
   const port = await listen(server); t.after(() => close(server));
   const response = await request(port, tls.ca.toString());
   assert.equal(response.status, 200); assert.match(response.body, /DART ECG Simulator/); assert.equal(response.headers['x-content-type-options'], 'nosniff');
+});
+
+test('the same port redirects local HTTP to HTTPS and keeps preview hosts usable', async t => {
+  const directory = temporary(t);
+  const tls = ensureCertificates({ directory });
+  const server = createDualServer({ tls, tlsDirectory: directory });
+  const port = await listen(server); t.after(() => close(server));
+  const base = 'http://127.0.0.1:' + port;
+  const redirect = await fetch(base + '/standalone.html?x=1', { redirect: 'manual' });
+  assert.equal(redirect.status, 307); assert.equal(redirect.headers.get('location'), 'https://127.0.0.1:' + port + '/standalone.html?x=1'); assert.equal(redirect.headers.get('cache-control'), 'no-store');
+  const secure = await request(port, tls.ca.toString()); assert.equal(secure.status, 200); assert.match(secure.body, /DART ECG Simulator/);
+  assert.deepEqual(await plainRequest(port, 'localhost:' + port), { status: 307, location: 'https://localhost:' + port + '/' });
+  assert.deepEqual(await plainRequest(port, '3000-example.e2b.app'), { status: 200, location: undefined });
+  assert.equal(redirectHost('localhost:3000', tls.names), 'localhost:3000'); assert.equal(redirectHost('localhost.:80', tls.names), 'localhost:80'); assert.equal(redirectHost('[::1]:3000', tls.names), '[::1]:3000'); assert.equal(redirectHost('localhost.evil:3000', tls.names), ''); assert.equal(redirectHost('localhost@evil.test', tls.names), ''); assert.equal(redirectHost('localhost/path', tls.names), ''); assert.equal(redirectHost('localhost:0', tls.names), '');
 });

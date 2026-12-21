@@ -1,0 +1,28 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { planTrust, trustCertificate } = require('../tools/trust');
+
+const files = { ca: '/tmp/example/localhost-ca.pem', caCer: 'C:\\example\\localhost-ca.cer', caKey: '/tmp/example/localhost-ca-key.pem', key: '/tmp/example/localhost-key.pem' };
+
+test('Windows trust imports only the public CA into the current user store', () => {
+  const plan = planTrust('win32', 'C:\\Users\\example', files, () => false);
+  assert.deepEqual(plan, [{ command: 'certutil.exe', args: ['-f', '-user', '-addstore', 'Root', files.caCer] }]);
+  assert.ok(!plan[0].args.some(value => value.includes('-key.pem')));
+});
+
+test('macOS and Linux trust plans use user stores and no private keys', () => {
+  const mac = planTrust('darwin', '/Users/example', files, file => file.endsWith('login.keychain-db'));
+  assert.equal(mac[0].command, 'security'); assert.ok(mac[0].args.includes('/Users/example/Library/Keychains/login.keychain-db')); assert.ok(!mac[0].args.includes('-d')); assert.equal(mac[0].args.at(-1), files.ca);
+  assert.ok(!planTrust('darwin', '/Users/example', files, () => false)[0].args.includes('-k'));
+  const linux = planTrust('linux', '/home/example', files, () => false);
+  assert.equal(linux[0].args[0], '-N'); assert.equal(linux[1].args[0], '-A'); assert.ok(linux[1].args.includes('C,,')); assert.equal(linux[1].args.at(-1), files.ca);
+  assert.ok(!JSON.stringify(linux).includes('-key.pem'));
+});
+
+test('trust command reports missing tools without claiming success', () => {
+  const certificates = { files, ca: { fingerprint256: 'AA:BB' } };
+  const calls = [];
+  const result = trustCertificate({ platform: 'win32', home: 'C:\\Users\\example', certificates, run: (command, args) => { calls.push({ command, args }); return { status: 0 }; } });
+  assert.equal(result.fingerprint, 'AA:BB'); assert.equal(calls.length, 1); assert.equal(calls[0].command, 'certutil.exe');
+  assert.throws(() => trustCertificate({ platform: 'linux', home: '/home/example', certificates, exists: () => true, run: () => ({ error: { code: 'ENOENT' } }) }), /libnss3-tools/);
+});

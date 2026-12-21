@@ -54,7 +54,13 @@ Las capturas corresponden a la aplicación real; la imagen de portada es una ilu
 npm start
 ```
 
-Abre **https://localhost:3000/**. El servidor crea una CA local y un certificado EC P-256 con SAN `localhost`, `127.0.0.1` y `::1`. Si el navegador advierte, importa **solo** el certificado público de la CA: `.tls/localhost-ca.pem` (o `.tls/localhost-ca.cer` en Windows). Las claves privadas nunca se incluyen en Git ni en el paquete portátil.
+Abre **https://localhost:3000/**. El servidor crea una CA local y un certificado EC P-256 con SAN `localhost`, `127.0.0.1` y `::1`. Si escribes `http://localhost:3000/standalone.html`, el servidor redirige al mismo puerto por HTTPS; no uses `--http` para la sesión normal. El tipo de clave no basta para mostrar el candado: el navegador también debe confiar en la CA. Ejecuta una vez:
+
+```bash
+npm run trust
+```
+
+En Windows puedes usar `Confiar-CA-Windows.bat` en el ZIP. El comando instala **solo el certificado público** en el almacén del usuario (Windows: `CurrentUser\Root`; macOS: llavero de inicio de sesión; Linux: NSS si `certutil` está instalado). Reinicia Chrome/Edge/Safari y vuelve a abrir HTTPS. Firefox puede requerir importación manual de `.tls/localhost-ca.pem`. Las claves privadas nunca se incluyen en Git ni en el paquete portátil.
 
 ```bash
 npm start -- --lan                        # añade las IP locales al certificado
@@ -62,10 +68,11 @@ npm start -- --ip 192.168.1.25            # añade una IP específica
 npm start -- --dns aula.ejemplo.local     # añade un nombre DNS local
 npm start -- --cert-info                  # muestra la CA y el certificado
 npm start -- --cert-renew                 # renueva el certificado del servidor
-npm start -- --http                       # solo pruebas; sin cifrado
+npm start -- --trust                      # instala la CA pública y arranca HTTPS
+npm start -- --http                       # solo pruebas/vista previa; sin cifrado ni redirección
 ```
 
-Para LAN, abre `https://IP-DE-TU-ORDENADOR:3000/` desde otro dispositivo de la misma red y permite el puerto en el firewall. Para Internet se requiere HTTPS público con un certificado de confianza; no publiques la CA ni las claves privadas. Consulta la [guía docente](docs/GUIA-DOCENTE.md) para distinguir `file://`, localhost, LAN y HTTPS público.
+Para LAN, abre `https://IP-DE-TU-ORDENADOR:3000/` desde otro dispositivo de la misma red y permite el puerto en el firewall. Para Internet se requiere HTTPS público con un certificado de confianza; nunca publiques la clave privada de la CA ni la del servidor. Consulta la [guía docente](docs/GUIA-DOCENTE.md) para distinguir `file://`, localhost, LAN y HTTPS público.
 
 ### Opción 3 — Proyecto estático
 
@@ -85,13 +92,17 @@ npm run previews  # regenera las capturas y la imagen social
 npm run export    # genera el ZIP portátil y SHA-256
 ```
 
+Tras `npm run trust`, `npm run test:trust-browser` verifica Chrome/Edge sin ignorar errores TLS; en Linux/macOS se activa con `DART_TEST_TRUSTED_CA=1` y requiere un navegador compatible con el almacén usado.
+
 Las pruebas cubren 320/390/768/1280 px, alta densidad de píxeles, interacciones, Canvas, rutas bajo `/DART-ECG-Simulator/`, `file://`, HTTPS y el paquete portable. En Linux se usa el Chromium incluido; en Windows usa Chrome/Edge instalado o define `CHROMIUM_EXECUTABLE`. No se garantiza cada versión histórica de cada navegador; las ondas requieren JavaScript y Canvas 2D.
 
-El exportador genera `dart-ecg-simulator.zip` y `dart-ecg-simulator.zip.sha256` en la raíz (ignorados por Git), además de una carpeta portátil y copias en `dist/`. El ZIP no necesita dependencias de npm; el HTTPS opcional requiere solo Node.js 20.11+. No se incluyen claves privadas, `.git` ni `node_modules`.
+El exportador genera `dart-ecg-simulator.zip` y `dart-ecg-simulator.zip.sha256` en la raíz (ignorados por Git), además de una carpeta portátil y copias en `dist/`. El ZIP no necesita dependencias de npm; el HTTPS opcional requiere solo Node.js 20.11+. Incluye `Confiar-CA-Windows.bat` y `npm run trust`. No se incluyen claves privadas, `.git` ni `node_modules`.
 
 ## Publicar en GitHub Pages
 
-En [Settings → Pages](https://github.com/yhquintero/DART-ECG-Simulator/settings/pages) → **Build and deployment**, selecciona **GitHub Actions**. El flujo verifica `main`, la rama de trabajo `arena/0b084efd-dart-ecg-simulator` y los PR hacia `main`; publica los archivos estáticos cuando Pages está habilitado. Si no lo está, omite la publicación con un aviso. La URL prevista es `https://yhquintero.github.io/DART-ECG-Simulator/`; no se afirma que esté publicada hasta que GitHub lo confirme. Las rutas son relativas y funcionan bajo un subdirectorio.
+El flujo intenta habilitar Pages con GitHub Actions, exigir HTTPS y publicar los archivos estáticos desde `main`. La rama de trabajo y los PR se verifican sin publicar. Si la integración no tiene permisos de administración, habilítalo en [Settings → Pages](https://github.com/yhquintero/DART-ECG-Simulator/settings/pages) → **Build and deployment → GitHub Actions** y vuelve a ejecutar el flujo desde `main`. La URL prevista es `https://yhquintero.github.io/DART-ECG-Simulator/`; solo se considera publicada cuando GitHub devuelve un despliegue correcto. Las rutas son relativas y funcionan bajo un subdirectorio.
+
+El entorno histórico `github-pages` tenía una política de ramas que bloqueaba `main` (`None`); el flujo usa `github-pages-production` para no quedar bloqueado por esa política. Si prefieres el entorno estándar, autoriza `main` en [Settings → Environments](https://github.com/yhquintero/DART-ECG-Simulator/settings/environments). El flujo también intenta actualizar la descripción, los temas y la URL del repositorio; si el token no tiene permiso, no se afirma que se hayan cambiado. Un administrador puede editarlos en **About** del repositorio.
 
 ## Referencias de presentación
 
