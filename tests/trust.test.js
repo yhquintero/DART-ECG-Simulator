@@ -4,10 +4,12 @@ const { planTrust, trustCertificate } = require('../tools/trust');
 
 const files = { ca: '/tmp/example/localhost-ca.pem', caCer: 'C:\\example\\localhost-ca.cer', caKey: '/tmp/example/localhost-ca-key.pem', key: '/tmp/example/localhost-key.pem' };
 
-test('Windows trust imports only the public CA into the current user store', () => {
+test('Windows trust imports only the public CA into the current user store without prompts', () => {
   const plan = planTrust('win32', 'C:\\Users\\example', files, () => false);
-  assert.deepEqual(plan, [{ command: 'certutil.exe', args: ['-f', '-user', '-addstore', 'Root', files.caCer] }]);
-  assert.ok(!plan[0].args.some(value => value.includes('-key.pem')));
+  assert.equal(plan.length, 1); assert.equal(plan[0].command, 'powershell.exe');
+  assert.ok(plan[0].args.includes('-NonInteractive')); assert.ok(plan[0].args.some(value => value.includes('CurrentUser'))); assert.ok(plan[0].args.some(value => value.includes('$store.Add($certificate)')));
+  assert.deepEqual(plan[0].environment, { DART_CA_FILE: files.caCer });
+  assert.ok(!JSON.stringify(plan).includes('-key.pem'));
 });
 
 test('macOS and Linux trust plans use user stores and no private keys', () => {
@@ -22,7 +24,8 @@ test('macOS and Linux trust plans use user stores and no private keys', () => {
 test('trust command reports missing tools without claiming success', () => {
   const certificates = { files, ca: { fingerprint256: 'AA:BB' } };
   const calls = [];
-  const result = trustCertificate({ platform: 'win32', home: 'C:\\Users\\example', certificates, run: (command, args) => { calls.push({ command, args }); return { status: 0 }; } });
-  assert.equal(result.fingerprint, 'AA:BB'); assert.equal(calls.length, 1); assert.equal(calls[0].command, 'certutil.exe');
+  const result = trustCertificate({ platform: 'win32', home: 'C:\\Users\\example', certificates, run: (command, args, environment) => { calls.push({ command, args, environment }); return { status: 0 }; } });
+  assert.equal(result.fingerprint, 'AA:BB'); assert.equal(calls.length, 1); assert.equal(calls[0].command, 'powershell.exe'); assert.equal(calls[0].environment.DART_CA_FILE, files.caCer);
   assert.throws(() => trustCertificate({ platform: 'linux', home: '/home/example', certificates, exists: () => true, run: () => ({ error: { code: 'ENOENT' } }) }), /libnss3-tools/);
+  assert.throws(() => trustCertificate({ platform: 'win32', home: 'C:\\Users\\example', certificates, run: () => ({ error: { code: 'ETIMEDOUT' } }) }), /tiempo permitido/);
 });

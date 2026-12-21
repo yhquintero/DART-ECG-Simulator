@@ -7,7 +7,7 @@ const { ensureCertificates } = require('./tls');
 const root = path.resolve(__dirname, '..');
 
 function planTrust(platform, home, files, exists = fs.existsSync) {
-  if (platform === 'win32') return [{ command: 'certutil.exe', args: ['-f', '-user', '-addstore', 'Root', files.caCer] }];
+  if (platform === 'win32') return [{ command: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; $store = New-Object -TypeName System.Security.Cryptography.X509Certificates.X509Store -ArgumentList 'Root','CurrentUser'; $store.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite); try { $certificate = New-Object -TypeName System.Security.Cryptography.X509Certificates.X509Certificate2 -ArgumentList $env:DART_CA_FILE; $store.Add($certificate); } finally { $store.Close(); }"], environment: { DART_CA_FILE: files.caCer } }];
   if (platform === 'darwin') {
     const database = path.posix.join(home, 'Library', 'Keychains', 'login.keychain-db');
     const legacy = path.posix.join(home, 'Library', 'Keychains', 'login.keychain');
@@ -30,15 +30,16 @@ function trustCertificate(options = {}) {
   const home = options.home || os.homedir();
   const directory = options.directory || process.env.TLS_DIR || path.join(root, '.tls');
   const certificates = options.certificates || ensureCertificates({ directory });
-  const run = options.run || ((command, args) => spawnSync(command, args, { encoding: 'utf8', windowsHide: true }));
+  const run = options.run || ((command, args, environment) => spawnSync(command, args, { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], timeout: 30000, env: { ...process.env, ...(environment || {}) } }));
   const commands = planTrust(platform, home, certificates.files, options.exists || fs.existsSync);
   for (const entry of commands) {
     if (entry.directory && !options.exists) fs.mkdirSync(entry.directory, { recursive: true });
-    const result = run(entry.command, entry.args);
+    const result = run(entry.command, entry.args, entry.environment);
     if (result && result.error && result.error.code === 'ENOENT') {
       throw new Error(platform === 'linux' ? 'No se encontró certutil. Instala libnss3-tools (Debian/Ubuntu) o nss-tools (Fedora) y vuelve a ejecutar npm run trust.' : 'No se encontró ' + entry.command + '. Importa manualmente el certificado público de la CA.');
     }
-    if (result && result.status !== 0 && !entry.optional) throw new Error((result.stderr || result.stdout || 'No se pudo instalar la CA').trim());
+    if (result && result.error && result.error.code === 'ETIMEDOUT') throw new Error('La instalación de la CA excedió el tiempo permitido. Importa manualmente el certificado público de la CA.');
+    if (result && result.status !== 0 && !entry.optional) throw new Error((result.stderr || result.stdout || (result.error && result.error.message) || 'No se pudo instalar la CA').trim());
   }
   return { platform, fingerprint: certificates.ca.fingerprint256, files: certificates.files, commands };
 }
