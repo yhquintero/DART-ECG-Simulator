@@ -86,6 +86,17 @@
   var mediaUrls = {};
   var mediaReaders = {};
 
+  function setLanguage(language) {
+    if (language !== "en" && language !== "es") language = "es";
+    each($$("[data-es][data-en]"), function (el) { setText(el, el.getAttribute("data-" + language)); });
+    each($$("[data-es-label][data-en-label]"), function (el) { el.setAttribute("aria-label", el.getAttribute("data-" + language + "-label")); });
+    each($$("[data-language-scope]"), function (el) { el.setAttribute("lang", language); });
+    each($$("[data-language]"), function (button) { setPressed(button, data(button, "language") === language); });
+    try { if (window.localStorage) window.localStorage.setItem("dart-presentation-language", language); } catch (error) {}
+  }
+  each($$("[data-language]"), function (button) { button.onclick = function () { setLanguage(data(button, "language")); }; });
+  try { if (window.localStorage) setLanguage(window.localStorage.getItem("dart-presentation-language") || "es"); } catch (error) { setLanguage("es"); }
+
   function toast(message) {
     var el = byId("toast");
     if (!el) return;
@@ -238,13 +249,13 @@
   }
 
   function clearCanvas(canvas, color) {
-    canvas.ctx.fillStyle = color || "#1c2630";
+    canvas.ctx.fillStyle = color || "#101d2b";
     canvas.ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
   function clearAhead(ctx, x, width, height) {
     var gap = 14;
-    ctx.fillStyle = "#1c2630";
+    ctx.fillStyle = "#101d2b";
     if (x + gap <= width) ctx.fillRect(x, 0, gap, height);
     else { ctx.fillRect(x, 0, width - x, height); ctx.fillRect(0, 0, x + gap - width, height); }
   }

@@ -1,0 +1,48 @@
+# Guía docente y de uso seguro
+
+DART ECG Simulator es una herramienta de **formación y demostración**. No es un dispositivo médico, no está validado clínicamente y no sustituye atención clínica, protocolos institucionales, evaluación profesional ni la práctica con equipamiento certificado. No usa datos reales de pacientes; las ondas y valores son simulados.
+
+## Preparación de una sesión
+
+1. Define un objetivo observable: reconocer un ritmo, comunicar hallazgos, coordinar un equipo o practicar una secuencia de decisiones. No evalúes competencia clínica solo con este simulador.
+2. Explica al grupo que las derivaciones son una vista educativa generada desde el mismo ritmo, que los medicamentos son demostraciones y que los valores de RCP son simulados. No introduzcas datos identificables de pacientes.
+3. Selecciona un caso desde **Scenarios** o un ritmo desde **Rhythm Keypad**. Usa **Previous / Next** para avanzar y **Reset** para repetir. Si se necesita una pausa, usa **Stop**; **Resume** reanuda.
+4. Ofrece opciones de acceso: teclado, controles táctiles, ocultar paneles y pantalla ampliada. Si el navegador no permite pantalla completa, el botón ofrece una vista ampliada alternativa. Respeta las preferencias de movimiento reducido.
+5. Evita dar por validada una intervención: los botones AED y Pacer son demostrativos y no representan un algoritmo clínico completo. Para evaluación clínica utiliza protocolos vigentes y equipamiento homologado.
+
+## Debriefing breve (10–15 minutos)
+
+- **Reacciones:** ¿qué observaste y qué te sorprendió? Permite una respuesta sin juicios.
+- **Descripción:** reconstruye el caso con datos observables y evita atribuir intenciones.
+- **Análisis:** pregunta qué hipótesis guiaron las decisiones y qué señales se usaron; contrasta con los objetivos y con el protocolo institucional vigente.
+- **Resumen:** acuerda una o dos acciones concretas para repetir; practica de nuevo y compara el progreso, no solo el resultado final.
+
+La estructura está orientada a objetivos de aprendizaje y debriefing, no a certificar competencias. Para comunicación de equipo, practica mensajes claros (SBAR), confirmación con lectura de vuelta y delegación explícita. Para retención, combina práctica breve, repetición distribuida y retroalimentación; ofrece instrucciones en texto y de forma verbal cuando sea posible.
+
+## Seguridad y privacidad
+
+| Modo | Qué ofrece | Qué no ofrece |
+| --- | --- | --- |
+| `standalone.html` (`file://`) | Sin instalación ni conexión; CSS y JavaScript incluidos; archivos multimedia locales | No es un servidor ni HTTPS; las funciones del navegador pueden variar |
+| HTTPS localhost | EC P-256, SAN `localhost`, `127.0.0.1` y `::1`; CA local generada al arrancar | No es una CA pública; el navegador puede advertir hasta que importes su certificado público |
+| HTTPS LAN | Incluye IP de la red con `--lan` o `--ip`; cifrado entre equipos | Cada equipo debe confiar en la CA pública local si corresponde; no lo expongas a Internet |
+| HTTPS público | Para Internet, usa un certificado público de confianza de tu proveedor o GitHub Pages si está habilitado | Este proyecto no genera ni distribuye certificados públicos de confianza |
+
+### HTTPS local: Windows, macOS y Linux
+
+1. Instala Node.js 20.11 o superior si quieres un servidor local. El HTML autónomo no necesita Node.js.
+2. Ejecuta `npm start` o el lanzador portátil correspondiente. Abre `https://localhost:3000/`.
+3. Si el navegador avisa, importa **solo** `.tls/localhost-ca.pem` (o `.tls/localhost-ca.cer` en Windows) en el almacén de confianza de tu equipo/navegador. No importes ni compartas `localhost-ca-key.pem` ni `localhost-key.pem`. Las claves privadas se generan localmente y quedan fuera de Git y del ZIP.
+4. Para usar la misma red local: `npm start -- --lan`. Usa `--ip 192.168.1.25` o `--dns aula.ejemplo.local` si necesitas nombres o direcciones adicionales; añade el nombre al DNS/hosts del dispositivo si corresponde. No expongas el servidor a Internet con la CA local.
+5. `npm start -- --cert-info` muestra metadatos; `--cert-renew` renueva el certificado del servidor manteniendo la CA; `--renew-ca` reemplaza la CA y requiere volver a confiar en ella. `--http` está disponible solo para pruebas o vistas previas locales y no cifra el tráfico.
+
+Los archivos multimedia se abren desde el dispositivo y no se suben. No guardes información personal ni de pacientes en el simulador, en capturas de pantalla, en el ZIP ni en un issue público. Si usas un navegador compartido, cierra la sesión y elimina archivos locales según la política de tu institución.
+
+## Referencias de formación (no validación clínica del simulador)
+
+- [INACSL — Healthcare Simulation Standards of Best Practice](https://www.inacsl.org/healthcare-simulation-standards): diseño, facilitación, debriefing y evaluación de simulación.
+- [AHA — CPR & ECC Guidelines](https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines): referencia clínica vigente para formación; no afirma que el simulador implemente o valide sus algoritmos.
+- [PEARLS — Eppich y Cheng, 2015](https://doi.org/10.1097/SIH.0000000000000072): marco de debriefing con autoevaluación, discusión focalizada y retroalimentación dirigida.
+- [AHRQ — TeamSTEPPS](https://www.ahrq.gov/teamstepps-program/index.html): comunicación, trabajo en equipo y seguridad del paciente.
+- [Dunlosky et al. — Improving Students’ Learning With Effective Learning Techniques](https://doi.org/10.1177/1529100612453266): práctica y repetición distribuida.
+- [CAST — Universal Design for Learning Guidelines 3.0](https://udlguidelines.cast.org/): alternativas de representación, acción y participación.
