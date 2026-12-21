@@ -3,3 +3,7 @@ dist/
 coverage/
 playwright-report/
 .DS_Store
+.tls/
+dart-ecg-simulator.zip
+dart-ecg-simulator.zip.sha256
+dart-ecg-simulator-portable/

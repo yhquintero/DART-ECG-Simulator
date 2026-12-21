@@ -1,0 +1,8 @@
+{
+  "name": "dart-ecg-simulator-portable",
+  "version": "1.0.0",
+  "private": true,
+  "description": "DART ECG Simulator portable: offline HTML and optional localhost HTTPS.",
+  "scripts": { "start": "node tools/server.js" },
+  "engines": { "node": ">=20.11.0" }
+}

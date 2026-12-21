@@ -2,9 +2,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
-const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const css = fs.readFileSync(path.join(root, 'css', 'style.css'), 'utf8');
-const js = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
+function source(file) { return fs.readFileSync(path.join(root, file), 'utf8').replace(/\r\n/g, '\n'); }
+const html = source('index.html');
+const css = source('css/style.css');
+const js = source('js/app.js');
 const stylesheet = /<link\b[^>]*href="\.\/css\/style\.css"[^>]*>/i;
 const script = /<script\b[^>]*src="\.\/js\/app\.js"[^>]*><\/script>/i;
 
@@ -20,7 +21,7 @@ const standalone = html
 const destination = path.join(root, 'standalone.html');
 
 if (process.argv.includes('--check')) {
-  if (!fs.existsSync(destination) || fs.readFileSync(destination, 'utf8') !== standalone) {
+  if (!fs.existsSync(destination) || fs.readFileSync(destination, 'utf8').replace(/\r\n/g, '\n') !== standalone) {
     console.error('standalone.html no está actualizado. Ejecuta npm run build.');
     process.exitCode = 1;
   } else {

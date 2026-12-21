@@ -7,9 +7,21 @@
 <meta name="theme-color" content="#141b22">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="Simulador educativo de ECG, ritmos cardíacos y RCP que funciona sin servicios externos.">
-<title>DART Sim Pro — Simulador ECG Offline</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141b22'/%3E%3Cpath d='M5 33h13l6-13 9 28 8-20 5 5h13' fill='none' stroke='%232dd4d4' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="DART ECG Simulator: simulador educativo de ECG, ritmos cardíacos y RCP. Interactivo, sin conexión y sin datos de pacientes. / Interactive ECG and CPR training, offline and without patient data.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DART ECG Simulator">
+<meta property="og:title" content="DART ECG Simulator — Simulación que conecta">
+<meta property="og:description" content="ECG, RCP y escenarios interactivos para la formación. Sin conexión, sin datos de pacientes. / Interactive ECG and CPR training, offline and without patient data.">
+<meta property="og:image" content="https://yhquintero.github.io/DART-ECG-Simulator/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="DART ECG Simulator: monitor educativo de ECG y RCP con ondas cian y violetas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DART ECG Simulator — Simulación que conecta">
+<meta name="twitter:description" content="ECG y RCP para la formación. Sin conexión, sin datos de pacientes. / ECG and CPR for training. Offline, without patient data.">
+<meta name="twitter:image" content="https://yhquintero.github.io/DART-ECG-Simulator/assets/social-preview.png">
+<title>DART ECG Simulator — Simulación que conecta / ECG &amp; CPR Training</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230d1724'/%3E%3Cpath d='M6 33h12l6-13 9 28 8-20 5 5h12' fill='none' stroke='%2338e8d8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./css/style.css" id="appStyles">
 </head>
 <body>
@@ -34,9 +46,61 @@
   <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10m5-8a9 9 0 1 1-10 0"/></symbol>
   <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2-6-2m12 4v-3.3a2.9 2.9 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.4 4.4 0 0 0-.1-3.3s-1-.3-3.5 1.3a12 12 0 0 0-6.4 0C6 2.4 5 2.7 5 2.7A4.4 4.4 0 0 0 4.9 6a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6A2.9 2.9 0 0 0 8.3 18V21"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 11h3l2-4 3 7 2-3h2"/></symbol>
 </svg>
+<a class="skip-link" href="#simulador" data-language-scope data-es="Saltar al simulador" data-en="Skip to simulator">Saltar al simulador</a>
+<div class="site-shell" data-language-scope>
+  <header class="site-header" aria-label="Navegación del proyecto" data-es-label="Navegación del proyecto" data-en-label="Project navigation">
+    <a class="brand" href="#inicio" aria-label="DART ECG Simulator, inicio" data-es-label="DART ECG Simulator, inicio" data-en-label="DART ECG Simulator, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 21h8l4-9 6 18 5-13 3 4h6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><strong>DART<span>.</span></strong><small>ECG SIMULATOR</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones" data-es-label="Secciones" data-en-label="Sections">
+      <a href="#simulador" data-es="Simulador" data-en="Simulator">Simulador</a>
+      <a href="#capacidades" data-es="Capacidades" data-en="Features">Capacidades</a>
+      <a href="https://github.com/yhquintero/DART-ECG-Simulator" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio en GitHub" data-es-label="Ver repositorio en GitHub" data-en-label="View repository on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github" xlink:href="#i-github"/></svg><span>GitHub</span></a>
+    </nav>
+    <div class="language-switch" role="group" aria-label="Idioma de la presentación" data-es-label="Idioma de la presentación" data-en-label="Presentation language"><button type="button" data-language="es" aria-pressed="true" aria-label="Español">ES</button><button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button></div>
+  </header>
+
+  <div class="landing-main" id="inicio">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span><span data-es="SIMULACIÓN CLÍNICA / EDUCACIÓN" data-en="CLINICAL SIMULATION / EDUCATION">SIMULACIÓN CLÍNICA / EDUCACIÓN</span></p>
+        <h1 id="heroTitle"><span data-es="Simulación" data-en="Simulation">Simulación</span><br><em data-es="que conecta." data-en="that connects.">que conecta.</em></h1>
+        <p class="hero-description" data-es="Explora el ritmo del corazón. Practica ECG, RCP y escenarios de emergencia en un monitor interactivo, sin conexión y sin datos de pacientes." data-en="Explore the rhythm of the heart. Practice ECG, CPR and emergency scenarios on an interactive monitor, offline and without patient data.">Explora el ritmo del corazón. Practica ECG, RCP y escenarios de emergencia en un monitor interactivo, sin conexión y sin datos de pacientes.</p>
+        <div class="hero-actions">
+          <a class="action primary-action" href="#simulador"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play" xlink:href="#i-play"/></svg><span data-es="Abrir simulador" data-en="Open simulator">Abrir simulador</span><svg class="icon action-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" xlink:href="#i-arrow"/></svg></a>
+          <a class="action secondary-action" href="./standalone.html" download="DART-ECG-Simulator.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" xlink:href="#i-download"/></svg><span data-es="Descargar offline" data-en="Download offline">Descargar offline</span></a>
+        </div>
+        <p class="hero-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield" xlink:href="#i-shield"/></svg><span data-es="Solo formación. No es un dispositivo médico ni sustituye atención clínica." data-en="Training only. Not a medical device and not a substitute for clinical care.">Solo formación. No es un dispositivo médico ni sustituye atención clínica.</span></p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="signal-card">
+          <div class="signal-top"><span><i></i> DART / LIVE SIGNAL</span><span>ECG · II</span></div>
+          <div class="signal-grid"><svg viewBox="0 0 600 160" preserveAspectRatio="none"><defs><linearGradient id="signalStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38e8d8"/><stop offset="60%" stop-color="#38e8d8"/><stop offset="100%" stop-color="#8b7cff"/></linearGradient></defs><path class="signal-glow" d="M0 104H43l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22l10-13 14 13h34l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22l10-13 14 13h34l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22"/><path class="signal-line" d="M0 104H43l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22l10-13 14 13h34l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22l10-13 14 13h34l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22"/></svg></div>
+          <div class="signal-bottom"><div><small>HEART RATE</small><strong>60<span> bpm</span></strong></div><div><small>STATUS</small><strong class="signal-status">NORMAL<span> / NSR</span></strong></div><div class="signal-mark"><svg class="icon" viewBox="0 0 24 24"><use href="#i-wave" xlink:href="#i-wave"/></svg></div></div>
+        </div>
+        <div class="signal-caption"><span>01 / SIGNAL LAB</span><span>OFFLINE · CANVAS 2D</span></div>
+      </div>
+    </section>
+
+    <section class="capabilities" id="capacidades" aria-label="Capacidades del simulador" data-es-label="Capacidades del simulador" data-en-label="Simulator features">
+      <div class="capability"><span class="capability-number">09</span><div><strong data-es="Ritmos cardíacos" data-en="Cardiac rhythms">Ritmos cardíacos</strong><small data-es="De sinusal a fibrilación" data-en="From sinus to fibrillation">De sinusal a fibrilación</small></div></div>
+      <div class="capability"><span class="capability-number">12</span><div><strong data-es="Derivaciones" data-en="Leads">Derivaciones</strong><small data-es="Vista educativa del ECG" data-en="Educational ECG view">Vista educativa del ECG</small></div></div>
+      <div class="capability"><span class="capability-number">100<span>%</span></span><div><strong data-es="Local y privado" data-en="Local &amp; private">Local y privado</strong><small data-es="Sin cuentas ni nube" data-en="No accounts or cloud">Sin cuentas ni nube</small></div></div>
+    </section>
+  </div>
+</div>
+
 <div id="assetNotice" class="asset-notice" role="status">Cargando el simulador… Si solo ves texto, activa JavaScript y abre el proyecto completo desde un servidor HTTP/HTTPS o usa <a href="./standalone.html">la versión de un solo archivo</a>.</div>
 <noscript><div class="asset-notice">JavaScript está desactivado. Actívalo para ver las ondas y usar los controles del simulador.</div></noscript>
+<main class="simulator-shell" id="simulador" data-language-scope>
+  <div class="simulator-heading"><div><p class="eyebrow"><span></span><span data-es="ENTORNO INTERACTIVO" data-en="INTERACTIVE ENVIRONMENT">ENTORNO INTERACTIVO</span></p><h2 data-es="Monitor de simulación" data-en="Simulation monitor">Monitor de simulación</h2></div><span class="monitor-status"><i></i><span data-es="LISTO PARA PRACTICAR" data-en="READY TO PRACTICE">LISTO PARA PRACTICAR</span></span></div>
 <div id="app">
   <!-- ===== TOP BAR ===== -->
   <header id="topbar" aria-label="Controles del simulador">
@@ -57,7 +121,7 @@
   <div id="canvasNotice" class="asset-notice hidden" role="status">Este navegador no puede dibujar Canvas. Los valores y controles siguen disponibles; para ver las ondas usa un navegador actualizado.</div>
 
   <!-- ===== MAIN: WAVEFORMS + RIGHT PANEL ===== -->
-  <main id="main">
+  <section id="main" aria-label="Monitor de signos vitales y herramientas">
     <section id="monitors" aria-label="Monitor de signos vitales">
       <!-- ECG -->
       <div class="wave-row" id="row-ecg">
@@ -129,7 +193,7 @@
         <small id="rhythmDesc">Normal</small>
       </div>
     </aside>
-  </main>
+  </section>
 
   <!-- ===== BOTTOM DECK ===== -->
   <section id="deck" aria-label="Controles de simulación">
@@ -197,6 +261,11 @@
     </div>
   </section>
 </div>
+</main>
+<footer class="site-footer" data-language-scope>
+  <div><a class="footer-brand" href="#inicio">DART<span>.</span> <small>ECG SIMULATOR</small></a><p data-es="Formación, práctica y exploración. Sin datos de pacientes." data-en="Training, practice and exploration. No patient data.">Formación, práctica y exploración. Sin datos de pacientes.</p></div>
+  <div><p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield" xlink:href="#i-shield"/></svg><span data-es="Solo uso educativo. No es un dispositivo médico." data-en="Educational use only. Not a medical device.">Solo uso educativo. No es un dispositivo médico.</span></p><a href="https://github.com/yhquintero/DART-ECG-Simulator" target="_blank" rel="noopener noreferrer">GitHub / yhquintero <span aria-hidden="true">↗</span></a></div>
+</footer>
 
 <!-- ===== MODALS ===== -->
 <div class="modal hidden" id="modalScenarios" role="dialog" aria-modal="true" aria-labelledby="scenariosTitle" aria-hidden="true">

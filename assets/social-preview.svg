@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse"><stop stop-color="#0a1420"/><stop offset=".58" stop-color="#101c2d"/><stop offset="1" stop-color="#12162b"/></linearGradient>
+    <radialGradient id="cyan" cx="0" cy="0" r="1" gradientTransform="translate(1030 320) rotate(180) scale(480 420)" gradientUnits="userSpaceOnUse"><stop stop-color="#12575b" stop-opacity=".38"/><stop offset="1" stop-color="#12575b" stop-opacity="0"/></radialGradient>
+    <radialGradient id="violet" cx="0" cy="0" r="1" gradientTransform="translate(1180 100) rotate(140) scale(390 310)" gradientUnits="userSpaceOnUse"><stop stop-color="#5b42a1" stop-opacity=".3"/><stop offset="1" stop-color="#5b42a1" stop-opacity="0"/></radialGradient>
+    <linearGradient id="line" x1="601" y1="325" x2="1210" y2="325" gradientUnits="userSpaceOnUse"><stop stop-color="#38e8d8"/><stop offset=".65" stop-color="#38e8d8"/><stop offset="1" stop-color="#a99cff"/></linearGradient>
+    <linearGradient id="panel" x1="625" y1="160" x2="1200" y2="500" gradientUnits="userSpaceOnUse"><stop stop-color="#132537"/><stop offset="1" stop-color="#111b2d"/></linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0v28" stroke="#4a718b" stroke-opacity=".19"/></pattern>
+    <pattern id="micro" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M7 0H0v7" stroke="#4a718b" stroke-opacity=".07"/></pattern>
+    <clipPath id="waveClip"><rect x="630" y="201" width="538" height="179" rx="9"/></clipPath>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#cyan)"/>
+  <rect width="1280" height="640" fill="url(#violet)"/>
+  <path d="M0 90h1280M0 552h1280M74 0v640M1206 0v640" stroke="#263a50" stroke-opacity=".5"/>
+  <circle cx="74" cy="90" r="3" fill="#38e8d8"/><circle cx="1206" cy="552" r="3" fill="#a99cff"/>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <rect x="75" y="43" width="36" height="36" rx="9" fill="#14313c" stroke="#2b6570"/>
+    <path d="M81 62h8l3-7 5 14 4-10 3 3h5" stroke="#38e8d8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="121" y="68" fill="#edf4ff" font-size="20" font-weight="750" letter-spacing="2">DART<tspan fill="#38e8d8">.</tspan></text>
+    <text x="206" y="67" fill="#a6b6cb" font-size="10" font-weight="650" letter-spacing="2">ECG SIMULATOR</text>
+    <text x="1040" y="66" fill="#a6b6cb" font-size="11" font-weight="650" letter-spacing="1.5">EDUCATION / 01</text>
+    <circle cx="1192" cy="61" r="4" fill="#38e8d8"/>
+    <text x="75" y="151" fill="#65f2e4" font-size="13" font-weight="700" letter-spacing="2.3">SIMULACIÓN CLÍNICA / CLINICAL SIMULATION</text>
+    <text x="71" y="243" fill="#edf4ff" font-size="76" font-weight="750" letter-spacing="-3">DART ECG</text>
+    <text x="71" y="322" fill="#38e8d8" font-size="76" font-weight="750" letter-spacing="-3">Simulator<tspan fill="#a99cff">.</tspan></text>
+    <text x="76" y="371" fill="#a6b6cb" font-size="18" font-weight="500">Simulación que conecta. / Simulation that connects.</text>
+    <text x="76" y="403" fill="#a6b6cb" font-size="15">ECG, RCP y escenarios interactivos. Sin conexión.</text>
+    <text x="76" y="428" fill="#a6b6cb" font-size="15">Interactive ECG, CPR and scenarios. Offline.</text>
+    <rect x="76" y="466" width="170" height="40" rx="9" fill="#38e8d8"/>
+    <path d="M93 486l8-5v10l-8-5Z" fill="#0a1923"/>
+    <text x="110" y="491" fill="#0a1923" font-size="13" font-weight="750">ABRIR / OPEN</text>
+    <rect x="258" y="466" width="146" height="40" rx="9" fill="#142337" stroke="#2a3e55"/>
+    <text x="277" y="491" fill="#edf4ff" font-size="13" font-weight="650">100% LOCAL</text>
+    <rect x="621" y="157" width="584" height="343" rx="22" fill="#0b1422" opacity=".65"/>
+    <rect x="607" y="145" width="584" height="343" rx="22" fill="url(#panel)" stroke="#2a465a"/>
+    <path d="M627 146h540" stroke="#38e8d8" stroke-opacity=".65"/>
+    <circle cx="638" cy="177" r="4" fill="#38e8d8"/>
+    <text x="650" y="181" fill="#c6d5e8" font-size="11" font-weight="650" letter-spacing="1.3">DART / LIVE SIGNAL</text>
+    <text x="1095" y="181" fill="#a6b6cb" font-size="11" font-weight="650" letter-spacing="1.3">ECG · II</text>
+    <rect x="629" y="200" width="540" height="181" rx="10" fill="#0d1928" stroke="#243d53"/>
+    <rect x="630" y="201" width="538" height="179" rx="9" fill="url(#micro)"/>
+    <rect x="630" y="201" width="538" height="179" rx="9" fill="url(#grid)"/>
+    <g clip-path="url(#waveClip)">
+      <g transform="translate(638 0) scale(.88 1) translate(-638 0)">
+        <path d="M638 314h38l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20" stroke="#38e8d8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".11"/>
+        <path d="M638 314h38l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20l11-15 15 15h31l9-9 8 9h20l10-13 8 13h20l9 9 11-65 11 108 11-62 9 10h20" stroke="url(#line)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <text x="639" y="416" fill="#91a3bc" font-size="9" font-weight="700" letter-spacing="1.2">HEART RATE</text>
+    <text x="639" y="454" fill="#38e8d8" font-size="33" font-weight="750">60<tspan fill="#a6b6cb" font-size="12" font-weight="600"> bpm</tspan></text>
+    <text x="777" y="416" fill="#91a3bc" font-size="9" font-weight="700" letter-spacing="1.2">STATUS</text>
+    <text x="777" y="447" fill="#c8bdff" font-size="20" font-weight="750">NORMAL<tspan fill="#a6b6cb" font-size="11" font-weight="600"> / NSR</tspan></text>
+    <rect x="1106" y="414" width="43" height="43" rx="10" fill="#241f3d" stroke="#464072"/>
+    <path d="M1114 436h6l3-7 5 14 4-9 3 2h6" stroke="#a99cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="620" y="516" fill="#91a3bc" font-size="10" font-weight="650" letter-spacing="1.4">01 / SIGNAL LAB</text>
+    <text x="1047" y="516" fill="#91a3bc" font-size="10" font-weight="650" letter-spacing="1.4">OFFLINE · CANVAS 2D</text>
+    <text x="76" y="584" fill="#91a3bc" font-size="12">Solo formación. No es un dispositivo médico. / Educational use only. Not a medical device.</text>
+    <text x="1093" y="584" fill="#65f2e4" font-size="12" font-weight="650">09 RHYTHMS</text>
+  </g>
+</svg>

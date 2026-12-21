@@ -2,14 +2,12 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const zlib = require('node:zlib');
-const { Readable } = require('node:stream');
 const { pathToFileURL } = require('node:url');
-const tar = require('tar-fs');
 const { chromium } = require('playwright-core');
-const chromiumBinary = require('@sparticuz/chromium');
 const acorn = require('acorn');
 const { createServer } = require('../tools/server');
+const { resolveBrowser, browserLibraries, browserArgs } = require('../tools/browser');
+const { ensureCertificates } = require('../tools/tls');
 
 const root = path.resolve(__dirname, '..');
 const app = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
@@ -23,22 +21,6 @@ function listen(server) {
   });
 }
 function close(server) { return new Promise(resolve => server.close(resolve)); }
-async function browserLibraries() {
-  if (process.platform !== 'linux' || process.env.CHROMIUM_EXECUTABLE) return {};
-  const directory = path.join(os.tmpdir(), 'al2023');
-  const library = path.join(directory, 'lib');
-  if (!fs.existsSync(path.join(library, 'libnspr4.so'))) {
-    fs.mkdirSync(directory, { recursive: true });
-    const archive = path.join(path.dirname(require.resolve('@sparticuz/chromium')), '..', '..', 'bin', 'al2023.tar.br');
-    await new Promise((resolve, reject) => {
-      const extract = tar.extract(directory);
-      extract.on('error', reject);
-      extract.on('finish', resolve);
-      Readable.from(zlib.brotliDecompressSync(fs.readFileSync(archive))).pipe(extract);
-    });
-  }
-  return { LD_LIBRARY_PATH: [library, process.env.LD_LIBRARY_PATH].filter(Boolean).join(':') };
-}
 function hidden(locator) { return locator.evaluate(el => el.classList.contains('hidden')); }
 async function text(locator, expected) { assert.equal((await locator.textContent()).trim(), expected); }
 async function waitReady(page) { await page.waitForSelector('#app[data-ready="true"]', { timeout: 8000 }); }
@@ -172,9 +154,14 @@ async function interactions(page) {
   const projectServer = createServer({ basePath: '/DART-ECG-Simulator' });
   const origin = await listen(rootServer);
   const projectOrigin = await listen(projectServer);
-  const executablePath = process.env.CHROMIUM_EXECUTABLE || await chromiumBinary.executablePath();
-  const environment = await browserLibraries();
-  const args = chromiumBinary.args.filter(arg => !arg.startsWith('--headless') && arg !== '--single-process' && arg !== '--disable-web-security' && arg !== '--allow-running-insecure-content' && arg !== '--disable-site-isolation-trials');
+  const tlsDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'dart-browser-tls-'));
+  const tls = ensureCertificates({ directory: tlsDirectory });
+  const secureServer = createServer({ tls, tlsDirectory });
+  const secureOrigin = (await listen(secureServer)).replace('http:', 'https:');
+  const resolved = await resolveBrowser();
+  const executablePath = resolved.executablePath;
+  const environment = await browserLibraries(resolved.bundled);
+  const args = browserArgs(resolved.bundled);
   let browser;
   const errors = [];
   const viewports = [
@@ -194,6 +181,15 @@ async function interactions(page) {
       await page.goto(origin + '/index.html', { waitUntil: 'networkidle' });
       await waitReady(page);
       await assertViewport(page, viewport.width, viewport.height);
+      assert.equal(await page.locator('main').count(), 1);
+      assert.equal(await page.locator('.hero h1').textContent(), 'Simulaciónque conecta.');
+      assert.equal(await page.locator('.hero-actions a').first().getAttribute('href'), '#simulador');
+      assert.equal(await page.locator('.hero-actions a').last().getAttribute('href'), './standalone.html');
+      await page.locator('[data-language="en"]').click();
+      assert.equal(await page.locator('.hero h1').textContent(), 'Simulationthat connects.');
+      assert.equal(await page.locator('[data-language="en"]').getAttribute('aria-pressed'), 'true');
+      await page.locator('[data-language="es"]').click();
+      assert.equal(await page.locator('.hero h1').textContent(), 'Simulaciónque conecta.');
       await canvasHasWave(page, 'cv-ecg');
       const css = responses.find(response => response.url().endsWith('/css/style.css'));
       const js = responses.find(response => response.url().endsWith('/js/app.js'));
@@ -226,6 +222,7 @@ async function interactions(page) {
     await waitReady(page);
     assert.equal(await hidden(page.locator('#assetNotice')), true);
     assert.ok(!standaloneRequests.some(url => /\/(css\/style\.css|js\/app\.js)$/.test(url)));
+    assert.ok(!standaloneRequests.some(url => /^https?:/.test(url) && !url.startsWith(projectOrigin)));
     await canvasHasWave(page, 'cv-ecg');
     console.log('✓ Versión de un solo archivo sin peticiones CSS/JS');
 
@@ -238,9 +235,43 @@ async function interactions(page) {
     console.log('✓ Versión de un solo archivo abierta directamente (file://)');
     await context.close();
 
+    const secureContext = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 800 } });
+    const securePage = await secureContext.newPage();
+    securePage.on('pageerror', error => errors.push(error.message));
+    await securePage.goto(secureOrigin, { waitUntil: 'networkidle' });
+    await waitReady(securePage);
+    assert.equal(await securePage.evaluate(() => window.isSecureContext), true);
+    await canvasHasWave(securePage, 'cv-ecg');
+    const caResponse = await secureContext.request.get(secureOrigin + '/.tls/localhost-ca.pem');
+    assert.equal(caResponse.status(), 200);
+    assert.match(await caResponse.text(), /BEGIN CERTIFICATE/);
+    const privateResponse = await secureContext.request.get(secureOrigin + '/.tls/localhost-key.pem');
+    assert.equal(privateResponse.status(), 404);
+    await secureContext.close();
+    console.log('✓ HTTPS localhost: contexto seguro y CA pública sin exponer claves');
+
+    const fallbackContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await fallbackContext.addInitScript(() => {
+      HTMLCanvasElement.prototype.getContext = function () { return null; };
+      ['requestFullscreen', 'webkitRequestFullscreen', 'mozRequestFullScreen', 'msRequestFullscreen'].forEach(name => Object.defineProperty(Element.prototype, name, { configurable: true, value: undefined }));
+    });
+    const fallbackPage = await fallbackContext.newPage();
+    fallbackPage.on('pageerror', error => errors.push(error.message));
+    await fallbackPage.goto(origin, { waitUntil: 'networkidle' });
+    await waitReady(fallbackPage);
+    assert.equal(await hidden(fallbackPage.locator('#canvasNotice')), false);
+    await text(fallbackPage.locator('#v-hr'), '60');
+    await fallbackPage.locator('#btnMax').click();
+    assert.equal(await fallbackPage.locator('#btnMax').getAttribute('aria-pressed'), 'true');
+    await fallbackPage.locator('#btnMax').click();
+    assert.equal(await fallbackPage.locator('#btnMax').getAttribute('aria-pressed'), 'false');
+    await fallbackContext.close();
+    console.log('✓ Alternativas para Canvas y pantalla completa no disponibles');
+
     assert.deepEqual(errors, []);
   } finally {
     if (browser) await browser.close();
-    await Promise.all([close(rootServer), close(projectServer)]);
+    await Promise.all([close(rootServer), close(projectServer), close(secureServer)]);
+    fs.rmSync(tlsDirectory, { recursive: true, force: true });
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

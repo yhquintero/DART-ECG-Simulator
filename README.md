@@ -1,41 +1,104 @@
-# DART ECG Simulator
+<p align="center"><img src="assets/brand-mark.svg" width="88" height="88" alt="DART ECG Simulator" /></p>
 
-Simulador educativo de ECG, ritmos cardíacos y RCP. Es un sitio estático: no necesita backend, base de datos, fuentes externas ni conexión para ejecutar las ondas una vez descargado. **No es un dispositivo médico ni sustituye atención clínica.**
+<h1 align="center">DART ECG Simulator</h1>
+<p align="center"><strong>Simulación que conecta.</strong> ECG, RCP y escenarios interactivos para la formación.</p>
+<p align="center">Estático · Offline · Canvas 2D · HTTPS local EC P-256 · ES / EN</p>
 
-## Verlo en el móvil
+<p align="center">
+  <a href="https://github.com/yhquintero/DART-ECG-Simulator/actions/workflows/pages.yml"><img src="https://github.com/yhquintero/DART-ECG-Simulator/actions/workflows/pages.yml/badge.svg" alt="Estado del flujo de GitHub Pages" /></a>
+  <a href="https://github.com/yhquintero/DART-ECG-Simulator"><img src="https://img.shields.io/badge/ECG-09%20ritmos-0f766e?style=flat-square" alt="9 ritmos" /></a>
+  <a href="standalone.html"><img src="https://img.shields.io/badge/offline-un%20solo%20archivo-334155?style=flat-square" alt="Offline en un solo archivo" /></a>
+  <a href="docs/GUIA-DOCENTE.md"><img src="https://img.shields.io/badge/uso-educativo-6d5bd0?style=flat-square" alt="Uso educativo" /></a>
+</p>
 
-- **GitHub Pages:** una vez activado en el repositorio, abre `https://yhquintero.github.io/DART-ECG-Simulator/` en Safari, Chrome, Firefox u otro navegador móvil. No abras `index.html` desde la vista de archivos de GitHub: esa página muestra el código, no ejecuta el simulador.
-- **Un solo archivo:** si solo puedes transferir un HTML, descarga [`standalone.html`](standalone.html) y ábrelo en el navegador. Incluye el CSS y el JavaScript; no necesita la carpeta `css` ni `js`. En algunos gestores de archivos móviles puede ser necesario elegir **Abrir con → navegador** o subir el archivo a un servidor estático.
-- **Proyecto completo:** si usas `index.html`, conserva `css/style.css` y `js/app.js` en las mismas carpetas. Sirve el proyecto por HTTP/HTTPS; no compartas únicamente el HTML si usas esta versión. Si antes solo veías texto, recarga después de abrir la URL correcta y comprueba que JavaScript esté habilitado.
+<p align="center"><strong>Español</strong> · <a href="README.en.md">English</a> · <a href="#vistas-previas">Vistas previas</a> · <a href="#inicio-rápido">Inicio rápido</a> · <a href="docs/GUIA-DOCENTE.md">Guía docente</a> · <a href="https://github.com/yhquintero/DART-ECG-Simulator/issues">Issues</a></p>
 
-## Ejecutar localmente
+<p align="center"><img src="assets/social-preview.png" width="100%" alt="DART ECG Simulator: simulación que conecta, monitor educativo con ondas cian y violetas" /></p>
 
-No hace falta instalar dependencias para usar el simulador. Con Python 3:
+> [!IMPORTANT]
+> **Solo formación.** No es un dispositivo médico, no está validado clínicamente y no sustituye atención clínica ni protocolos institucionales. No usa datos reales de pacientes. La vista de 12 derivaciones se genera desde el mismo ritmo; no son derivaciones independientes ni un ECG diagnóstico.
 
-```bash
-python3 -m http.server 3000 --bind 0.0.0.0
-```
+## Vistas previas
 
-O con Node.js 20.11 o superior:
+<table>
+<tr>
+<td align="center" width="74%"><a href="assets/desktop.png"><img src="assets/desktop.png" width="100%" alt="Vista de escritorio: presentación y monitor ECG completo" /></a><br /><strong>Escritorio</strong> · presentación y monitor completo</td>
+<td align="center" width="26%"><a href="assets/mobile.png"><img src="assets/mobile.png" width="210" alt="Vista móvil: monitor y controles táctiles" /></a><br /><strong>Móvil</strong> · monitor y controles</td>
+</tr>
+</table>
+
+Las capturas corresponden a la aplicación real; la imagen de portada es una ilustración vectorial del proyecto. No incluyen datos de pacientes ni imágenes externas.
+
+## Qué incluye
+
+| Área | Funcionalidad |
+| --- | --- |
+| ECG y signos vitales | 9 ritmos; ondas de ECG, presión arterial, SpO₂ y CO₂; valores simulados y vista educativa de 12 derivaciones |
+| Escenarios | Casos predefinidos y avance manual; selección instantánea desde el teclado de ritmos |
+| RCP / CPR | Activación del modo RCP, compresiones con botón o barra espaciadora y métricas simuladas |
+| AED y Pacer | Análisis, carga, descarga y energía seleccionada; frecuencia y amplitud del marcapasos |
+| Medios y accesibilidad | Imágenes, audio y vídeo locales; controles táctiles y teclado; alta densidad de píxeles y alternativa cuando no hay pantalla completa |
+| Privacidad | Sin backend, cuentas, telemetría, fuentes externas ni datos de pacientes; funciona sin conexión una vez descargado |
+
+## Inicio rápido
+
+### Opción 1 — Un solo archivo (sin instalar nada)
+
+1. Abre [`standalone.html`](standalone.html) en GitHub y usa **Download raw file** para descargarlo, o descarga el archivo desde tu copia del proyecto.
+2. Ábrelo en un navegador actualizado. Incluye CSS y JavaScript: no necesita `css/`, `js/`, npm ni conexión.
+3. En móviles, si el gestor muestra texto, elige **Abrir con → navegador**. No abras `index.html` en la vista de archivos de GitHub: muestra código, no ejecuta el simulador.
+
+### Opción 2 — HTTPS local (Node.js 20.11+)
 
 ```bash
 npm start
 ```
 
-Abre `http://localhost:3000` en tu ordenador, o `http://IP-DE-TU-ORDENADOR:3000` desde el móvil si ambos están en la misma red y el firewall permite el puerto. Si publicas en un subdirectorio (por ejemplo GitHub Pages), las rutas son relativas y no necesitan cambiarse.
+Abre **https://localhost:3000/**. El servidor crea una CA local y un certificado EC P-256 con SAN `localhost`, `127.0.0.1` y `::1`. Si el navegador advierte, importa **solo** el certificado público de la CA: `.tls/localhost-ca.pem` (o `.tls/localhost-ca.cer` en Windows). Las claves privadas nunca se incluyen en Git ni en el paquete portátil.
+
+```bash
+npm start -- --lan                        # añade las IP locales al certificado
+npm start -- --ip 192.168.1.25            # añade una IP específica
+npm start -- --dns aula.ejemplo.local     # añade un nombre DNS local
+npm start -- --cert-info                  # muestra la CA y el certificado
+npm start -- --cert-renew                 # renueva el certificado del servidor
+npm start -- --http                       # solo pruebas; sin cifrado
+```
+
+Para LAN, abre `https://IP-DE-TU-ORDENADOR:3000/` desde otro dispositivo de la misma red y permite el puerto en el firewall. Para Internet se requiere HTTPS público con un certificado de confianza; no publiques la CA ni las claves privadas. Consulta la [guía docente](docs/GUIA-DOCENTE.md) para distinguir `file://`, localhost, LAN y HTTPS público.
+
+### Opción 3 — Proyecto estático
+
+Conserva `index.html`, `css/`, `js/` y `assets/` si usas el proyecto completo. Puedes servirlo con Python 3 si solo necesitas HTTP de prueba:
+
+```bash
+python3 -m http.server 3000 --bind 0.0.0.0
+```
 
 ## Desarrollo y pruebas
 
 ```bash
 npm ci
-npm run build   # regenera standalone.html después de cambiar HTML, CSS o JS
-npm test        # comprueba ES5, sincronización y navegación/interacciones en Chromium
+npm run build     # regenera standalone.html
+npm test          # ES5, seguridad, ZIP y navegador real
+npm run previews  # regenera las capturas y la imagen social
+npm run export    # genera el ZIP portátil y SHA-256
 ```
 
-Las pruebas emulan móvil, tableta y escritorio, comprueban el contenido real del canvas, los archivos CSS/JS y sus tipos MIME, y prueban también un despliegue bajo `/DART-ECG-Simulator/`. El navegador de pruebas se instala desde npm; no se necesita descargar un navegador aparte. El simulador en sí no necesita npm ni dependencias.
+Las pruebas cubren 320/390/768/1280 px, alta densidad de píxeles, interacciones, Canvas, rutas bajo `/DART-ECG-Simulator/`, `file://`, HTTPS y el paquete portable. En Linux se usa el Chromium incluido; en Windows usa Chrome/Edge instalado o define `CHROMIUM_EXECUTABLE`. No se garantiza cada versión histórica de cada navegador; las ondas requieren JavaScript y Canvas 2D.
+
+El exportador genera `dart-ecg-simulator.zip` y `dart-ecg-simulator.zip.sha256` en la raíz (ignorados por Git), además de una carpeta portátil y copias en `dist/`. El ZIP no necesita dependencias de npm; el HTTPS opcional requiere solo Node.js 20.11+. No se incluyen claves privadas, `.git` ni `node_modules`.
 
 ## Publicar en GitHub Pages
 
-En [Settings → Pages](https://github.com/yhquintero/DART-ECG-Simulator/settings/pages) → **Build and deployment**, selecciona **GitHub Actions**. El flujo incluido verifica y publica los archivos estáticos al hacer push a `main` o a la rama de trabajo actual (`arena/e21b7d84-dart-ecg-simulator`). Si Pages aún no está habilitado, el flujo termina la verificación y omite la publicación con un aviso; después de habilitarlo, vuelve a ejecutar el flujo. También puede ejecutarse manualmente desde **Actions** cuando el flujo esté disponible en la rama predeterminada. Si el entorno `github-pages` tiene restricciones de ramas, autoriza la rama correspondiente en la configuración del repositorio. La activación inicial requiere permisos de administración y Pages en GitHub.
+En [Settings → Pages](https://github.com/yhquintero/DART-ECG-Simulator/settings/pages) → **Build and deployment**, selecciona **GitHub Actions**. El flujo verifica `main`, la rama de trabajo `arena/0b084efd-dart-ecg-simulator` y los PR hacia `main`; publica los archivos estáticos cuando Pages está habilitado. Si no lo está, omite la publicación con un aviso. La URL prevista es `https://yhquintero.github.io/DART-ECG-Simulator/`; no se afirma que esté publicada hasta que GitHub lo confirme. Las rutas son relativas y funcionan bajo un subdirectorio.
 
-El código del navegador usa JavaScript clásico compatible con ES5 y Canvas 2D, con alternativas para pantallas pequeñas, alta densidad de píxeles, pantallas completas no disponibles y navegación por teclado. No se puede garantizar cada versión histórica de cada navegador; para las ondas se requiere JavaScript y soporte de Canvas.
+## Referencias de presentación
+
+Se compararon [Reportes_Nomina](https://github.com/yhquintero/Reportes_Nomina) e [inventario / NovaGest](https://github.com/yhquintero/inventario) como referencias de estructura: identidad visible, acceso rápido, navegación, capturas y documentación. DART conserva su identidad propia y no reutiliza datos, marca ni código de esos proyectos.
+
+| Referencia | Lo que se tomó como criterio para DART |
+| --- | --- |
+| Reportes_Nomina | Nombre y propuesta claros, versión/tecnología visibles y énfasis en ejecución local |
+| inventario / NovaGest | Marca centrada, navegación por secciones, enlaces multilingües, insignias y una portada visual amplia |
+| DART ECG Simulator | Identidad propia, portada vectorial, capturas reales de escritorio y móvil, acceso directo al simulador y al HTML offline, documentación y aviso educativo visible |

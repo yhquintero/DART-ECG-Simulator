@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - arena/e21b7d84-dart-ecg-simulator
+      - arena/0b084efd-dart-ecg-simulator
   pull_request:
     branches:
       - main
@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: verification-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,11 +32,39 @@ jobs:
         run: npm ci
       - name: Comprobar sintaxis, archivos y navegador
         run: npm test
+      - name: Generar paquete portátil sin claves privadas
+        run: npm run export
+      - name: Publicar artefacto portátil para descarga
+        uses: actions/upload-artifact@v4
+        with:
+          name: dart-ecg-simulator-portable
+          path: |
+            dart-ecg-simulator.zip
+            dart-ecg-simulator.zip.sha256
+          if-no-files-found: error
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Instalar herramientas de prueba
+        run: npm ci
+      - name: Comprobar navegador Windows, HTTPS y ZIP
+        run: npm test
 
   deploy:
     if: github.event_name != 'pull_request'
-    needs: verify
+    needs: [verify, windows]
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages
+      cancel-in-progress: true
     permissions:
       contents: read
       pages: write
@@ -49,10 +77,11 @@ jobs:
         uses: actions/checkout@v4
       - name: Preparar archivos estáticos
         run: |
-          mkdir -p _site/css _site/js
+          mkdir -p _site/css _site/js _site/assets
           cp index.html standalone.html _site/
           cp css/style.css _site/css/
           cp js/app.js _site/js/
+          cp assets/brand-mark.svg assets/social-preview.svg assets/social-preview.png assets/desktop.png assets/mobile.png _site/assets/
       - name: Comprobar si GitHub Pages está habilitado
         id: pages
         env:

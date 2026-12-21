@@ -7,9 +7,21 @@
 <meta name="theme-color" content="#141b22">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="Simulador educativo de ECG, ritmos cardíacos y RCP que funciona sin servicios externos.">
-<title>DART Sim Pro — Simulador ECG Offline</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141b22'/%3E%3Cpath d='M5 33h13l6-13 9 28 8-20 5 5h13' fill='none' stroke='%232dd4d4' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="description" content="DART ECG Simulator: simulador educativo de ECG, ritmos cardíacos y RCP. Interactivo, sin conexión y sin datos de pacientes. / Interactive ECG and CPR training, offline and without patient data.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DART ECG Simulator">
+<meta property="og:title" content="DART ECG Simulator — Simulación que conecta">
+<meta property="og:description" content="ECG, RCP y escenarios interactivos para la formación. Sin conexión, sin datos de pacientes. / Interactive ECG and CPR training, offline and without patient data.">
+<meta property="og:image" content="https://yhquintero.github.io/DART-ECG-Simulator/assets/social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="DART ECG Simulator: monitor educativo de ECG y RCP con ondas cian y violetas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DART ECG Simulator — Simulación que conecta">
+<meta name="twitter:description" content="ECG y RCP para la formación. Sin conexión, sin datos de pacientes. / ECG and CPR for training. Offline, without patient data.">
+<meta name="twitter:image" content="https://yhquintero.github.io/DART-ECG-Simulator/assets/social-preview.png">
+<title>DART ECG Simulator — Simulación que conecta / ECG &amp; CPR Training</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230d1724'/%3E%3Cpath d='M6 33h12l6-13 9 28 8-20 5 5h12' fill='none' stroke='%2338e8d8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style id="appStyles">
 /* DART Sim Pro — sin fuentes externas; colores y diseño originales. */
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -264,6 +276,191 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   }
 }
 
+/* PROJECT PRESENTATION — offline, system fonts and local vector artwork */
+html { scroll-behavior: smooth; }
+body { background-color: #141b22; background-image: radial-gradient(ellipse at 82% 6%, rgba(73, 53, 125, .22), transparent 37%), radial-gradient(ellipse at 8% 12%, rgba(16, 110, 108, .15), transparent 36%), linear-gradient(180deg, #0a111b 0%, #101b29 66%, #0a111b 100%); background-attachment: fixed; color: #edf4ff; }
+button { background: #172638; border-color: #2a3e55; color: #edf4ff; }
+button:hover { filter: brightness(1.22); }
+button:focus, input:focus, a:focus { outline-color: #38e8d8; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; transform: translateY(-160%); background: #38e8d8; color: #07121c; padding: 10px 14px; border-radius: 8px; font-weight: 700; }
+.skip-link:focus { transform: translateY(0); }
+.site-shell, .simulator-shell, .site-footer { width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+.site-header { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: justify; justify-content: space-between; min-height: 80px; border-bottom: 1px solid #1d2d40; }
+.brand { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; color: #edf4ff; text-decoration: none; white-space: nowrap; }
+.brand-mark { width: 42px; height: 42px; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; margin-right: 10px; border: 1px solid #2c626a; border-radius: 12px; background: #102630; color: #38e8d8; box-shadow: 0 0 20px rgba(56, 232, 216, .13); }
+.brand-mark svg { width: 34px; height: 34px; }
+.brand strong, .footer-brand { font-size: 22px; line-height: 1; letter-spacing: .1em; font-weight: 850; }
+.brand strong span, .footer-brand span { color: #38e8d8; }
+.brand small { display: block; margin-top: 5px; color: #a6b6cb; font-size: 8px; font-weight: 700; letter-spacing: .17em; }
+.site-nav { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; }
+.site-nav a { color: #a6b6cb; text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; padding: 8px 0; }
+.site-nav a + a { margin-left: 28px; }
+.site-nav a:hover, .site-nav a:focus { color: #38e8d8; }
+.site-nav .icon { width: 17px; height: 17px; margin-right: 4px; }
+.language-switch { display: -ms-flexbox; display: flex; border: 1px solid #2a3e55; border-radius: 8px; padding: 2px; }
+.language-switch button { min-height: 28px; min-width: 32px; border: 0; border-radius: 5px; padding: 3px 6px; background: transparent; color: #a6b6cb; font-size: 10px; font-weight: 750; }
+.language-switch button[aria-pressed="true"] { background: #18373e; color: #65f2e4; }
+.hero { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: justify; justify-content: space-between; min-height: 328px; padding: 42px 0 37px; }
+.hero-copy { -ms-flex: 1 1 52%; flex: 1 1 52%; min-width: 0; padding-right: 32px; }
+.eyebrow { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; color: #65f2e4; font-size: 10px; font-weight: 750; line-height: 1.3; letter-spacing: .15em; text-transform: uppercase; }
+.eyebrow > span:first-child { width: 7px; height: 7px; margin-right: 8px; -ms-flex: 0 0 7px; flex: 0 0 7px; border-radius: 50%; background: #38e8d8; box-shadow: 0 0 10px rgba(56, 232, 216, .75); }
+.hero h1 { margin: 15px 0 14px; color: #f3f7ff; font-size: 62px; font-weight: 750; line-height: .99; letter-spacing: -.052em; }
+.hero h1 em { color: #38e8d8; font-style: normal; }
+.hero-description { max-width: 470px; color: #a6b6cb; font-size: 14px; line-height: 1.65; }
+.hero-actions { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; margin-top: 22px; }
+.action { min-height: 43px; display: -ms-inline-flexbox; display: inline-flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; padding: 0 13px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: 750; white-space: nowrap; }
+.action + .action { margin-left: 9px; }
+.action .icon { width: 17px; height: 17px; margin-right: 6px; vertical-align: 0; }
+.primary-action { background: #38e8d8; color: #071923; border: 1px solid #38e8d8; box-shadow: 0 4px 20px rgba(56, 232, 216, .18); }
+.primary-action:hover { background: #71f6e9; }
+.primary-action .action-arrow { margin: 0 0 0 9px; }
+.primary-action .icon:first-child { fill: currentColor; }
+.secondary-action { border: 1px solid #2a3e55; color: #edf4ff; background: #142235; }
+.secondary-action:hover { border-color: #38e8d8; color: #65f2e4; }
+.hero-note { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; margin-top: 15px; color: #91a3bc; font-size: 10px; line-height: 1.4; }
+.hero-note .icon { color: #65f2e4; width: 14px; height: 14px; margin-right: 5px; -ms-flex: 0 0 14px; flex: 0 0 14px; }
+.hero-visual { -ms-flex: 1 1 48%; flex: 1 1 48%; min-width: 0; max-width: 540px; }
+.signal-card { position: relative; background: #101d2b; border: 1px solid #2a3e55; border-radius: 16px; padding: 17px 18px 15px; box-shadow: 0 18px 65px rgba(0, 0, 0, .35), 0 0 45px rgba(56, 232, 216, .07); overflow: hidden; }
+.signal-card::before { content: ""; position: absolute; top: 0; right: 0; left: 0; height: 1px; background: linear-gradient(90deg, transparent, #38e8d8, #8b7cff, transparent); }
+.signal-top, .signal-caption { display: -ms-flexbox; display: flex; -ms-flex-pack: justify; justify-content: space-between; color: #91a3bc; font-size: 9px; font-weight: 750; letter-spacing: .09em; }
+.signal-top span:first-child { color: #c6d5e8; }
+.signal-top i, .monitor-status i { display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: #38e8d8; box-shadow: 0 0 8px #38e8d8; }
+.signal-grid { height: 132px; margin: 13px 0 11px; border: 1px solid #1e3346; border-radius: 8px; overflow: hidden; background-color: #0d1826; background-image: linear-gradient(rgba(75, 116, 137, .14) 1px, transparent 1px), linear-gradient(90deg, rgba(75, 116, 137, .14) 1px, transparent 1px); background-size: 16px 16px; }
+.signal-grid svg { width: 100%; height: 100%; overflow: visible; }
+.signal-line, .signal-glow { fill: none; stroke: url(#signalStroke); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.signal-glow { stroke-width: 7; opacity: .18; }
+.signal-bottom { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; }
+.signal-bottom > div + div { margin-left: 25px; }
+.signal-bottom small { display: block; color: #91a3bc; font-size: 8px; font-weight: 700; letter-spacing: .08em; white-space: nowrap; }
+.signal-bottom strong { display: block; color: #38e8d8; font-size: 21px; line-height: 1.1; margin-top: 3px; white-space: nowrap; }
+.signal-bottom strong span { color: #a6b6cb; font-size: 9px; font-weight: 600; }
+.signal-bottom .signal-status { font-size: 13px; color: #c8bdff; }
+.signal-mark { margin-left: auto !important; color: #8b7cff; border: 1px solid #3b3b68; border-radius: 8px; width: 32px; height: 32px; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; -ms-flex-pack: center; justify-content: center; background: #211f3a; }
+.signal-mark .icon { width: 19px; height: 19px; }
+.signal-caption { margin-top: 10px; }
+.capabilities { display: -ms-flexbox; display: flex; -ms-flex-wrap: wrap; flex-wrap: wrap; padding: 16px 0 18px; border-top: 1px solid #1d2d40; border-bottom: 1px solid #1d2d40; }
+.capability { -ms-flex: 1 1 0%; flex: 1 1 0%; display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; min-width: 0; padding: 0 18px; border-right: 1px solid #1d2d40; }
+.capability:first-child { padding-left: 0; }
+.capability:last-child { border-right: 0; padding-right: 0; }
+.capability-number { color: #65f2e4; font-size: 28px; font-weight: 750; line-height: 1; letter-spacing: -.06em; margin-right: 13px; white-space: nowrap; }
+.capability:nth-child(2) .capability-number { color: #a99cff; }
+.capability-number span { font-size: 16px; }
+.capability strong { display: block; color: #edf4ff; font-size: 12px; white-space: nowrap; }
+.capability small { display: block; color: #91a3bc; font-size: 10px; margin-top: 3px; white-space: nowrap; }
+.simulator-shell { margin-top: 28px; scroll-margin-top: 12px; }
+.simulator-heading { display: -ms-flexbox; display: flex; -ms-flex-align: end; align-items: flex-end; -ms-flex-pack: justify; justify-content: space-between; margin-bottom: 13px; }
+.simulator-heading h2 { color: #edf4ff; font-size: 23px; line-height: 1.15; margin-top: 5px; letter-spacing: -.02em; }
+.monitor-status { display: -ms-flexbox; display: flex; -ms-flex-align: center; align-items: center; color: #91a3bc; font-size: 9px; font-weight: 700; white-space: nowrap; letter-spacing: .07em; }
+#app { padding: 0; min-height: 0; }
+#topbar { margin: -4px; }
+#clock { background: #142235; border-color: #2a3e55; color: #65f2e4; }
+#scenarioBadge { background: #12342f; color: #65f2e4; border-color: #22605a; }
+#main { margin-top: 10px; }
+.wave-row { background: #101d2b; border-color: #2a3e55; }
+.wave-meta { border-color: #2a3e55; }
+.wave-label, .rp-cap, #rhythmNow small, .stepper span, .hint { color: #a6b6cb; }
+.cyan, #rhythmNow b { color: #38e8d8; }
+.purple { color: #a99cff; }
+.lead-box { background: #142235; color: #a6b6cb; }
+.rp-box, .deck-panel { background: #142235; border-color: #2a3e55; }
+.rp-icons button { color: #38e8d8; }
+#deck { margin-top: 10px; }
+#schedulePanel .primary { background: #38e8d8; border-color: #38e8d8; color: #071923; }
+#btnDisarm { background: #1b7f89; border-color: #1b7f89; }
+.modal-card { background: #142235; border-color: #2a3e55; }
+.modal-card h2, .modal-card label, .modal-close { color: #65f2e4; }
+.modal-close, .scenario-item, .beat-side { background: #101d2b; }
+.tabs button.active { background: #1b3c42; border-color: #38e8d8; }
+.site-footer { display: -ms-flexbox; display: flex; -ms-flex-pack: justify; justify-content: space-between; -ms-flex-align: start; align-items: flex-start; padding-top: 24px; padding-bottom: 30px; margin-top: 24px; border-top: 1px solid #1d2d40; color: #91a3bc; font-size: 11px; }
+.site-footer p { margin-top: 6px; }
+.site-footer > div:last-child { text-align: right; }
+.site-footer > div:last-child p { margin-top: 0; }
+.site-footer .icon { width: 13px; height: 13px; margin-right: 4px; color: #38e8d8; }
+.site-footer a { color: #65f2e4; text-decoration: none; }
+.site-footer > div:last-child a { display: inline-block; margin-top: 8px; }
+.footer-brand { color: #edf4ff !important; font-size: 15px; white-space: nowrap; }
+.footer-brand small { color: #a6b6cb; font-size: 8px; letter-spacing: .08em; margin-left: 3px; }
+
+@supports (display: grid) {
+  .hero { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 28px; }
+  .hero-copy { padding-right: 0; }
+  .hero-visual { width: 100%; justify-self: end; }
+  .capabilities { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1100px) {
+  .hero h1 { font-size: 56px; }
+  .hero-visual { max-width: 480px; }
+  .site-shell, .simulator-shell, .site-footer { padding-left: 18px; padding-right: 18px; }
+}
+@media (max-width: 900px) {
+  .hero h1 { font-size: 47px; }
+  .hero-copy { padding-right: 18px; }
+  .hero { min-height: 300px; }
+  .hero-visual { max-width: 420px; }
+  .signal-card { padding: 13px; }
+  .signal-grid { height: 118px; }
+  .signal-bottom > div + div { margin-left: 15px; }
+  @supports (display: grid) { .hero-copy { padding-right: 0; } }
+}
+@media (max-width: 700px) {
+  .hero { -ms-flex-direction: column; flex-direction: column; -ms-flex-align: stretch; align-items: stretch; padding: 32px 0 28px; }
+  .hero-copy { padding-right: 0; }
+  .hero h1 { font-size: 49px; }
+  .hero-visual { margin-top: 27px; width: 100%; max-width: none; }
+  .signal-grid { height: 125px; }
+  .capability { padding: 0 10px; }
+  .capability-number { font-size: 24px; margin-right: 8px; }
+  .capability strong { font-size: 10px; }
+  .capability small { font-size: 8px; }
+  @supports (display: grid) { .hero { grid-template-columns: minmax(0, 1fr); grid-gap: 0; } }
+}
+@media (max-width: 480px) {
+  .site-shell, .simulator-shell, .site-footer { padding-left: 12px; padding-right: 12px; }
+  .site-header { min-height: 65px; }
+  .brand-mark { width: 33px; height: 33px; margin-right: 6px; border-radius: 8px; }
+  .brand-mark svg { width: 28px; height: 28px; }
+  .brand strong { font-size: 17px; }
+  .brand small { font-size: 6px; margin-top: 4px; }
+  .site-nav a { font-size: 10px; }
+  .site-nav a + a { margin-left: 10px; }
+  .site-nav a:nth-child(2) { display: none; }
+  .site-nav .icon { width: 13px; height: 13px; margin-right: 1px; }
+  .language-switch button { min-width: 24px; padding: 3px 4px; font-size: 9px; }
+  .hero { padding: 27px 0 23px; }
+  .hero h1 { font-size: 43px; margin: 13px 0 11px; }
+  .hero-description { font-size: 13px; }
+  .hero-actions { margin-top: 17px; }
+  .action { min-height: 40px; padding: 0 9px; font-size: 10px; }
+  .action + .action { margin-left: 6px; }
+  .action .icon { width: 15px; height: 15px; margin-right: 4px; }
+  .primary-action .action-arrow { margin-left: 5px; }
+  .hero-note { font-size: 9px; }
+  .hero-visual { margin-top: 23px; }
+  .signal-grid { height: 101px; }
+  .signal-top, .signal-caption { font-size: 8px; }
+  .capabilities { padding: 13px 0 15px; }
+  .capability { padding: 0 5px; -ms-flex-direction: column; flex-direction: column; -ms-flex-align: start; align-items: flex-start; }
+  .capability-number { margin: 0 0 4px; font-size: 23px; }
+  .capability strong { font-size: 9px; }
+  .capability small { font-size: 7px; }
+  .simulator-shell { margin-top: 21px; }
+  .simulator-heading h2 { font-size: 19px; }
+  .monitor-status { font-size: 7px; }
+  .site-footer { font-size: 9px; padding-top: 19px; padding-bottom: 24px; }
+  .footer-brand { font-size: 13px; }
+  .footer-brand small { font-size: 7px; }
+}
+@media (max-width: 340px) {
+  .site-shell, .simulator-shell, .site-footer { padding-left: 8px; padding-right: 8px; }
+  .site-nav a + a { margin-left: 7px; }
+  .hero h1 { font-size: 39px; }
+  .hero-description { font-size: 12px; }
+  .site-footer > div:first-child { max-width: 48%; }
+}
+@supports (padding: max(0px)) {
+  #app { padding-left: max(0px, env(safe-area-inset-left)); padding-right: max(0px, env(safe-area-inset-right)); padding-bottom: max(0px, env(safe-area-inset-bottom)); }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
@@ -291,9 +488,61 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10m5-8a9 9 0 1 1-10 0"/></symbol>
   <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0ZM12 9v4m0 4h.01"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-13h-7l1-7Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2-6-2m12 4v-3.3a2.9 2.9 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.4 4.4 0 0 0-.1-3.3s-1-.3-3.5 1.3a12 12 0 0 0-6.4 0C6 2.4 5 2.7 5 2.7A4.4 4.4 0 0 0 4.9 6a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6A2.9 2.9 0 0 0 8.3 18V21"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 11h3l2-4 3 7 2-3h2"/></symbol>
 </svg>
+<a class="skip-link" href="#simulador" data-language-scope data-es="Saltar al simulador" data-en="Skip to simulator">Saltar al simulador</a>
+<div class="site-shell" data-language-scope>
+  <header class="site-header" aria-label="Navegación del proyecto" data-es-label="Navegación del proyecto" data-en-label="Project navigation">
+    <a class="brand" href="#inicio" aria-label="DART ECG Simulator, inicio" data-es-label="DART ECG Simulator, inicio" data-en-label="DART ECG Simulator, home">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M4 21h8l4-9 6 18 5-13 3 4h6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span><strong>DART<span>.</span></strong><small>ECG SIMULATOR</small></span>
+    </a>
+    <nav class="site-nav" aria-label="Secciones" data-es-label="Secciones" data-en-label="Sections">
+      <a href="#simulador" data-es="Simulador" data-en="Simulator">Simulador</a>
+      <a href="#capacidades" data-es="Capacidades" data-en="Features">Capacidades</a>
+      <a href="https://github.com/yhquintero/DART-ECG-Simulator" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio en GitHub" data-es-label="Ver repositorio en GitHub" data-en-label="View repository on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github" xlink:href="#i-github"/></svg><span>GitHub</span></a>
+    </nav>
+    <div class="language-switch" role="group" aria-label="Idioma de la presentación" data-es-label="Idioma de la presentación" data-en-label="Presentation language"><button type="button" data-language="es" aria-pressed="true" aria-label="Español">ES</button><button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button></div>
+  </header>
+
+  <div class="landing-main" id="inicio">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span><span data-es="SIMULACIÓN CLÍNICA / EDUCACIÓN" data-en="CLINICAL SIMULATION / EDUCATION">SIMULACIÓN CLÍNICA / EDUCACIÓN</span></p>
+        <h1 id="heroTitle"><span data-es="Simulación" data-en="Simulation">Simulación</span><br><em data-es="que conecta." data-en="that connects.">que conecta.</em></h1>
+        <p class="hero-description" data-es="Explora el ritmo del corazón. Practica ECG, RCP y escenarios de emergencia en un monitor interactivo, sin conexión y sin datos de pacientes." data-en="Explore the rhythm of the heart. Practice ECG, CPR and emergency scenarios on an interactive monitor, offline and without patient data.">Explora el ritmo del corazón. Practica ECG, RCP y escenarios de emergencia en un monitor interactivo, sin conexión y sin datos de pacientes.</p>
+        <div class="hero-actions">
+          <a class="action primary-action" href="#simulador"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play" xlink:href="#i-play"/></svg><span data-es="Abrir simulador" data-en="Open simulator">Abrir simulador</span><svg class="icon action-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" xlink:href="#i-arrow"/></svg></a>
+          <a class="action secondary-action" href="./standalone.html" download="DART-ECG-Simulator.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" xlink:href="#i-download"/></svg><span data-es="Descargar offline" data-en="Download offline">Descargar offline</span></a>
+        </div>
+        <p class="hero-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield" xlink:href="#i-shield"/></svg><span data-es="Solo formación. No es un dispositivo médico ni sustituye atención clínica." data-en="Training only. Not a medical device and not a substitute for clinical care.">Solo formación. No es un dispositivo médico ni sustituye atención clínica.</span></p>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="signal-card">
+          <div class="signal-top"><span><i></i> DART / LIVE SIGNAL</span><span>ECG · II</span></div>
+          <div class="signal-grid"><svg viewBox="0 0 600 160" preserveAspectRatio="none"><defs><linearGradient id="signalStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#38e8d8"/><stop offset="60%" stop-color="#38e8d8"/><stop offset="100%" stop-color="#8b7cff"/></linearGradient></defs><path class="signal-glow" d="M0 104H43l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22l10-13 14 13h34l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22l10-13 14 13h34l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22"/><path class="signal-line" d="M0 104H43l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22l10-13 14 13h34l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22l10-13 14 13h34l9-8 8 8h22l9-12 7 13h18l10 8 11-60 11 99 11-56 9 8h22"/></svg></div>
+          <div class="signal-bottom"><div><small>HEART RATE</small><strong>60<span> bpm</span></strong></div><div><small>STATUS</small><strong class="signal-status">NORMAL<span> / NSR</span></strong></div><div class="signal-mark"><svg class="icon" viewBox="0 0 24 24"><use href="#i-wave" xlink:href="#i-wave"/></svg></div></div>
+        </div>
+        <div class="signal-caption"><span>01 / SIGNAL LAB</span><span>OFFLINE · CANVAS 2D</span></div>
+      </div>
+    </section>
+
+    <section class="capabilities" id="capacidades" aria-label="Capacidades del simulador" data-es-label="Capacidades del simulador" data-en-label="Simulator features">
+      <div class="capability"><span class="capability-number">09</span><div><strong data-es="Ritmos cardíacos" data-en="Cardiac rhythms">Ritmos cardíacos</strong><small data-es="De sinusal a fibrilación" data-en="From sinus to fibrillation">De sinusal a fibrilación</small></div></div>
+      <div class="capability"><span class="capability-number">12</span><div><strong data-es="Derivaciones" data-en="Leads">Derivaciones</strong><small data-es="Vista educativa del ECG" data-en="Educational ECG view">Vista educativa del ECG</small></div></div>
+      <div class="capability"><span class="capability-number">100<span>%</span></span><div><strong data-es="Local y privado" data-en="Local &amp; private">Local y privado</strong><small data-es="Sin cuentas ni nube" data-en="No accounts or cloud">Sin cuentas ni nube</small></div></div>
+    </section>
+  </div>
+</div>
+
 <div id="assetNotice" class="asset-notice" role="status">Cargando el simulador… Si solo ves texto, activa JavaScript y abre el proyecto completo desde un servidor HTTP/HTTPS o usa <a href="./standalone.html">la versión de un solo archivo</a>.</div>
 <noscript><div class="asset-notice">JavaScript está desactivado. Actívalo para ver las ondas y usar los controles del simulador.</div></noscript>
+<main class="simulator-shell" id="simulador" data-language-scope>
+  <div class="simulator-heading"><div><p class="eyebrow"><span></span><span data-es="ENTORNO INTERACTIVO" data-en="INTERACTIVE ENVIRONMENT">ENTORNO INTERACTIVO</span></p><h2 data-es="Monitor de simulación" data-en="Simulation monitor">Monitor de simulación</h2></div><span class="monitor-status"><i></i><span data-es="LISTO PARA PRACTICAR" data-en="READY TO PRACTICE">LISTO PARA PRACTICAR</span></span></div>
 <div id="app">
   <!-- ===== TOP BAR ===== -->
   <header id="topbar" aria-label="Controles del simulador">
@@ -314,7 +563,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   <div id="canvasNotice" class="asset-notice hidden" role="status">Este navegador no puede dibujar Canvas. Los valores y controles siguen disponibles; para ver las ondas usa un navegador actualizado.</div>
 
   <!-- ===== MAIN: WAVEFORMS + RIGHT PANEL ===== -->
-  <main id="main">
+  <section id="main" aria-label="Monitor de signos vitales y herramientas">
     <section id="monitors" aria-label="Monitor de signos vitales">
       <!-- ECG -->
       <div class="wave-row" id="row-ecg">
@@ -386,7 +635,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
         <small id="rhythmDesc">Normal</small>
       </div>
     </aside>
-  </main>
+  </section>
 
   <!-- ===== BOTTOM DECK ===== -->
   <section id="deck" aria-label="Controles de simulación">
@@ -454,6 +703,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
     </div>
   </section>
 </div>
+</main>
+<footer class="site-footer" data-language-scope>
+  <div><a class="footer-brand" href="#inicio">DART<span>.</span> <small>ECG SIMULATOR</small></a><p data-es="Formación, práctica y exploración. Sin datos de pacientes." data-en="Training, practice and exploration. No patient data.">Formación, práctica y exploración. Sin datos de pacientes.</p></div>
+  <div><p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield" xlink:href="#i-shield"/></svg><span data-es="Solo uso educativo. No es un dispositivo médico." data-en="Educational use only. Not a medical device.">Solo uso educativo. No es un dispositivo médico.</span></p><a href="https://github.com/yhquintero/DART-ECG-Simulator" target="_blank" rel="noopener noreferrer">GitHub / yhquintero <span aria-hidden="true">↗</span></a></div>
+</footer>
 
 <!-- ===== MODALS ===== -->
 <div class="modal hidden" id="modalScenarios" role="dialog" aria-modal="true" aria-labelledby="scenariosTitle" aria-hidden="true">
@@ -646,6 +900,17 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   var mediaUrls = {};
   var mediaReaders = {};
 
+  function setLanguage(language) {
+    if (language !== "en" && language !== "es") language = "es";
+    each($("[data-es][data-en]"), function (el) { setText(el, el.getAttribute("data-" + language)); });
+    each($("[data-es-label][data-en-label]"), function (el) { el.setAttribute("aria-label", el.getAttribute("data-" + language + "-label")); });
+    each($("[data-language-scope]"), function (el) { el.setAttribute("lang", language); });
+    each($("[data-language]"), function (button) { setPressed(button, data(button, "language") === language); });
+    try { if (window.localStorage) window.localStorage.setItem("dart-presentation-language", language); } catch (error) {}
+  }
+  each($("[data-language]"), function (button) { button.onclick = function () { setLanguage(data(button, "language")); }; });
+  try { if (window.localStorage) setLanguage(window.localStorage.getItem("dart-presentation-language") || "es"); } catch (error) { setLanguage("es"); }
+
   function toast(message) {
     var el = byId("toast");
     if (!el) return;
@@ -798,13 +1063,13 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   }
 
   function clearCanvas(canvas, color) {
-    canvas.ctx.fillStyle = color || "#1c2630";
+    canvas.ctx.fillStyle = color || "#101d2b";
     canvas.ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
 
   function clearAhead(ctx, x, width, height) {
     var gap = 14;
-    ctx.fillStyle = "#1c2630";
+    ctx.fillStyle = "#101d2b";
     if (x + gap <= width) ctx.fillRect(x, 0, gap, height);
     else { ctx.fillRect(x, 0, width - x, height); ctx.fillRect(0, 0, x + gap - width, height); }
   }
