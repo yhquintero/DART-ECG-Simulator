@@ -53,12 +53,27 @@ jobs:
           cp index.html standalone.html _site/
           cp css/style.css _site/css/
           cp js/app.js _site/js/
+      - name: Comprobar si GitHub Pages está habilitado
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          build_type=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)
+          if [ "$build_type" = "workflow" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GitHub Pages no está habilitado para GitHub Actions. Actívalo en Settings → Pages → Build and deployment → GitHub Actions y vuelve a ejecutar este flujo."
+          fi
       - name: Configurar GitHub Pages
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/configure-pages@v5
       - name: Subir el sitio
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Publicar el sitio
+        if: steps.pages.outputs.enabled == 'true'
         id: deployment
         uses: actions/deploy-pages@v4

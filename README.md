@@ -36,6 +36,6 @@ Las pruebas emulan móvil, tableta y escritorio, comprueban el contenido real de
 
 ## Publicar en GitHub Pages
 
-En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions**. El flujo incluido verifica y publica los archivos estáticos al hacer push a `main` o a la rama de trabajo actual. También puede ejecutarse manualmente desde **Actions** cuando el flujo esté disponible en la rama predeterminada. Si el entorno `github-pages` tiene restricciones de ramas, autoriza la rama correspondiente en la configuración del repositorio.
+En **Settings → Pages → Build and deployment**, selecciona **GitHub Actions**. El flujo incluido verifica y publica los archivos estáticos al hacer push a `main` o a la rama de trabajo actual. Si Pages aún no está habilitado, el flujo termina la verificación y omite la publicación con un aviso; después de habilitarlo, vuelve a ejecutar el flujo. También puede ejecutarse manualmente desde **Actions** cuando el flujo esté disponible en la rama predeterminada. Si el entorno `github-pages` tiene restricciones de ramas, autoriza la rama correspondiente en la configuración del repositorio.
 
 El código del navegador usa JavaScript clásico compatible con ES5 y Canvas 2D, con alternativas para pantallas pequeñas, alta densidad de píxeles, pantallas completas no disponibles y navegación por teclado. No se puede garantizar cada versión histórica de cada navegador; para las ondas se requiere JavaScript y soporte de Canvas.
