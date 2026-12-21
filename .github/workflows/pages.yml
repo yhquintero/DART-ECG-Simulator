@@ -4,7 +4,7 @@ on:
   push:
     branches:
       - main
-      - arena/a0ecce73-dart-ecg-simulator
+      - arena/e21b7d84-dart-ecg-simulator
   pull_request:
     branches:
       - main
