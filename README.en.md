@@ -38,7 +38,13 @@ Download [`standalone.html`](standalone.html) from GitHub using **Download raw f
 npm start
 ```
 
-Open **https://localhost:3000/**. The server generates a local EC P-256 CA and certificate with SANs `localhost`, `127.0.0.1` and `::1`. If the browser warns, trust only the public CA certificate `.tls/localhost-ca.pem` (or `.tls/localhost-ca.cer` on Windows). Never share private keys.
+Open **https://localhost:3000/**. The server generates a local EC P-256 CA and certificate with SANs `localhost`, `127.0.0.1` and `::1`. Local `http://localhost:3000/...` redirects to HTTPS on the same port; do not use `--http` for normal use. An EC key alone does not make a browser show a lock: the CA must be trusted. Run once:
+
+```bash
+npm run trust
+```
+
+On Windows, the portable ZIP also includes `Confiar-CA-Windows.bat`. The command installs only the public CA into the current user store (Windows `CurrentUser\Root`, macOS login keychain, Linux NSS if `certutil` is installed). Restart Chrome/Edge/Safari. Firefox may require manual import of `.tls/localhost-ca.pem`. Never share private keys.
 
 ```bash
 npm start -- --lan                     # add local network IPs
@@ -46,10 +52,11 @@ npm start -- --ip 192.168.1.25         # add a specific IP
 npm start -- --dns lab.example.local   # add a local DNS name
 npm start -- --cert-info               # show certificate metadata
 npm start -- --cert-renew              # renew the leaf certificate
-npm start -- --http                    # testing only; unencrypted
+npm start -- --trust                   # install the public CA and start HTTPS
+npm start -- --http                    # preview/testing only; unencrypted, no redirect
 ```
 
-For LAN, open `https://YOUR-COMPUTER-IP:3000/` on another device on the same network and allow the port through the firewall. Public Internet hosting requires publicly trusted HTTPS; never expose local private keys. GitHub Pages must be enabled separately; the expected URL is `https://yhquintero.github.io/DART-ECG-Simulator/`, not a claim that it is live.
+For LAN, open `https://YOUR-COMPUTER-IP:3000/` on another device on the same network and allow the port through the firewall. Public Internet hosting requires publicly trusted HTTPS; never expose local private keys. The workflow attempts to enable GitHub Pages and enforce HTTPS from `main`; feature branches and PRs are verified without publishing. If repository permissions block it, enable **GitHub Actions** in [Settings → Pages](https://github.com/yhquintero/DART-ECG-Simulator/settings/pages), then rerun from `main`. The expected URL is `https://yhquintero.github.io/DART-ECG-Simulator/`, not a claim that it is live. Repository description, topics and website are also attempted; an administrator can edit them in **About** if the integration lacks permission.
 
 ## Development
 
@@ -60,6 +67,8 @@ npm test
 npm run previews
 npm run export
 ```
+
+After `npm run trust`, `npm run test:trust-browser` checks Chrome/Edge without ignoring TLS errors; on Linux/macOS enable it with `DART_TEST_TRUSTED_CA=1` and use a browser that supports the configured trust store.
 
 Tests cover ES5, 320/390/768/1280 px, high-DPI, Canvas, interactions, subpath routing, direct `file://`, HTTPS and the portable ZIP. Linux uses bundled Chromium; Windows can use installed Chrome/Edge or `CHROMIUM_EXECUTABLE`. The app itself needs no npm dependencies. The export generates `dart-ecg-simulator.zip` and a SHA-256 checksum; it excludes private keys, `.git` and `node_modules`.
 

@@ -1,8 +1,10 @@
 const http = require('node:http');
 const https = require('node:https');
+const net = require('node:net');
 const fs = require('node:fs');
 const path = require('node:path');
 const { ensureCertificates, certificateInfo } = require('./tls');
+const { trustCertificate } = require('./trust');
 
 const root = path.resolve(__dirname, '..');
 const mime = {
@@ -19,11 +21,27 @@ function normalizeBase(value) {
   return '/' + value.replace(/^\/+|\/+$/g, '');
 }
 function send(response, status, message, headers = {}) { response.writeHead(status, { ...securityHeaders, ...headers }); response.end(message); }
+function redirectHost(value, names) {
+  if (!value || /[\s@\\/?#]/.test(value)) return '';
+  try {
+    const parsed = new URL('http://' + value);
+    const hostname = parsed.hostname.replace(/^\[|\]$/g, '').toLowerCase().replace(/\.$/, '');
+    const allowed = (names.dns || []).includes(hostname) || (names.ips || []).includes(hostname);
+    if (!allowed || parsed.username || parsed.password) return '';
+    const port = value.match(/:(\d+)$/);
+    if (port && (Number(port[1]) < 1 || Number(port[1]) > 65535)) return '';
+    return (hostname.includes(':') ? '[' + hostname + ']' : hostname) + (port ? ':' + Number(port[1]) : '');
+  } catch { return ''; }
+}
 
 function createServer(options = {}) {
   const base = normalizeBase(options.basePath || '/');
   const tlsDirectory = options.tlsDirectory || path.join(root, '.tls');
   const handler = (request, response) => {
+    if (options.redirect) {
+      const host = redirectHost(request.headers.host, options.redirect);
+      if (host) { const target = request.url && request.url.charAt(0) === '/' ? request.url : '/'; send(response, 307, '', { Location: 'https://' + host + target, 'Cache-Control': 'no-store' }); return; }
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') { send(response, 405, 'Method not allowed', { Allow: 'GET, HEAD' }); return; }
     let pathname;
     try { pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname); }
@@ -47,13 +65,40 @@ function createServer(options = {}) {
   return options.tls ? https.createServer({ key: options.tls.key, cert: options.tls.certificate, minVersion: 'TLSv1.2' }, handler) : http.createServer(handler);
 }
 
+function createDualServer(options = {}) {
+  if (!options.tls) return createServer(options);
+  const secure = createServer(options);
+  const plain = createServer({ ...options, tls: null, redirect: options.tls.names || { dns: ['localhost'], ips: ['127.0.0.1', '::1'] } });
+  const sockets = new Set();
+  const listener = net.createServer(socket => {
+    sockets.add(socket);
+    socket.once('close', () => sockets.delete(socket));
+    socket.on('error', () => {});
+    // Peek without consuming buffered bytes; TLS needs the full ClientHello.
+    function sniff() {
+      const first = socket.read(1);
+      if (!first) return;
+      socket.removeListener('readable', sniff);
+      socket.unshift(first);
+      const encrypted = first[0] === 22;
+      (encrypted ? secure : plain).emit('connection', socket);
+      socket.resume();
+    }
+    socket.on('readable', sniff);
+  });
+  const close = listener.close.bind(listener);
+  listener.close = function (callback) { for (const socket of sockets) socket.destroy(); return close(callback); };
+  return listener;
+}
+
 function argumentsFor(argv) {
-  const result = { dns: [], ips: [], host: process.env.HOST || '0.0.0.0', port: Number(process.env.PORT) || 3000, basePath: process.env.BASE_PATH || '/', http: false, lan: false, renew: false, renewCa: false, info: false, init: false };
+  const result = { dns: [], ips: [], host: process.env.HOST || '0.0.0.0', port: Number(process.env.PORT) || 3000, basePath: process.env.BASE_PATH || '/', http: false, lan: false, renew: false, renewCa: false, info: false, init: false, trust: false };
   for (let index = 0; index < argv.length; index++) {
     const argument = argv[index];
     if (argument === '--http') result.http = true;
     else if (argument === '--https') result.http = false;
     else if (argument === '--lan') result.lan = true;
+    else if (argument === '--trust') result.trust = true;
     else if (argument === '--renew-cert' || argument === '--cert-renew') result.renew = true;
     else if (argument === '--renew-ca') { result.renewCa = true; result.renew = true; }
     else if (argument === '--cert-info') result.info = true;
@@ -76,20 +121,24 @@ function argumentsFor(argv) {
 
 function main(argv = process.argv.slice(2)) {
   const options = argumentsFor(argv);
-  if (options.help) { console.log('npm start [-- --http|--lan|--ip IP|--dns NOMBRE|--port PUERTO|--host HOST|--base-path RUTA]\nnpm start -- --cert-init | --cert-info | --cert-renew'); return; }
+  if (options.help) { console.log('npm start [-- --http|--lan|--trust|--ip IP|--dns NOMBRE|--port PUERTO|--host HOST|--base-path RUTA]\nnpm start -- --cert-init | --cert-info | --cert-renew\nnpm run trust'); return; }
   const directory = process.env.TLS_DIR || path.join(root, '.tls');
   const tls = options.http ? null : ensureCertificates({ directory, dns: options.dns, ips: options.ips, lan: options.lan, renew: options.renew, renewCa: options.renewCa });
+  if (options.trust) { if (!tls) throw new Error('--trust requiere HTTPS.'); try { const trusted = trustCertificate({ directory, certificates: tls }); console.log('CA pública instalada en el almacén del usuario (' + trusted.platform + '). Reinicia el navegador.'); } catch (error) { console.error('No se pudo instalar la CA: ' + error.message); } }
   if (options.info || options.init || options.renew || options.renewCa) {
     if (!tls) throw new Error('Las opciones de certificados requieren HTTPS.');
     console.log(JSON.stringify(certificateInfo(tls), null, 2)); return;
   }
   const base = normalizeBase(options.basePath);
-  createServer({ basePath: base, tlsDirectory: directory, tls }).listen(options.port, options.host, () => {
+  const server = tls ? createDualServer({ basePath: base, tlsDirectory: directory, tls }) : createServer({ basePath: base, tlsDirectory: directory });
+  server.on('error', error => { if (error.code === 'EADDRINUSE') console.error('El puerto ' + options.port + ' ya está en uso. Cierra el proceso que lo ocupa (por ejemplo, un servidor HTTP anterior) o usa --port OTRO_PUERTO.'); else console.error(error.message); process.exitCode = 1; });
+  server.listen(options.port, options.host, () => {
     console.log('DART ECG disponible en ' + (tls ? 'https' : 'http') + '://localhost:' + options.port + (base ? base + '/' : '/'));
-    if (tls) console.log('CA pública: ' + (base || '') + '/.tls/localhost-ca.pem (Windows: /.tls/localhost-ca.cer). Importa la CA en el almacén de confianza si el navegador la advierte.');
+    if (tls) console.log('HTTP local redirige a HTTPS en el mismo puerto. Para el candado: npm run trust (o Confiar-CA-Windows.bat en el ZIP); luego reinicia el navegador.');
+    if (tls) console.log('CA pública: ' + (base || '') + '/.tls/localhost-ca.pem (Windows: /.tls/localhost-ca.cer). Nunca compartas las claves privadas.');
     if (options.http) console.log('HTTP explícito: sin cifrado; úsalo solo para pruebas locales o entornos de vista previa.');
   });
 }
 
 if (require.main === module) { try { main(); } catch (error) { console.error(error.message); process.exitCode = 1; } }
-module.exports = { createServer, argumentsFor, main, normalizeBase };
+module.exports = { createServer, createDualServer, argumentsFor, main, normalizeBase, redirectHost };

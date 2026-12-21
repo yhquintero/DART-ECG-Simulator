@@ -51,6 +51,7 @@
   <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2-6-2m12 4v-3.3a2.9 2.9 0 0 0-.8-2.2c2.7-.3 5.5-1.3 5.5-6A4.7 4.7 0 0 0 18.4 6a4.4 4.4 0 0 0-.1-3.3s-1-.3-3.5 1.3a12 12 0 0 0-6.4 0C6 2.4 5 2.7 5 2.7A4.4 4.4 0 0 0 4.9 6a4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6A2.9 2.9 0 0 0 8.3 18V21"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.5 8 8 10 4.5-2 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M6 11h3l2-4 3 7 2-3h2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
 </svg>
 <a class="skip-link" href="#simulador" data-language-scope data-es="Saltar al simulador" data-en="Skip to simulator">Saltar al simulador</a>
 <div class="site-shell" data-language-scope>
@@ -66,8 +67,12 @@
     </nav>
     <div class="language-switch" role="group" aria-label="Idioma de la presentación" data-es-label="Idioma de la presentación" data-en-label="Presentation language"><button type="button" data-language="es" aria-pressed="true" aria-label="Español">ES</button><button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button></div>
   </header>
-
   <div class="landing-main" id="inicio">
+    <div id="connectionNotice" class="connection-notice hidden" role="status" data-language-scope>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock" xlink:href="#i-lock"/></svg>
+      <div><strong data-es="HTTP local sin cifrar" data-en="Unencrypted local HTTP">HTTP local sin cifrar</strong><span data-es="Inicia npm start sin --http; ejecuta npm run trust y reinicia Chrome/Edge." data-en="Start npm start without --http; run npm run trust and restart Chrome/Edge.">Inicia npm start sin --http; ejecuta npm run trust y reinicia Chrome/Edge.</span></div>
+      <a id="secureLink" href="https://localhost:3000/" data-es="Abrir HTTPS" data-en="Open HTTPS">Abrir HTTPS</a>
+    </div>
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
         <p class="eyebrow"><span></span><span data-es="SIMULACIÓN CLÍNICA / EDUCACIÓN" data-en="CLINICAL SIMULATION / EDUCATION">SIMULACIÓN CLÍNICA / EDUCACIÓN</span></p>

@@ -5,7 +5,7 @@ const path = require('node:path');
 const { pathToFileURL } = require('node:url');
 const { chromium } = require('playwright-core');
 const acorn = require('acorn');
-const { createServer } = require('../tools/server');
+const { createServer, createDualServer } = require('../tools/server');
 const { resolveBrowser, browserLibraries, browserArgs } = require('../tools/browser');
 const { ensureCertificates } = require('../tools/tls');
 
@@ -156,7 +156,7 @@ async function interactions(page) {
   const projectOrigin = await listen(projectServer);
   const tlsDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'dart-browser-tls-'));
   const tls = ensureCertificates({ directory: tlsDirectory });
-  const secureServer = createServer({ tls, tlsDirectory });
+  const secureServer = createDualServer({ tls, tlsDirectory });
   const secureOrigin = (await listen(secureServer)).replace('http:', 'https:');
   const resolved = await resolveBrowser();
   const executablePath = resolved.executablePath;
@@ -185,6 +185,8 @@ async function interactions(page) {
       assert.equal(await page.locator('.hero h1').textContent(), 'Simulaciónque conecta.');
       assert.equal(await page.locator('.hero-actions a').first().getAttribute('href'), '#simulador');
       assert.equal(await page.locator('.hero-actions a').last().getAttribute('href'), './standalone.html');
+      assert.equal(await hidden(page.locator('#connectionNotice')), false);
+      assert.match(await page.locator('#secureLink').getAttribute('href'), /^https:\/\/127\.0\.0\.1:/);
       await page.locator('[data-language="en"]').click();
       assert.equal(await page.locator('.hero h1').textContent(), 'Simulationthat connects.');
       assert.equal(await page.locator('[data-language="en"]').getAttribute('aria-pressed'), 'true');
@@ -238,9 +240,12 @@ async function interactions(page) {
     const secureContext = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1280, height: 800 } });
     const securePage = await secureContext.newPage();
     securePage.on('pageerror', error => errors.push(error.message));
-    await securePage.goto(secureOrigin, { waitUntil: 'networkidle' });
+    await securePage.goto(secureOrigin.replace('https:', 'http:') + '/standalone.html#inicio', { waitUntil: 'networkidle' });
     await waitReady(securePage);
+    assert.match(securePage.url(), /^https:\/\/127\.0\.0\.1:/);
+    assert.equal(new URL(securePage.url()).hash, '#inicio');
     assert.equal(await securePage.evaluate(() => window.isSecureContext), true);
+    assert.equal(await hidden(securePage.locator('#connectionNotice')), true);
     await canvasHasWave(securePage, 'cv-ecg');
     const caResponse = await secureContext.request.get(secureOrigin + '/.tls/localhost-ca.pem');
     assert.equal(caResponse.status(), 200);

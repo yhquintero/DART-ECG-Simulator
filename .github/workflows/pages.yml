@@ -57,9 +57,13 @@ jobs:
         run: npm ci
       - name: Comprobar navegador Windows, HTTPS y ZIP
         run: npm test
+      - name: Instalar la CA pública en el almacén del usuario de Windows
+        run: npm run trust
+      - name: Comprobar el candado real de Chrome/Edge sin ignorar TLS
+        run: npm run test:trust-browser
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: [verify, windows]
     runs-on: ubuntu-latest
     concurrency:
@@ -70,7 +74,7 @@ jobs:
       pages: write
       id-token: write
     environment:
-      name: github-pages
+      name: github-pages-production
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Obtener el código
@@ -82,27 +86,38 @@ jobs:
           cp css/style.css _site/css/
           cp js/app.js _site/js/
           cp assets/brand-mark.svg assets/social-preview.svg assets/social-preview.png assets/desktop.png assets/mobile.png _site/assets/
-      - name: Comprobar si GitHub Pages está habilitado
-        id: pages
+      - name: Comprobar estado inicial de GitHub Pages
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.PAGES_TOKEN || github.token }}
         run: |
           build_type=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .build_type 2>/dev/null || true)
-          if [ "$build_type" = "workflow" ]; then
-            echo "enabled=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "enabled=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::GitHub Pages no está habilitado para GitHub Actions. Actívalo en Settings → Pages → Build and deployment → GitHub Actions y vuelve a ejecutar este flujo."
+          if [ "$build_type" != "workflow" ]; then
+            echo "::notice::Pages no está configurado para GitHub Actions; se intentará habilitarlo con el siguiente paso."
           fi
-      - name: Configurar GitHub Pages
-        if: steps.pages.outputs.enabled == 'true'
+      - name: Habilitar y configurar GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
+          token: ${{ secrets.PAGES_TOKEN || github.token }}
+      - name: Exigir HTTPS público
+        env:
+          GH_TOKEN: ${{ secrets.PAGES_TOKEN || github.token }}
+        run: |
+          enforced=$(gh api "repos/${GITHUB_REPOSITORY}/pages" --jq .https_enforced)
+          if [ "$enforced" != "true" ]; then
+            gh api --method PUT "repos/${GITHUB_REPOSITORY}/pages" -F https_enforced=true
+          fi
+      - name: Actualizar descripción y temas si el token tiene permiso
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.REPOSITORY_TOKEN || secrets.PAGES_TOKEN || github.token }}
+        run: |
+          gh api --method PATCH "repos/${GITHUB_REPOSITORY}" -f description='Simulador educativo de ECG y RCP: 9 ritmos, escenarios, Canvas 2D, offline y HTTPS local EC P-256. Solo formación.' -f homepage='https://yhquintero.github.io/DART-ECG-Simulator/' || echo '::warning::La integración no tiene permiso para editar la descripción o la URL del repositorio.'
+          gh api --method PUT "repos/${GITHUB_REPOSITORY}/topics" -f 'names[]=ecg' -f 'names[]=ecg-simulator' -f 'names[]=simulation' -f 'names[]=medical-education' -f 'names[]=cpr' -f 'names[]=offline' -f 'names[]=javascript' -f 'names[]=canvas' -f 'names[]=education' -f 'names[]=https' || echo '::warning::La integración no tiene permiso para editar los temas del repositorio.'
       - name: Subir el sitio
-        if: steps.pages.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: _site
       - name: Publicar el sitio
-        if: steps.pages.outputs.enabled == 'true'
         id: deployment
         uses: actions/deploy-pages@v4

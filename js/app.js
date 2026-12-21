@@ -97,6 +97,19 @@
   each($$("[data-language]"), function (button) { button.onclick = function () { setLanguage(data(button, "language")); }; });
   try { if (window.localStorage) setLanguage(window.localStorage.getItem("dart-presentation-language") || "es"); } catch (error) { setLanguage("es"); }
 
+  function updateConnectionNotice() {
+    var notice = byId("connectionNotice");
+    var link = byId("secureLink");
+    if (!notice || !link) return;
+    var hostname = (window.location.hostname || "").replace(/^\[|\]$/g, "").toLowerCase().replace(/\.$/, "");
+    var local = hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1" || /^10\./.test(hostname) || /^192\.168\./.test(hostname) || /^172\.(1[6-9]|2[0-9]|3[01])\./.test(hostname);
+    var insecure = window.location.protocol === "http:" && local;
+    setHidden(notice, !insecure);
+    if (insecure) link.href = "https://" + window.location.host.replace(/\.:/, ":").replace(/\.$/, "") + window.location.pathname + window.location.search + window.location.hash;
+  }
+  updateConnectionNotice();
+  listen(window, "hashchange", updateConnectionNotice);
+
   function toast(message) {
     var el = byId("toast");
     if (!el) return;
