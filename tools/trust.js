@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, '..');
 
 function planTrust(platform, home, files, exists = fs.existsSync) {
   if (platform === 'win32') return [
-    { command: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Import-Module Microsoft.PowerShell.Security -ErrorAction Stop; Import-Module PKI -ErrorAction Stop; if (-not (Get-PSDrive -Name Cert -ErrorAction SilentlyContinue)) { New-PSDrive -Name Cert -PSProvider Certificate -Root '\\' | Out-Null }; Import-Certificate -FilePath $env:DART_CA_FILE -CertStoreLocation 'Cert:\\CurrentUser\\Root' -Confirm:$false | Out-Null"], environment: { DART_CA_FILE: files.caCer }, alternative: true },
+    { command: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Import-Module PKI -ErrorAction Stop; if (-not (Get-PSDrive -Name Cert -ErrorAction SilentlyContinue)) { New-PSDrive -Name Cert -PSProvider Certificate -Root '\\' -ErrorAction Stop | Out-Null }; Import-Certificate -FilePath $env:DART_CA_FILE -CertStoreLocation 'Cert:\\CurrentUser\\Root' -Confirm:$false | Out-Null"], environment: { DART_CA_FILE: files.caCer }, alternative: true },
     { command: 'certutil.exe', args: ['-addstore', '-f', '-user', 'Root', files.caCer], input: 'Y\n', alternative: true, last: true }
   ];
   if (platform === 'darwin') {
@@ -33,7 +33,7 @@ function trustCertificate(options = {}) {
   const home = options.home || os.homedir();
   const directory = options.directory || process.env.TLS_DIR || path.join(root, '.tls');
   const certificates = options.certificates || ensureCertificates({ directory });
-  const run = options.run || ((command, args, environment, input) => spawnSync(command, args, { encoding: 'utf8', windowsHide: true, stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'], input, timeout: 15000, env: { ...process.env, ...(environment || {}) } }));
+  const run = options.run || ((command, args, environment, input) => spawnSync(command, args, { encoding: 'utf8', windowsHide: process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true', stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'], input, timeout: 15000, env: { ...process.env, ...(environment || {}) } }));
   const commands = planTrust(platform, home, certificates.files, options.exists || fs.existsSync);
   const failures = [];
   let alternativeSucceeded = false;
