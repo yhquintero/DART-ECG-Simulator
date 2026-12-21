@@ -1,16 +1,28 @@
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { spawnSync } = require('node:child_process');
 const { ensureCertificates } = require('./tls');
 
 const root = path.resolve(__dirname, '..');
 
-function planTrust(platform, home, files, exists = fs.existsSync) {
-  if (platform === 'win32') return [
-    { command: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Import-Module PKI -ErrorAction Stop; if (-not (Get-PSDrive -Name Cert -ErrorAction SilentlyContinue)) { New-PSDrive -Name Cert -PSProvider Certificate -Root '\\' -ErrorAction Stop | Out-Null }; Import-Certificate -FilePath $env:DART_CA_FILE -CertStoreLocation 'Cert:\\CurrentUser\\Root' -Confirm:$false | Out-Null"], environment: { DART_CA_FILE: files.caCer }, alternative: true },
-    { command: 'certutil.exe', args: ['-addstore', '-f', '-user', 'Root', files.caCer], input: 'Y\n', alternative: true, last: true }
-  ];
+function windowsRegistry(ca) {
+  // Windows' registry-backed store uses property records: SHA-1 (3) and DER (32).
+  const certificate = Buffer.from(ca.raw);
+  const hash = crypto.createHash('sha1').update(certificate).digest();
+  function record(id, data) { const header = Buffer.alloc(12); header.writeUInt32LE(id, 0); header.writeUInt32LE(1, 4); header.writeUInt32LE(data.length, 8); return Buffer.concat([header, data]); }
+  return { key: 'HKCU\\Software\\Microsoft\\SystemCertificates\\Root\\Certificates\\' + hash.toString('hex').toUpperCase(), blob: Buffer.concat([record(3, hash), record(32, certificate)]).toString('hex') };
+}
+
+function planTrust(platform, home, files, exists = fs.existsSync, ca) {
+  if (platform === 'win32') {
+    const registry = windowsRegistry(ca || { raw: fs.readFileSync(files.caCer) });
+    return [
+      { command: 'reg.exe', args: ['add', registry.key, '/v', 'Blob', '/t', 'REG_BINARY', '/d', registry.blob, '/f'], alternative: true },
+      { command: 'certutil.exe', args: ['-addstore', '-f', '-user', 'Root', files.caCer], input: 'Y\n', alternative: true, last: true }
+    ];
+  }
   if (platform === 'darwin') {
     const database = path.posix.join(home, 'Library', 'Keychains', 'login.keychain-db');
     const legacy = path.posix.join(home, 'Library', 'Keychains', 'login.keychain');
@@ -34,7 +46,7 @@ function trustCertificate(options = {}) {
   const directory = options.directory || process.env.TLS_DIR || path.join(root, '.tls');
   const certificates = options.certificates || ensureCertificates({ directory });
   const run = options.run || ((command, args, environment, input) => spawnSync(command, args, { encoding: 'utf8', windowsHide: process.env.CI === 'true' || process.env.GITHUB_ACTIONS === 'true', stdio: [input ? 'pipe' : 'ignore', 'pipe', 'pipe'], input, timeout: 15000, env: { ...process.env, ...(environment || {}) } }));
-  const commands = planTrust(platform, home, certificates.files, options.exists || fs.existsSync);
+  const commands = planTrust(platform, home, certificates.files, options.exists || fs.existsSync, certificates.ca);
   const failures = [];
   let alternativeSucceeded = false;
   for (const entry of commands) {
@@ -63,4 +75,4 @@ function main(argv = process.argv.slice(2)) {
 }
 
 if (require.main === module) { try { main(); } catch (error) { console.error(error.message); if (process.env.GITHUB_ACTIONS === 'true') console.log('::error::' + error.message.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')); process.exitCode = 1; } }
-module.exports = { planTrust, trustCertificate, main };
+module.exports = { planTrust, trustCertificate, windowsRegistry, main };
