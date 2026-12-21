@@ -8,8 +8,8 @@ const root = path.resolve(__dirname, '..');
 
 function planTrust(platform, home, files, exists = fs.existsSync) {
   if (platform === 'win32') return [
-    { command: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Import-Certificate -FilePath $env:DART_CA_FILE -CertStoreLocation Cert:\\CurrentUser\\Root -Confirm:$false | Out-Null"], environment: { DART_CA_FILE: files.caCer }, alternative: true },
-    { command: 'certutil.exe', args: ['-f', '-user', '-addstore', 'Root', files.caCer], alternative: true, last: true }
+    { command: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.Security; $store = [System.Security.Cryptography.X509Certificates.X509Store]::new([System.Security.Cryptography.X509Certificates.StoreName]::Root, [System.Security.Cryptography.X509Certificates.StoreLocation]::CurrentUser); $store.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite); try { $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($env:DART_CA_FILE); $store.Add($certificate); } finally { $store.Close(); }"], environment: { DART_CA_FILE: files.caCer }, alternative: true },
+    { command: 'certutil.exe', args: ['-silent', '-f', '-user', '-addstore', 'Root', files.caCer], alternative: true, last: true }
   ];
   if (platform === 'darwin') {
     const database = path.posix.join(home, 'Library', 'Keychains', 'login.keychain-db');
