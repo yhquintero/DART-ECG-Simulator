@@ -44,7 +44,7 @@ Open **https://localhost:3000/**. The server generates a local EC P-256 CA and c
 npm run trust
 ```
 
-On Windows, the portable ZIP also includes `Confiar-CA-Windows.bat`. The command installs only the public CA into the current user store (Windows `CurrentUser\Root`, macOS login keychain, Linux NSS if `certutil` is installed). Restart Chrome/Edge/Safari. Firefox may require manual import of `.tls/localhost-ca.pem`. Never share private keys.
+On Windows, the portable ZIP also includes `Confiar-CA-Windows.bat`. The command installs only the public CA into the current user store (Windows `CurrentUser\Root`, macOS login keychain, Linux NSS if `certutil` is installed). Windows may show a security confirmation: accept only if you recognize this local CA and its SHA-256 fingerprint. Restart Chrome/Edge/Safari. Firefox may require manual import of `.tls/localhost-ca.pem`. Never share private keys.
 
 ```bash
 npm start -- --lan                     # add local network IPs

@@ -124,7 +124,13 @@ function main(argv = process.argv.slice(2)) {
   if (options.help) { console.log('npm start [-- --http|--lan|--trust|--ip IP|--dns NOMBRE|--port PUERTO|--host HOST|--base-path RUTA]\nnpm start -- --cert-init | --cert-info | --cert-renew\nnpm run trust'); return; }
   const directory = process.env.TLS_DIR || path.join(root, '.tls');
   const tls = options.http ? null : ensureCertificates({ directory, dns: options.dns, ips: options.ips, lan: options.lan, renew: options.renew, renewCa: options.renewCa });
-  if (options.trust) { if (!tls) throw new Error('--trust requiere HTTPS.'); try { const trusted = trustCertificate({ directory, certificates: tls }); console.log('CA pública instalada en el almacén del usuario (' + trusted.platform + '). Reinicia el navegador.'); } catch (error) { console.error('No se pudo instalar la CA: ' + error.message); } }
+  if (options.trust) {
+    if (!tls) throw new Error('--trust requiere HTTPS.');
+    console.log('Huella SHA-256 de la CA pública: ' + tls.ca.fingerprint256);
+    if (process.platform === 'win32') console.log('Windows puede mostrar un aviso de seguridad. Acepta solo si reconoces esta CA local y su huella.');
+    try { const trusted = trustCertificate({ directory, certificates: tls }); console.log('CA pública instalada en el almacén del usuario (' + trusted.platform + '). Reinicia el navegador.'); }
+    catch (error) { console.error('No se pudo instalar la CA: ' + error.message); }
+  }
   if (options.info || options.init || options.renew || options.renewCa) {
     if (!tls) throw new Error('Las opciones de certificados requieren HTTPS.');
     console.log(JSON.stringify(certificateInfo(tls), null, 2)); return;

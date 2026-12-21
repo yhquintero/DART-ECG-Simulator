@@ -57,9 +57,13 @@ jobs:
         run: npm ci
       - name: Comprobar navegador Windows, HTTPS y ZIP
         run: npm test
-      - name: Instalar la CA pública en el almacén del usuario de Windows
-        run: npm run trust
+      - name: Generar la CA pública de prueba
+        run: npm start -- --cert-init
+      - name: Instalar la CA de prueba en el almacén de máquina del runner desechable
+        run: certutil.exe -addstore -f Root .tls\localhost-ca.cer
       - name: Comprobar el candado real de Chrome/Edge sin ignorar TLS
+        env:
+          DART_TEST_TRUST_SCOPE: machine
         run: npm run test:trust-browser
 
   deploy:

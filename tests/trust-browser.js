@@ -11,14 +11,19 @@ let storeDiagnostic = '';
   if (process.platform !== 'win32' && process.env.DART_TEST_TRUSTED_CA !== '1') { console.log('Prueba de confianza del navegador omitida: ejecuta npm run trust y DART_TEST_TRUSTED_CA=1 en sistemas compatibles.'); return; }
   const directory = process.env.TLS_DIR || path.resolve(__dirname, '..', '.tls');
   const tls = ensureCertificates({ directory });
+  console.log('CA de prueba (SHA-256): ' + tls.ca.fingerprint256);
   if (process.platform === 'win32') {
-    const store = spawnSync('certutil.exe', ['-store', '-user', 'Root', tls.ca.fingerprint.replace(/:/g, '')], { encoding: 'utf8', timeout: 10000, windowsHide: true });
-    storeDiagnostic = 'Windows store check: ' + (store.status === 0 ? 'OK' : 'FAILED') + ' ' + String(store.stdout || store.stderr || '').replace(/\s+/g, ' ').slice(0, 500);
+    const scope = process.env.DART_TEST_TRUST_SCOPE === 'machine' ? 'machine' : 'user';
+    const args = scope === 'machine' ? ['-store', 'Root', tls.ca.fingerprint.replace(/:/g, '')] : ['-store', '-user', 'Root', tls.ca.fingerprint.replace(/:/g, '')];
+    const store = spawnSync('certutil.exe', args, { encoding: 'utf8', timeout: 10000, windowsHide: true });
+    storeDiagnostic = 'Windows ' + scope + ' store check: ' + (store.status === 0 ? 'OK' : 'FAILED') + ' ' + String(store.stdout || store.stderr || (store.error && store.error.message) || '').replace(/\s+/g, ' ').slice(0, 500);
     console.log(storeDiagnostic);
+    assert.equal(store.status, 0, storeDiagnostic);
   }
   const server = createDualServer({ tls, tlsDirectory: directory });
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, resolve); });
   const resolved = await resolveBrowser();
+  console.log('Navegador: ' + resolved.executablePath);
   const environment = await browserLibraries(resolved.bundled);
   let browser;
   try {

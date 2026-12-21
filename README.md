@@ -60,7 +60,7 @@ Abre **https://localhost:3000/**. El servidor crea una CA local y un certificado
 npm run trust
 ```
 
-En Windows puedes usar `Confiar-CA-Windows.bat` en el ZIP. El comando instala **solo el certificado público** en el almacén del usuario (Windows: `CurrentUser\Root`; macOS: llavero de inicio de sesión; Linux: NSS si `certutil` está instalado). Reinicia Chrome/Edge/Safari y vuelve a abrir HTTPS. Firefox puede requerir importación manual de `.tls/localhost-ca.pem`. Las claves privadas nunca se incluyen en Git ni en el paquete portátil.
+En Windows puedes usar `Confiar-CA-Windows.bat` en el ZIP. El comando instala **solo el certificado público** en el almacén del usuario (Windows: `CurrentUser\Root`; macOS: llavero de inicio de sesión; Linux: NSS si `certutil` está instalado). Windows puede mostrar un aviso de seguridad: acepta solo si reconoces esta CA local y su huella SHA-256. Reinicia Chrome/Edge/Safari y vuelve a abrir HTTPS. Firefox puede requerir importación manual de `.tls/localhost-ca.pem`. Las claves privadas nunca se incluyen en Git ni en el paquete portátil.
 
 ```bash
 npm start -- --lan                        # añade las IP locales al certificado
