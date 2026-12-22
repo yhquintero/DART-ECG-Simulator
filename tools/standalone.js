@@ -6,17 +6,25 @@ function source(file) { return fs.readFileSync(path.join(root, file), 'utf8').re
 const html = source('index.html');
 const css = source('css/style.css');
 const js = source('js/app.js');
+const clinical = source('js/clinical.js');
+const audio = source('js/audio.js');
 const stylesheet = /<link\b[^>]*href="\.\/css\/style\.css"[^>]*>/i;
 const script = /<script\b[^>]*src="\.\/js\/app\.js"[^>]*><\/script>/i;
+const clinicalScript = /<script\b[^>]*src="\.\/js\/clinical\.js"[^>]*><\/script>/i;
+const audioScript = /<script\b[^>]*src="\.\/js\/audio\.js"[^>]*><\/script>/i;
 
-if ((html.match(stylesheet) || []).length !== 1 || (html.match(script) || []).length !== 1) {
+if ((html.match(stylesheet) || []).length !== 1 || (html.match(script) || []).length !== 1 || (html.match(clinicalScript) || []).length !== 1 || (html.match(audioScript) || []).length !== 1) {
   throw new Error('No se encontraron los enlaces únicos del CSS y JavaScript en index.html');
 }
 
 const safeCss = css.replace(/<\/style/gi, '<\\/style');
 const safeJs = js.replace(/<\/script/gi, '<\\/script');
+const safeClinical = clinical.replace(/<\/script/gi, '<\\/script');
+const safeAudio = audio.replace(/<\/script/gi, '<\\/script');
 const standalone = html
   .replace(stylesheet, '<style id="appStyles">\n' + safeCss.trimEnd() + '\n</style>')
+  .replace(clinicalScript, '<script id="clinicalScript">\n' + safeClinical.trimEnd() + '\n</script>')
+  .replace(audioScript, '<script id="audioScript">\n' + safeAudio.trimEnd() + '\n</script>')
   .replace(script, '<script id="appScript">\n' + safeJs.trimEnd() + '\n</script>');
 const destination = path.join(root, 'standalone.html');
 

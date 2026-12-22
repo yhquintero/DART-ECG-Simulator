@@ -10,6 +10,14 @@ DART ECG Simulator es una herramienta de **formación y demostración**. No es u
 4. Ofrece opciones de acceso: teclado, controles táctiles, ocultar paneles y pantalla ampliada. Si el navegador no permite pantalla completa, el botón ofrece una vista ampliada alternativa. Respeta las preferencias de movimiento reducido.
 5. Evita dar por validada una intervención: los botones AED y Pacer son demostrativos y no representan un algoritmo clínico completo. Para evaluación clínica utiliza protocolos vigentes y equipamiento homologado.
 
+## Laboratorio clínico y práctica del estudiante
+
+- Abre **Laboratorio clínico** desde la navegación o el monitor. Los 80 sonidos son síntesis local, no grabaciones de pacientes ni dispositivos comerciales. Usa volumen bajo y comprueba que el navegador permita reproducción; también hay controles nativos y descarga WAV. No evalúes audición clínica ni competencia diagnóstica con una síntesis.
+- Revisa los seis grupos: cardíacos (35), pulmonares (19), abdominales/intestionales (7), vasculares (5), presión arterial/Korotkoff (7) y monitor/RCP (7). En cada ficha distingue significado, localización, momento, pista clínica y fuentes. El silencio es intencional en ausencia de murmullo, tórax silencioso, ausencia intestinal y Korotkoff V; la resonancia vocal se representa mediante formantes sintéticos, no voz real.
+- Para una sesión de 15–20 minutos: escucha un hallazgo sin leer el nombre, pide al estudiante que describa localización y momento, revela la ficha y contrasta con la fuente, luego repite con un hallazgo similar. Las maniobras disponibles (Valsalva, sentadilla, inspiración y prensión manual) son solo demostraciones acústicas.
+- Selecciona entre 16 casos ficticios de adultos, incluidos 7 marcados como poco frecuentes: miocardiopatía hipertrófica obstructiva, coartación, ductus arterioso persistente, fibrosis pulmonar idiopática, pericarditis constrictiva, neumonitis por hipersensibilidad y valvulitis reumática (Carey Coombs). Aplica el caso al monitor y discute la relación entre valores, hallazgos y limitaciones. Las cifras no provienen de pacientes.
+- La práctica tiene 10 preguntas con explicación y fuentes al responder; el resultado no certifica competencia. Puedes cambiar ES/EN sin reiniciar la práctica. Consulta la [guía bilingüe de sonidos y fuentes](SONIDOS-CLINICOS.md) para referencias y ejemplos numéricos.
+
 ## Debriefing breve (10–15 minutos)
 
 - **Reacciones:** ¿qué observaste y qué te sorprendió? Permite una respuesta sin juicios.

@@ -35,6 +35,7 @@ Las capturas corresponden a la aplicación real; la imagen de portada es una ilu
 | --- | --- |
 | ECG y signos vitales | 9 ritmos; ondas de ECG, presión arterial, SpO₂ y CO₂; valores simulados y vista educativa de 12 derivaciones |
 | Escenarios | Casos predefinidos y avance manual; selección instantánea desde el teclado de ritmos |
+| Laboratorio clínico | 80 sonidos sintéticos bilingües en 6 categorías, significados, localización, momento, pistas y fuentes; 16 casos ficticios de adultos (7 poco frecuentes) y 10 preguntas con retroalimentación; reproducción y descarga WAV local. [Guía de sonidos](docs/SONIDOS-CLINICOS.md) |
 | RCP / CPR | Activación del modo RCP, compresiones con botón o barra espaciadora y métricas simuladas |
 | AED y Pacer | Análisis, carga, descarga y energía seleccionada; frecuencia y amplitud del marcapasos |
 | Medios y accesibilidad | Imágenes, audio y vídeo locales; controles táctiles y teclado; alta densidad de píxeles y alternativa cuando no hay pantalla completa |
@@ -94,7 +95,7 @@ npm run export    # genera el ZIP portátil y SHA-256
 
 Tras `npm run trust`, `npm run test:trust-browser` verifica Chrome/Edge sin ignorar errores TLS; en Linux/macOS se activa con `DART_TEST_TRUSTED_CA=1` y requiere un navegador compatible con el almacén usado.
 
-Las pruebas cubren 320/390/768/1280 px, alta densidad de píxeles, interacciones, Canvas, rutas bajo `/DART-ECG-Simulator/`, `file://`, HTTPS y el paquete portable. En Linux se usa el Chromium incluido; en Windows usa Chrome/Edge instalado o define `CHROMIUM_EXECUTABLE`. No se garantiza cada versión histórica de cada navegador; las ondas requieren JavaScript y Canvas 2D.
+Las pruebas cubren 320/390/768/1280 px, alta densidad de píxeles, interacciones, Canvas, rutas bajo `/DART-ECG-Simulator/`, `file://`, HTTPS, el paquete portable y el laboratorio: catálogo bilingüe, reproducción real, descarga WAV, maniobras, casos y práctica. En Linux se usa el Chromium incluido; en Windows usa Chrome/Edge instalado o define `CHROMIUM_EXECUTABLE`. No se garantiza cada versión histórica de cada navegador; las ondas requieren JavaScript y Canvas 2D.
 
 El exportador genera `dart-ecg-simulator.zip` y `dart-ecg-simulator.zip.sha256` en la raíz (ignorados por Git), además de una carpeta portátil y copias en `dist/`. El ZIP no necesita dependencias de npm; el HTTPS opcional requiere solo Node.js 20.11+. Incluye `Confiar-CA-Windows.bat` y `npm run trust`. No se incluyen claves privadas, `.git` ni `node_modules`.
 

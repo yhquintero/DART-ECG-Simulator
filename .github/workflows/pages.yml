@@ -88,7 +88,7 @@ jobs:
           mkdir -p _site/css _site/js _site/assets
           cp index.html standalone.html _site/
           cp css/style.css _site/css/
-          cp js/app.js _site/js/
+          cp js/app.js js/clinical.js js/audio.js _site/js/
           cp assets/brand-mark.svg assets/social-preview.svg assets/social-preview.png assets/desktop.png assets/mobile.png _site/assets/
       - name: Comprobar estado inicial de GitHub Pages
         env:

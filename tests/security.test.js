@@ -60,7 +60,7 @@ test('static HTTP allowlist exposes only public assets and public CA', async t =
   const server = createServer({ tlsDirectory: directory, basePath: '/DART-ECG-Simulator' });
   const port = await listen(server); t.after(() => close(server));
   const base = 'http://127.0.0.1:' + port + '/DART-ECG-Simulator';
-  for (const route of ['/', '/standalone.html', '/css/style.css', '/js/app.js', '/assets/social-preview.png']) {
+  for (const route of ['/', '/standalone.html', '/css/style.css', '/js/app.js', '/js/clinical.js', '/js/audio.js', '/assets/social-preview.png']) {
     const response = await fetch(base + route); assert.equal(response.status, 200, route); assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
   }
   const ca = await fetch(base + '/.tls/localhost-ca.pem'); assert.equal(ca.status, 200); assert.match(await ca.text(), /BEGIN CERTIFICATE/);

@@ -12,7 +12,7 @@ const mime = {
   '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg', '.ico': 'image/x-icon', '.webp': 'image/webp', '.pem': 'application/x-pem-file', '.cer': 'application/pkix-cert'
 };
-const publicFiles = new Set(['/index.html', '/standalone.html', '/css/style.css', '/js/app.js', '/assets/brand-mark.svg', '/assets/social-preview.svg', '/assets/social-preview.png', '/assets/desktop.png', '/assets/mobile.png']);
+const publicFiles = new Set(['/index.html', '/standalone.html', '/css/style.css', '/js/app.js', '/js/clinical.js', '/js/audio.js', '/assets/brand-mark.svg', '/assets/social-preview.svg', '/assets/social-preview.png', '/assets/desktop.png', '/assets/mobile.png']);
 const publicCertificates = new Set(['/.tls/localhost-ca.pem', '/.tls/localhost-ca.cer']);
 const securityHeaders = { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()' };
 

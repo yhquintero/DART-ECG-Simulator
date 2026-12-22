@@ -8,10 +8,10 @@ const output = path.join(root, 'dist');
 const packageName = 'dart-ecg-simulator.zip';
 const packageDirectory = path.join(root, 'dart-ecg-simulator-portable');
 const sources = [
-  ['index.html', 'index.html'], ['standalone.html', 'standalone.html'], ['css/style.css', 'css/style.css'], ['js/app.js', 'js/app.js'],
+  ['index.html', 'index.html'], ['standalone.html', 'standalone.html'], ['css/style.css', 'css/style.css'], ['js/app.js', 'js/app.js'], ['js/clinical.js', 'js/clinical.js'], ['js/audio.js', 'js/audio.js'],
   ['tools/server.js', 'tools/server.js'], ['tools/tls.js', 'tools/tls.js'], ['tools/trust.js', 'tools/trust.js'], ['tools/portable/package.json', 'package.json'],
   ['tools/portable/README.txt', 'README.txt'], ['tools/portable/Iniciar-Windows.bat', 'Iniciar-Windows.bat'], ['tools/portable/Confiar-CA-Windows.bat', 'Confiar-CA-Windows.bat'],
-  ['tools/portable/Iniciar-Linux-macOS.sh', 'Iniciar-Linux-macOS.sh'], ['docs/GUIA-DOCENTE.md', 'docs/GUIA-DOCENTE.md'],
+  ['tools/portable/Iniciar-Linux-macOS.sh', 'Iniciar-Linux-macOS.sh'], ['docs/GUIA-DOCENTE.md', 'docs/GUIA-DOCENTE.md'], ['docs/SONIDOS-CLINICOS.md', 'docs/SONIDOS-CLINICOS.md'],
   ['assets/brand-mark.svg', 'assets/brand-mark.svg'], ['assets/social-preview.svg', 'assets/social-preview.svg'],
   ['assets/social-preview.png', 'assets/social-preview.png'], ['assets/desktop.png', 'assets/desktop.png'], ['assets/mobile.png', 'assets/mobile.png']
 ];

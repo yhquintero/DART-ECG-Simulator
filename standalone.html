@@ -7,18 +7,18 @@
 <meta name="theme-color" content="#141b22">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="DART ECG Simulator: simulador educativo de ECG, ritmos cardíacos y RCP. Interactivo, sin conexión y sin datos de pacientes. / Interactive ECG and CPR training, offline and without patient data.">
+<meta name="description" content="DART ECG Simulator: simulador educativo de ECG, RCP y sonidos clínicos bilingües. Interactivo, sin conexión y sin datos de pacientes. / Interactive ECG, CPR and bilingual clinical sound training, offline and without patient data.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DART ECG Simulator">
 <meta property="og:title" content="DART ECG Simulator — Simulación que conecta">
-<meta property="og:description" content="ECG, RCP y escenarios interactivos para la formación. Sin conexión, sin datos de pacientes. / Interactive ECG and CPR training, offline and without patient data.">
+<meta property="og:description" content="ECG, RCP, sonidos clínicos y escenarios interactivos para la formación. Sin conexión, sin datos de pacientes. / Interactive ECG, CPR and clinical sound training, offline and without patient data.">
 <meta property="og:image" content="https://yhquintero.github.io/DART-ECG-Simulator/assets/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="DART ECG Simulator: monitor educativo de ECG y RCP con ondas cian y violetas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DART ECG Simulator — Simulación que conecta">
-<meta name="twitter:description" content="ECG y RCP para la formación. Sin conexión, sin datos de pacientes. / ECG and CPR for training. Offline, without patient data.">
+<meta name="twitter:description" content="ECG, RCP y sonidos clínicos para la formación. Sin conexión, sin datos de pacientes. / ECG, CPR and clinical sound training. Offline, without patient data.">
 <meta name="twitter:image" content="https://yhquintero.github.io/DART-ECG-Simulator/assets/social-preview.png">
 <title>DART ECG Simulator — Simulación que conecta / ECG &amp; CPR Training</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230d1724'/%3E%3Cpath d='M6 33h12l6-13 9 28 8-20 5 5h12' fill='none' stroke='%2338e8d8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -387,6 +387,106 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
 .footer-brand { color: #edf4ff !important; font-size: 15px; white-space: nowrap; }
 .footer-brand small { color: #a6b6cb; font-size: 8px; letter-spacing: .08em; margin-left: 3px; }
 
+/* Laboratorio clínico: catálogo, casos y práctica */
+.clinical-lab { margin-top: 34px; padding: 22px; border: 1px solid #2a3e55; border-radius: 16px; background: #101d2b; scroll-margin-top: 15px; min-width: 0; }
+.clinical-heading { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 17px; }
+.clinical-heading > div { min-width: 0; }
+.clinical-heading h2 { color: #edf4ff; font-size: 25px; line-height: 1.15; margin-top: 5px; letter-spacing: -.025em; }
+.clinical-heading p:last-child { color: #a6b6cb; font-size: 13px; line-height: 1.5; margin-top: 7px; max-width: 680px; }
+.clinical-badge { color: #65f2e4; border: 1px solid #22605a; border-radius: 20px; padding: 6px 9px; font-size: 9px; font-weight: 700; white-space: nowrap; margin-left: 12px; }
+.clinical-tabs { display: flex; flex-wrap: wrap; margin: -3px -3px 15px; }
+.clinical-tabs button { margin: 3px; padding: 8px 13px; min-height: 40px; background: #142235; color: #a6b6cb; border-color: #2a3e55; }
+.clinical-tabs button[aria-selected="true"] { color: #071923; background: #38e8d8; border-color: #38e8d8; font-weight: 750; }
+.clinical-panel { min-width: 0; }
+.clinical-toolbar { margin-bottom: 13px; }
+.clinical-toolbar > label:first-child { display: block; color: #a6b6cb; font-size: 12px; margin-bottom: 5px; }
+.clinical-toolbar input[type="search"], .clinical-toolbar select, .clinical-maneuver select { width: 100%; min-height: 40px; padding: 8px 10px; color: #edf4ff; background: #142235; border: 1px solid #2a3e55; border-radius: 8px; font: inherit; font-size: 13px; }
+.clinical-toolbar input[type="search"]::placeholder { color: #91a3bc; opacity: 1; }
+.clinical-categories { display: flex; flex-wrap: wrap; margin: 5px -3px -3px; }
+.clinical-categories button { margin: 3px; min-height: 33px; padding: 5px 8px; color: #a6b6cb; background: #142235; border-color: #2a3e55; font-size: 11px; }
+.clinical-categories button[aria-pressed="true"] { color: #65f2e4; border-color: #38e8d8; background: #12342f; }
+.clinical-grid { display: flex; align-items: stretch; min-width: 0; }
+.clinical-browser { width: 36%; min-width: 0; margin-right: 13px; }
+.clinical-list-heading { display: flex; align-items: center; justify-content: space-between; color: #edf4ff; font-size: 13px; margin-bottom: 6px; }
+.clinical-list-heading span { color: #91a3bc; font-size: 11px; }
+.clinical-list { max-height: 355px; overflow: auto; -webkit-overflow-scrolling: touch; padding-right: 3px; }
+.clinical-list button { display: block; width: 100%; text-align: left; margin: 0 0 5px; padding: 7px 9px; min-height: 42px; color: #edf4ff; background: #142235; border-color: #2a3e55; }
+.clinical-list button[aria-pressed="true"] { color: #65f2e4; background: #12342f; border-color: #38e8d8; }
+.clinical-list button span { display: block; font-size: 12px; font-weight: 650; }
+.clinical-list button small { display: block; margin-top: 3px; color: #a6b6cb; font-size: 10px; }
+.clinical-empty { color: #a6b6cb; font-size: 13px; padding: 10px 0; }
+.clinical-detail { flex: 1 1 0%; min-width: 0; min-height: 320px; padding: 14px; border: 1px solid #2a3e55; border-radius: 10px; background: #142235; color: #edf4ff; }
+.clinical-detail h3, .clinical-case-detail h3, .clinical-quiz-heading strong, #clinicalQuizQuestion h3 { color: #edf4ff; font-size: 18px; line-height: 1.3; }
+.clinical-tag { display: inline-block; color: #a99cff; font-size: 10px; font-weight: 700; margin: 6px 0 7px; }
+.clinical-rare { color: #fbbf24; margin-left: 6px; }
+.clinical-detail p, .clinical-case-detail p { color: #a6b6cb; font-size: 13px; line-height: 1.55; margin-top: 7px; overflow-wrap: break-word; }
+.clinical-detail p strong, .clinical-case-detail p strong { color: #edf4ff; }
+.clinical-sources { margin-top: 11px; color: #91a3bc; font-size: 11px; line-height: 1.45; }
+.clinical-sources strong { color: #edf4ff; }
+.clinical-sources a { display: block; color: #65f2e4; text-decoration: underline; overflow-wrap: anywhere; margin-top: 3px; }
+.clinical-player { display: flex; flex-wrap: wrap; align-items: center; margin-top: 13px; padding: 10px; border: 1px solid #2a3e55; border-radius: 10px; background: #142235; }
+.clinical-player > div:first-child { flex: 1 1 150px; min-width: 0; margin-right: 8px; }
+.clinical-player strong { color: #edf4ff; font-size: 13px; }
+.clinical-player p { color: #a6b6cb; font-size: 11px; margin-top: 4px; }
+.clinical-player-actions { display: flex; align-items: center; flex-wrap: wrap; margin: -3px; }
+.clinical-player-actions > * { margin: 3px; }
+.clinical-player-actions button, .clinical-case-actions button, .clinical-quiz-actions button, .clinical-quiz-heading button { min-height: 38px; }
+.clinical-player-actions label, .clinical-check { display: flex; align-items: center; color: #a6b6cb; font-size: 11px; white-space: nowrap; }
+.clinical-player-actions label span, .clinical-check span { margin-left: 4px; }
+.clinical-player-actions input[type="range"] { width: 75px; margin-left: 5px; accent-color: #38e8d8; }
+.clinical-player-actions input[type="checkbox"], .clinical-check input { accent-color: #38e8d8; }
+.clinical-primary { color: #071923 !important; background: #38e8d8 !important; border-color: #38e8d8 !important; font-weight: 750; }
+.clinical-maneuver { display: flex; align-items: center; margin: 6px 0 0; width: 100%; color: #a6b6cb; font-size: 11px; }
+.clinical-maneuver select { margin-left: 6px; width: auto; min-width: 130px; min-height: 32px; padding: 4px 7px; }
+.clinical-player audio { display: block; width: 100%; height: 34px; margin-top: 8px; }
+.clinical-case-toolbar { display: flex; align-items: center; flex-wrap: wrap; margin: -4px -4px 12px; }
+.clinical-case-toolbar > * { margin: 4px; }
+.clinical-case-toolbar > label:first-child { margin-bottom: 4px; }
+.clinical-case-toolbar select { width: auto; flex: 1 1 220px; }
+.clinical-case-detail { padding: 14px; border: 1px solid #2a3e55; border-radius: 10px; background: #142235; }
+.clinical-vitals { display: flex; flex-wrap: wrap; margin: 9px -4px -4px; }
+.clinical-vitals > div { flex: 1 1 120px; min-width: 0; margin: 4px; padding: 7px; border: 1px solid #2a3e55; border-radius: 7px; background: #101d2b; }
+.clinical-vitals small { color: #91a3bc; display: block; font-size: 10px; }
+.clinical-vitals b { display: block; color: #65f2e4; font-size: 16px; margin-top: 3px; }
+.clinical-case-actions, .clinical-quiz-actions { display: flex; flex-wrap: wrap; margin: 10px -3px -3px; }
+.clinical-case-actions button, .clinical-quiz-actions button { margin: 3px; }
+.clinical-quiz-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.clinical-quiz-heading strong { font-size: 13px; color: #a6b6cb; }
+.clinical-quiz-options { display: flex; flex-wrap: wrap; margin: 7px -3px -3px; }
+.clinical-quiz-options button { margin: 3px; flex: 1 1 150px; text-align: left; min-height: 42px; }
+.clinical-quiz-options button.correct { color: #65f2e4; border-color: #38e8d8; background: #12342f; }
+.clinical-quiz-options button.incorrect { color: #fca5a5; border-color: #ef4444; background: #3b1e26; }
+.clinical-feedback { margin-top: 11px; color: #a6b6cb; font-size: 13px; line-height: 1.5; }
+.clinical-feedback.correct { color: #65f2e4; }
+.clinical-feedback.incorrect { color: #fca5a5; }
+.clinical-result { color: #edf4ff; font-size: 15px; line-height: 1.5; margin-top: 12px; }
+.clinical-status { color: #65f2e4; font-size: 12px; margin-top: 10px; line-height: 1.4; }
+@supports (display: grid) {
+  .clinical-grid { display: grid; grid-template-columns: minmax(0, .65fr) minmax(0, 1fr); grid-gap: 13px; }
+  .clinical-browser { width: auto; margin-right: 0; }
+  .clinical-vitals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-gap: 7px; margin: 9px 0 0; }
+  .clinical-vitals > div { margin: 0; }
+}
+@media (max-width: 700px) {
+  .clinical-grid { flex-direction: column; }
+  .clinical-browser { width: 100%; margin: 0 0 10px; }
+  .clinical-list { max-height: 220px; }
+  .clinical-detail { min-height: 0; }
+  .clinical-heading { flex-direction: column; }
+  .clinical-badge { margin: 8px 0 0; }
+  @supports (display: grid) { .clinical-grid { grid-template-columns: minmax(0, 1fr); grid-gap: 10px; } .clinical-browser { margin: 0; } }
+}
+@media (max-width: 480px) {
+  .clinical-lab { padding: 12px; margin-top: 24px; }
+  .clinical-heading h2 { font-size: 21px; }
+  .clinical-heading p:last-child { font-size: 12px; }
+  .clinical-tabs button { font-size: 11px; padding: 6px 8px; }
+  .clinical-detail, .clinical-case-detail { padding: 10px; }
+  .clinical-player { padding: 7px; }
+  .clinical-vitals > div { flex-basis: 95px; }
+  @supports (display: grid) { .clinical-vitals { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+}
+
 @supports (display: grid) {
   .hero { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 28px; }
   .hero-copy { padding-right: 0; }
@@ -430,7 +530,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
   .brand small { font-size: 6px; margin-top: 4px; }
   .site-nav a { font-size: 10px; }
   .site-nav a + a { margin-left: 10px; }
-  .site-nav a:nth-child(2) { display: none; }
+  .site-nav a:nth-child(2), .site-nav a:nth-child(3) { display: none; }
   .site-nav .icon { width: 13px; height: 13px; margin-right: 1px; }
   .language-switch button { min-width: 24px; padding: 3px 4px; font-size: 9px; }
   .hero { padding: 27px 0 23px; }
@@ -511,6 +611,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     <nav class="site-nav" aria-label="Secciones" data-es-label="Secciones" data-en-label="Sections">
       <a href="#simulador" data-es="Simulador" data-en="Simulator">Simulador</a>
       <a href="#capacidades" data-es="Capacidades" data-en="Features">Capacidades</a>
+      <a href="#laboratorio" data-es="Laboratorio" data-en="Lab">Laboratorio</a>
       <a href="https://github.com/yhquintero/DART-ECG-Simulator" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio en GitHub" data-es-label="Ver repositorio en GitHub" data-en-label="View repository on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github" xlink:href="#i-github"/></svg><span>GitHub</span></a>
     </nav>
     <div class="language-switch" role="group" aria-label="Idioma de la presentación" data-es-label="Idioma de la presentación" data-en-label="Presentation language"><button type="button" data-language="es" aria-pressed="true" aria-label="Español">ES</button><button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button></div>
@@ -525,7 +626,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
       <div class="hero-copy">
         <p class="eyebrow"><span></span><span data-es="SIMULACIÓN CLÍNICA / EDUCACIÓN" data-en="CLINICAL SIMULATION / EDUCATION">SIMULACIÓN CLÍNICA / EDUCACIÓN</span></p>
         <h1 id="heroTitle"><span data-es="Simulación" data-en="Simulation">Simulación</span><br><em data-es="que conecta." data-en="that connects.">que conecta.</em></h1>
-        <p class="hero-description" data-es="Explora el ritmo del corazón. Practica ECG, RCP y escenarios de emergencia en un monitor interactivo, sin conexión y sin datos de pacientes." data-en="Explore the rhythm of the heart. Practice ECG, CPR and emergency scenarios on an interactive monitor, offline and without patient data.">Explora el ritmo del corazón. Practica ECG, RCP y escenarios de emergencia en un monitor interactivo, sin conexión y sin datos de pacientes.</p>
+        <p class="hero-description" data-es="Explora el ritmo del corazón. Practica ECG, RCP, auscultación y casos clínicos interactivos, sin conexión y sin datos de pacientes." data-en="Explore the rhythm of the heart. Practice ECG, CPR, auscultation and interactive clinical cases, offline and without patient data.">Explora el ritmo del corazón. Practica ECG, RCP, auscultación y casos clínicos interactivos, sin conexión y sin datos de pacientes.</p>
         <div class="hero-actions">
           <a class="action primary-action" href="#simulador"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play" xlink:href="#i-play"/></svg><span data-es="Abrir simulador" data-en="Open simulator">Abrir simulador</span><svg class="icon action-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" xlink:href="#i-arrow"/></svg></a>
           <a class="action secondary-action" href="./standalone.html" download="DART-ECG-Simulator.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" xlink:href="#i-download"/></svg><span data-es="Descargar offline" data-en="Download offline">Descargar offline</span></a>
@@ -663,6 +764,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
       <button type="button" id="btnScenarios" aria-haspopup="dialog">Scenarios</button>
       <button type="button" id="btnKeypad" aria-haspopup="dialog">Rhythm Keypad</button>
       <button type="button" id="btnMediaPanel" aria-haspopup="dialog">Media Panel</button>
+      <button type="button" id="btnLab" data-es="Laboratorio clínico" data-en="Clinical lab">Laboratorio clínico</button>
     </div>
 
     <div class="deck-panel center" id="pacerDisplay">
@@ -714,6 +816,30 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     </div>
   </section>
 </div>
+<section class="clinical-lab" id="laboratorio" aria-labelledby="clinicalTitle" data-language-scope>
+  <div class="clinical-heading"><div><p class="eyebrow"><span></span><span data-es="AUSCULTACIÓN / FORMACIÓN" data-en="AUSCULTATION / TRAINING">AUSCULTACIÓN / FORMACIÓN</span></p><h2 id="clinicalTitle" data-es="Laboratorio clínico" data-en="Clinical lab">Laboratorio clínico</h2><p data-es="Escucha, interpreta y practica con casos ficticios y fuentes clínicas. Los audios son síntesis educativa, no grabaciones de pacientes." data-en="Listen, interpret and practice with fictional cases and clinical sources. Audio is educational synthesis, not patient recordings.">Escucha, interpreta y practica con casos ficticios y fuentes clínicas. Los audios son síntesis educativa, no grabaciones de pacientes.</p></div><span class="clinical-badge" data-es="SIN CONEXIÓN · SIN DATOS DE PACIENTES" data-en="OFFLINE · NO PATIENT DATA">SIN CONEXIÓN · SIN DATOS DE PACIENTES</span></div>
+  <div class="clinical-tabs" role="tablist" aria-label="Laboratorio clínico" data-es-label="Laboratorio clínico" data-en-label="Clinical lab">
+    <button type="button" role="tab" id="tabClinicalSounds" aria-controls="clinicalSounds" aria-selected="true" data-clinical-tab="sounds" data-es="Sonidos y significados" data-en="Sounds &amp; meanings">Sonidos y significados</button>
+    <button type="button" role="tab" id="tabClinicalCases" aria-controls="clinicalCases" aria-selected="false" tabindex="-1" data-clinical-tab="cases" data-es="Casos clínicos" data-en="Clinical cases">Casos clínicos</button>
+    <button type="button" role="tab" id="tabClinicalQuiz" aria-controls="clinicalQuiz" aria-selected="false" tabindex="-1" data-clinical-tab="quiz" data-es="Práctica del estudiante" data-en="Student practice">Práctica del estudiante</button>
+  </div>
+  <div class="clinical-panel" id="clinicalSounds" role="tabpanel" aria-labelledby="tabClinicalSounds">
+    <div class="clinical-toolbar"><label for="clinicalSearch" data-es="Buscar sonido, hallazgo o enfermedad" data-en="Search sound, finding or condition">Buscar sonido, hallazgo o enfermedad</label><input type="search" id="clinicalSearch" placeholder="Ej.: S3, estridor, coartación" data-es-placeholder="Ej.: S3, estridor, coartación" data-en-placeholder="E.g.: S3, stridor, coarctation"><div class="clinical-categories" id="clinicalCategories" role="group" aria-label="Categorías de sonidos" data-es-label="Categorías de sonidos" data-en-label="Sound categories"></div></div>
+    <div class="clinical-grid"><div class="clinical-browser"><div class="clinical-list-heading"><strong data-es="Biblioteca de sonidos" data-en="Sound library">Biblioteca de sonidos</strong><span id="clinicalCount" aria-live="polite"></span></div><div class="clinical-list" id="clinicalList" aria-label="Sonidos" data-es-label="Sonidos" data-en-label="Sounds"></div></div><article class="clinical-detail" id="clinicalDetail" aria-label="Significado y fuente" data-es-label="Significado y fuente" data-en-label="Meaning and source"></article></div>
+    <div class="clinical-player"><div><strong data-es="Reproductor local" data-en="Local player">Reproductor local</strong><p id="clinicalAudioStatus" role="status" aria-live="polite"></p></div><div class="clinical-player-actions"><button type="button" id="clinicalPlay" class="clinical-primary" data-es="Reproducir" data-en="Play">Reproducir</button><button type="button" id="clinicalStop" data-es="Detener" data-en="Stop" disabled>Detener</button><button type="button" id="clinicalDownload" data-es="Descargar WAV" data-en="Download WAV">Descargar WAV</button><label for="clinicalVolume"><span data-es="Volumen" data-en="Volume">Volumen</span><input type="range" id="clinicalVolume" min="0" max="1" step="0.05" value="0.6"></label><label class="clinical-check"><input type="checkbox" id="clinicalLoop"><span data-es="Repetir" data-en="Loop">Repetir</span></label></div><div class="clinical-maneuver hidden" id="clinicalManeuverWrap"><label for="clinicalManeuver" data-es="Maniobra" data-en="Maneuver">Maniobra</label><select id="clinicalManeuver"></select></div><audio id="clinicalAudio" controls preload="none" aria-label="Audio educativo sintetizado" data-es-label="Audio educativo sintetizado" data-en-label="Synthetic educational audio"></audio></div>
+  </div>
+  <div class="clinical-panel hidden" id="clinicalCases" role="tabpanel" aria-labelledby="tabClinicalCases">
+    <div class="clinical-toolbar clinical-case-toolbar"><label for="clinicalCaseSelect" data-es="Selecciona un caso" data-en="Select a case">Selecciona un caso</label><select id="clinicalCaseSelect"></select><label class="clinical-check"><input type="checkbox" id="clinicalCaseRare"><span data-es="Solo raros / poco frecuentes" data-en="Rare / less common only">Solo raros / poco frecuentes</span></label></div>
+    <div id="clinicalCaseDetail" class="clinical-case-detail"></div>
+    <div class="clinical-case-actions"><button type="button" id="clinicalApplyCase" class="clinical-primary" data-es="Aplicar al monitor" data-en="Apply to monitor">Aplicar al monitor</button><button type="button" id="clinicalCaseListen" data-es="Escuchar hallazgo" data-en="Listen to finding">Escuchar hallazgo</button></div>
+  </div>
+  <div class="clinical-panel hidden" id="clinicalQuiz" role="tabpanel" aria-labelledby="tabClinicalQuiz">
+    <div class="clinical-quiz-heading"><strong id="clinicalQuizProgress" aria-live="polite"></strong><button type="button" id="clinicalQuizRestart" data-es="Reiniciar práctica" data-en="Restart practice">Reiniciar práctica</button></div>
+    <div id="clinicalQuizQuestion"></div><div id="clinicalQuizOptions" class="clinical-quiz-options"></div><div id="clinicalQuizFeedback" class="clinical-feedback" role="status" aria-live="polite"></div><div id="clinicalQuizSources" class="clinical-sources"></div><div id="clinicalQuizResult" class="clinical-result hidden" aria-live="polite"></div>
+    <div class="clinical-quiz-actions"><button type="button" id="clinicalQuizListen" data-es="Escuchar pista" data-en="Listen to clue">Escuchar pista</button><button type="button" id="clinicalQuizNext" class="clinical-primary" data-es="Siguiente" data-en="Next" disabled>Siguiente</button></div>
+  </div>
+  <p id="clinicalStatus" class="clinical-status" role="status" aria-live="polite"></p>
+</section>
 </main>
 <footer class="site-footer" data-language-scope>
   <div><a class="footer-brand" href="#inicio">DART<span>.</span> <small>ECG SIMULATOR</small></a><p data-es="Formación, práctica y exploración. Sin datos de pacientes." data-en="Training, practice and exploration. No patient data.">Formación, práctica y exploración. Sin datos de pacientes.</p></div>
@@ -822,6 +948,385 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
 
 <div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
+<script id="clinicalScript">
+/* DART — catálogo educativo bilingüe. Los ejemplos y audios son sintéticos; no son registros de pacientes. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.DARTClinical = factory();
+}(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+  function t(es, en) { return { es: es, en: en }; }
+  function sound(id, category, name, meaning, location, timing, tip, sources, audio, keywords, rare) {
+    return { id: id, category: category, name: name, meaning: meaning, location: location, timing: timing, tip: tip, sources: sources, audio: audio, keywords: keywords || '', rare: !!rare };
+  }
+  function c(id, name, story, rhythm, vitals, soundId, reference, notes, sources, rare) {
+    return { id: id, name: name, story: story, rhythm: rhythm, vitals: vitals, soundId: soundId, reference: reference, notes: notes, sources: sources, rare: !!rare };
+  }
+  function q(id, question, options, correct, explanation, soundId, sources) {
+    return { id: id, question: question, options: options, correct: correct, explanation: explanation, soundId: soundId || null, sources: sources };
+  }
+  var categories = [
+    { id: 'heart', name: t('Cardíacos', 'Cardiac') }, { id: 'lung', name: t('Pulmonares', 'Pulmonary') },
+    { id: 'bowel', name: t('Abdominales / intestinales', 'Abdominal / bowel') }, { id: 'vascular', name: t('Vasculares', 'Vascular') },
+    { id: 'pressure', name: t('Presión arterial', 'Blood pressure') }, { id: 'monitor', name: t('Monitor / RCP', 'Monitor / CPR') }
+  ];
+  var sources = {
+    heart: { name: 'Merck Manual Professional — Cardiac Auscultation', url: 'https://www.merckmanuals.com/professional/cardiovascular-disorders/approach-to-the-cardiac-patient/cardiac-auscultation' },
+    murmurs: { name: 'StatPearls — Physiology, Cardiovascular Murmurs', url: 'https://www.ncbi.nlm.nih.gov/books/NBK525958/' },
+    systolic: { name: 'NCBI — Systolic Murmurs', url: 'https://www.ncbi.nlm.nih.gov/books/NBK345/' },
+    second: { name: 'NCBI — The Second Heart Sound', url: 'https://www.ncbi.nlm.nih.gov/books/NBK341/' },
+    first: { name: 'NCBI — The First Heart Sound', url: 'https://www.ncbi.nlm.nih.gov/books/NBK333/' },
+    diastolic: { name: 'Stanford Medicine 25 — Diastolic Murmurs', url: 'https://med.stanford.edu/stanfordmedicine25/the25/DiastolicMurmursExam.html' },
+    aorticRegurg: { name: 'Stanford Medicine 25 — Aortic Regurgitation / Austin Flint', url: 'https://med.stanford.edu/stanfordmedicine25/the25/aorticregurgitation.html' },
+    merckAR: { name: 'Merck Manual — Aortic Regurgitation / Duroziez', url: 'https://www.merckmanuals.com/professional/cardiovascular-disorders/valvular-disorders/aortic-regurgitation' },
+    rheumatic: { name: 'Medscape — Rheumatic Heart Disease / Carey Coombs', url: 'https://emedicine.medscape.com/article/891897-clinical' },
+    lung: { name: 'StatPearls — Lung Sounds', url: 'https://www.ncbi.nlm.nih.gov/books/NBK537253/' },
+    lungExam: { name: 'StatPearls — Lung Exam', url: 'https://www.ncbi.nlm.nih.gov/books/NBK459253/' },
+    pleural: { name: 'StatPearls — Pleural Friction Rub', url: 'https://www.ncbi.nlm.nih.gov/books/NBK537118/' },
+    abdomen: { name: 'StatPearls — Abdominal Examination', url: 'https://www.ncbi.nlm.nih.gov/books/NBK459220/' },
+    korotkoff: { name: 'StatPearls — Physiology, Korotkoff Sound', url: 'https://www.ncbi.nlm.nih.gov/books/NBK539778/' },
+    vascular: { name: 'NCBI — Bruits and Hums of the Head and Neck', url: 'https://www.ncbi.nlm.nih.gov/books/NBK289/' },
+    vascularAbd: { name: 'NCBI — Inspection, Auscultation, and Percussion of the Abdomen', url: 'https://www.ncbi.nlm.nih.gov/books/NBK420/' },
+    hcm: { name: 'AHA/ACC — Hypertrophic Cardiomyopathy Guideline 2024', url: 'https://www.acc.org/latest-in-cardiology/ten-points-to-remember/2024/05/06/15/12/2024-hypertrophic-cardiomyopathy-gl' },
+    hcmGuideline: { name: 'AHA — 2024 HCM Guideline (LVOT gradient)', url: 'https://professional.heart.org/-/media/PHD-Files/Education/2024_HCM_Guideline_for_the_Management_of_HCM_Slide_Deck.pdf' },
+    coarct: { name: 'StatPearls — Coarctation of the Aorta', url: 'https://www.ncbi.nlm.nih.gov/books/NBK430913/' },
+    pda: { name: 'PMC — Continuous murmurs / patent ductus arteriosus', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3307079/' },
+    pdaModern: { name: 'StatPearls — PDA (including adults), 2025', url: 'https://www.ncbi.nlm.nih.gov/books/NBK572063/' },
+    constrictive: { name: 'StatPearls — Constrictive Pericarditis', url: 'https://www.ncbi.nlm.nih.gov/books/NBK459314/' },
+    ipf: { name: 'StatPearls — Idiopathic Pulmonary Fibrosis', url: 'https://www.ncbi.nlm.nih.gov/books/NBK448162/' },
+    hp: { name: 'StatPearls — Hypersensitivity Pneumonitis', url: 'https://www.ncbi.nlm.nih.gov/books/NBK499918/' },
+    prosthetic: { name: 'Cleveland Clinic Journal of Medicine — Prosthetic Heart Valves', url: 'https://www.ccjm.org/content/ccjom/69/1/75.full.pdf' },
+    prostheticUW: { name: 'University of Washington — Prosthetic Valve Clicks', url: 'https://depts.washington.edu/physdx/heart/tech3.html' },
+    aha: { name: 'AHA — Adult Cardiac Arrest Algorithm 2025', url: 'https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-CA-250527.pdf?sc_lang=en' },
+    post: { name: 'AHA — Post–Cardiac Arrest Care 2025', url: 'https://cpr.heart.org/en/resuscitation-science/cpr-and-ecc-guidelines/post-cardiac-arrest-care' },
+    postAlgorithm: { name: 'AHA — Adult Post–Cardiac Arrest Care Algorithm 2025', url: 'https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Accessible/Algorithm-ACLS-PCAC-LngDscrp-250726-Ed.pdf?sc_lang=en' },
+    tachy: { name: 'AHA — Adult Tachyarrhythmia With a Pulse 2025', url: 'https://cpr.heart.org/-/media/CPR-Files/CPR-Guidelines-Files/2025-Algorithms/Algorithm-ACLS-Tachycardia-250514.pdf?sc_lang=en' },
+    sepsis: { name: 'Surviving Sepsis Campaign — International Guidelines 2021', url: 'https://doi.org/10.1007/s00134-021-06506-y' },
+    anaphylaxis: { name: 'AAAAI — Anaphylaxis: A 2023 Practice Parameter Update', url: 'https://www.aaaai.org/Aaaai/media/Media-Library-PDFs/Allergist%20Resources/Statements%20and%20Practice%20Parameters/Anaphylaxis-Practice-Paramaters-2023.pdf' },
+    pe: { name: 'PMC — Diagnostic Strategies in Pulmonary Embolism', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11152624/' },
+    vitals: { name: 'MedlinePlus — Vital Signs', url: 'https://medlineplus.gov/ency/article/002341.htm' },
+    spo2: { name: 'StatPearls — Oxygen Saturation', url: 'https://www.ncbi.nlm.nih.gov/books/NBK525974/' },
+    capno: { name: 'StatPearls — Capnography', url: 'https://www.ncbi.nlm.nih.gov/books/NBK482169/' },
+    capnoRange: { name: 'JEMS — End-Tidal Capnography (35–45 mmHg)', url: 'https://www.jems.com/patient-care/airway-respiratory/how-to-read-and-interpret-end-tidal-capnography-waveforms/' },
+    gina: { name: 'GINA — Global Strategy for Asthma 2026', url: 'https://ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf' },
+    alarm: { name: 'AAMI — IEC 60601-1-8 alarm sounds (reference only)', url: 'https://array.aami.org/content/news/updated-iec-60601-1-8-breaks-new-ground-development-alarm-sounds' }
+  };
+  var sounds = [
+    sound('normal-heart', 'heart', t('S1 + S2 · corazón normal', 'S1 + S2 · normal heart'), t('Cierre de válvulas auriculoventriculares (S1) y semilunares (S2); patrón «lub-dub».', 'Closure of atrioventricular (S1) and semilunar (S2) valves; a “lub-dub” pattern.'), t('Ápex y foco aórtico/pulmonar.', 'Apex and aortic/pulmonic areas.'), t('S1 al inicio de la sístole; S2 al inicio de la diástole.', 'S1 at systolic onset; S2 at diastolic onset.'), t('Identifica primero S1 y S2 antes de interpretar soplos o sonidos añadidos.', 'Identify S1 and S2 before interpreting murmurs or extra sounds.'), ['heart'], { kind: 'heart', pattern: 'normal', bpm: 72 }, 'normal lub dub s1 s2 ruidos cardiacos corazón heart'),
+    sound('s1', 'heart', t('S1 · primer ruido', 'S1 · first heart sound'), t('Cierre mitral y tricuspídeo; suele dominar el componente mitral.', 'Mitral and tricuspid closure; the mitral component usually predominates.'), t('Ápex; mejor con la campana o el diafragma según el paciente.', 'Apex; bell or diaphragm depending on the patient.'), t('Inicio de la sístole, justo antes del pulso carotídeo.', 'Beginning of systole, just before the carotid pulse.'), t('Un S1 fuerte puede ocurrir en estenosis mitral; no es diagnóstico por sí solo.', 'A loud S1 may occur in mitral stenosis; it is not diagnostic alone.'), ['heart'], { kind: 'heart', pattern: 's1', bpm: 72 }, 'primer ruido first heart sound mitral tricuspide'),
+    sound('s2', 'heart', t('S2 · segundo ruido', 'S2 · second heart sound'), t('Cierre aórtico (A2) y pulmonar (P2); A2 suele preceder a P2.', 'Aortic (A2) and pulmonic (P2) closure; A2 usually precedes P2.'), t('Base; foco pulmonar para P2.', 'Base; pulmonic area for P2.'), t('Inicio de la diástole; después del pulso carotídeo.', 'Beginning of diastole; after the carotid pulse.'), t('Un P2 fuerte puede asociarse a hipertensión pulmonar; valora la respiración.', 'A loud P2 may suggest pulmonary hypertension; assess respiration.'), ['heart', 'second'], { kind: 'heart', pattern: 's2', bpm: 72 }, 'segundo ruido a2 p2 semilunares'),
+    sound('loud-p2', 'heart', t('P2 intenso · hipertensión pulmonar', 'Loud P2 · pulmonary hypertension'), t('El componente pulmonar de S2 puede intensificarse con hipertensión pulmonar; no confirma la causa.', 'The pulmonic component of S2 may intensify with pulmonary hypertension; it does not confirm the cause.'), t('Foco pulmonar / borde esternal superior izquierdo.', 'Pulmonic area / upper left sternal border.'), t('S2; puede acercarse a A2 o ser único si la presión es alta.', 'S2; may approach A2 or become single if pressure is high.'), t('Valora contexto y ecocardiografía; no diagnostiques solo por intensidad.', 'Assess context and echocardiography; do not diagnose by intensity alone.'), ['heart', 'second'], { kind: 'heart', pattern: 'loud-p2', bpm: 72 }, 'p2 intenso hipertension pulmonar loud p2'),
+    sound('split-s1', 'heart', t('S1 desdoblado · M1–T1', 'Split S1 · M1–T1'), t('Cierre mitral seguido de tricuspídeo; puede ser normal, pero un desdoblamiento amplio puede asociarse a bloqueo de rama derecha.', 'Mitral followed by tricuspid closure; can be normal, but wide splitting may accompany right bundle branch block.'), t('Borde esternal inferior izquierdo; T1 es más local.', 'Lower left sternal border; T1 is more localized.'), t('Inicio de sístole; puede aumentar con inspiración.', 'Systolic onset; may increase with inspiration.'), t('Distingue de S4–S1 y de un click de eyección temprano.', 'Distinguish from S4–S1 and an early ejection click.'), ['first', 'heart'], { kind: 'heart', pattern: 'split-s1', bpm: 72 }, 's1 desdoblado split first m1 t1 rama derecha'),
+    sound('s3', 'heart', t('S3 · galope ventricular', 'S3 · ventricular gallop'), t('Llenado rápido temprano; en adultos puede sugerir disfunción ventricular o sobrecarga. Puede ser fisiológico en jóvenes y embarazo.', 'Early rapid filling; in adults it may suggest ventricular dysfunction or volume overload. It may be physiologic in youth and pregnancy.'), t('Ápex, decúbito lateral izquierdo; campana.', 'Apex, left lateral decubitus; bell.'), t('Protodiástole, después de S2; cadencia «Kentucky».', 'Early diastole after S2; “Kentucky” cadence.'), t('No equivale por sí solo a insuficiencia cardíaca; integra contexto y exploración.', 'It does not by itself diagnose heart failure; integrate context and examination.'), ['heart', 'murmurs'], { kind: 'heart', pattern: 's3', bpm: 72 }, 'galope ventricular kentucky insuficiencia cardiaca heart failure'),
+    sound('s4', 'heart', t('S4 · galope auricular', 'S4 · atrial gallop'), t('Contracción auricular contra un ventrículo rígido; puede asociarse a hipertrofia, isquemia o hipertensión.', 'Atrial contraction against a stiff ventricle; it may accompany hypertrophy, ischemia or hypertension.'), t('Ápex, decúbito lateral izquierdo; campana.', 'Apex, left lateral decubitus; bell.'), t('Telediástole, justo antes de S1; «Tennessee».', 'Late diastole just before S1; “Tennessee” cadence.'), t('No se espera en fibrilación auricular por ausencia de contracción auricular eficaz.', 'Not expected in atrial fibrillation because effective atrial contraction is absent.'), ['heart', 'murmurs'], { kind: 'heart', pattern: 's4', bpm: 72 }, 'galope auricular tennessee rigidez'),
+    sound('summation', 'heart', t('Galope de sumación · S3 + S4', 'Summation gallop · S3 + S4'), t('S3 y S4 se aproximan y pueden fusionarse con taquicardia por acortamiento de la diástole.', 'S3 and S4 approach and may merge with tachycardia as diastole shortens.'), t('Ápex; campana.', 'Apex; bell.'), t('Diástole acortada; sonidos graves cercanos.', 'Shortened diastole; closely spaced low sounds.'), t('Puede orientarse a disfunción ventricular; el audio no es diagnóstico.', 'May suggest ventricular dysfunction; audio is not diagnostic.'), ['heart'], { kind: 'heart', pattern: 'summation', bpm: 110 }, 'galope sumacion s3 s4 summation taquicardia'),
+    sound('split-phys', 'heart', t('Desdoblamiento fisiológico de S2', 'Physiologic S2 splitting'), t('Retraso inspiratorio de P2 por mayor retorno venoso al ventrículo derecho; variante normal.', 'Inspiratory delay of P2 from increased right ventricular venous return; a normal variant.'), t('Segundo espacio intercostal izquierdo.', 'Second left intercostal space.'), t('Se separa al inspirar y se acerca al espirar.', 'Widens during inspiration and narrows during expiration.'), t('El ejemplo alterna inspiración/espiración para mostrar el cambio.', 'The example alternates inspiration/expiration to demonstrate the change.'), ['heart', 'second'], { kind: 'heart', pattern: 'split-phys', bpm: 72 }, 'desdoblamiento fisiologico splitting inspiration'),
+    sound('split-fixed', 'heart', t('S2 fijo desdoblado · CIA', 'Fixed split S2 · ASD'), t('Desdoblamiento amplio que apenas cambia con la respiración; clásico de comunicación interauricular.', 'Wide splitting with little respiratory variation; classic for atrial septal defect.'), t('Borde esternal superior izquierdo.', 'Upper left sternal border.'), t('A2–P2 separados tanto en inspiración como en espiración.', 'A2–P2 separated in both inspiration and expiration.'), t('Un soplo de flujo pulmonar puede acompañarlo; el desdoblamiento fijo es la pista.', 'A pulmonic flow murmur may accompany it; fixed splitting is the clue.'), ['heart', 'second', 'murmurs'], { kind: 'heart', pattern: 'split-fixed', bpm: 72 }, 'cia asd comunicacion interauricular fixed'),
+    sound('split-wide', 'heart', t('S2 ampliamente desdoblado', 'Wide S2 splitting'), t('Retraso de P2; puede ocurrir en bloqueo de rama derecha o estenosis pulmonar.', 'Delayed P2; may occur with right bundle branch block or pulmonic stenosis.'), t('Borde esternal superior izquierdo.', 'Upper left sternal border.'), t('Separación en espiración que aumenta en inspiración.', 'Separation during expiration that widens with inspiration.'), t('A diferencia del fijo, conserva variación respiratoria.', 'Unlike fixed splitting, respiratory variation persists.'), ['heart', 'second'], { kind: 'heart', pattern: 'split-wide', bpm: 72 }, 'bloqueo rama derecha rbbb pulmonar wide'),
+    sound('split-paradox', 'heart', t('S2 paradójico', 'Paradoxical S2 splitting'), t('Retraso de A2; puede ocurrir en bloqueo de rama izquierda o estenosis aórtica.', 'Delayed A2; may occur with left bundle branch block or aortic stenosis.'), t('Base; foco pulmonar.', 'Base; pulmonic area.'), t('Separado al espirar y se fusiona al inspirar.', 'Separated during expiration and fuses during inspiration.'), t('Compara con el patrón fisiológico, que se separa al inspirar.', 'Compare with physiologic splitting, which widens on inspiration.'), ['heart', 'second'], { kind: 'heart', pattern: 'split-paradox', bpm: 72 }, 'paradojico lbbb bloqueo rama izquierda aortica'),
+    sound('ejection-click', 'heart', t('Click de eyección aórtico', 'Aortic ejection click'), t('Apertura de una válvula aórtica anormal; puede acompañar una válvula bicúspide móvil.', 'Opening of an abnormal aortic valve; may accompany a mobile bicuspid valve.'), t('Base, foco aórtico; diafragma.', 'Base, aortic area; diaphragm.'), t('Precoz en sístole, poco después de S1.', 'Early systole, shortly after S1.'), t('No equivale a gravedad; en estenosis muy calcificada puede faltar.', 'It does not indicate severity; it may be absent in heavily calcified stenosis.'), ['heart', 'systolic'], { kind: 'heart', pattern: 'ejection-click', bpm: 72 }, 'click eyeccion bicuspide aortico'),
+    sound('pulmonic-click', 'heart', t('Click de eyección pulmonar', 'Pulmonic ejection click'), t('Apertura de una válvula pulmonar estenótica móvil; suele disminuir con inspiración.', 'Opening of a mobile stenotic pulmonic valve; usually decreases with inspiration.'), t('Borde esternal superior izquierdo.', 'Upper left sternal border.'), t('Precoz en sístole, después de S1.', 'Early systole, after S1.'), t('A diferencia del click aórtico, suele disminuir con inspiración.', 'Unlike an aortic click, it usually diminishes with inspiration.'), ['murmurs', 'heart'], { kind: 'heart', pattern: 'pulmonic-click', bpm: 72, maneuvers: ['rest', 'inspiration'] }, 'click eyeccion pulmonar inspiracion'),
+    sound('opening-snap', 'heart', t('Chasquido de apertura mitral', 'Mitral opening snap'), t('Apertura de una válvula mitral estenótica móvil; se oye después de S2.', 'Opening of a mobile stenotic mitral valve; heard after S2.'), t('Ápex y borde esternal izquierdo.', 'Apex and left sternal border.'), t('Protodiástole, después de S2 y antes del retumbo.', 'Early diastole, after S2 and before the rumble.'), t('Puede faltar si la válvula está muy calcificada; no confundir con S3.', 'May be absent if the valve is heavily calcified; do not confuse with S3.'), ['heart', 'diastolic'], { kind: 'heart', pattern: 'opening-snap', bpm: 72 }, 'chasquido apertura mitral opening snap'),
+    sound('mvp-click', 'heart', t('Click mesotelesistólico · prolapso mitral', 'Mid-to-late systolic click · mitral prolapse'), t('Tensión de cuerdas o valvas redundantes; puede acompañarse de regurgitación mitral tardía.', 'Tension of redundant chordae or leaflets; may accompany late mitral regurgitation.'), t('Ápex; escucha con el diafragma.', 'Apex; listen with the diaphragm.'), t('Click en mitad o final de sístole, seguido de soplo tardío si hay regurgitación.', 'Mid-to-late systolic click followed by a late murmur if regurgitation occurs.'), t('Con menor precarga el click se acerca a S1; con sentadilla se retrasa.', 'Reduced preload moves the click toward S1; squatting delays it.'), ['heart', 'systolic'], { kind: 'heart', pattern: 'mvp', bpm: 72, maneuvers: ['rest', 'valsalva', 'squat'] }, 'prolapso mitral mvp click mesosistolico'),
+    sound('aortic-stenosis', 'heart', t('Estenosis aórtica', 'Aortic stenosis'), t('Flujo turbulento por una válvula aórtica estrecha; soplo de eyección áspero.', 'Turbulent flow through a narrowed aortic valve; a harsh ejection murmur.'), t('Foco aórtico; puede irradiar a carótidas.', 'Aortic area; may radiate to the carotids.'), t('Mesosistólico, crescendo–decrescendo.', 'Midsystolic, crescendo–decrescendo.'), t('El pulso carotídeo lento y de baja amplitud puede apoyar la sospecha; ecocardiografía confirma.', 'A slow, low-amplitude carotid pulse may support suspicion; echocardiography confirms.'), ['heart', 'systolic'], { kind: 'heart', pattern: 'aortic-stenosis', bpm: 72, maneuvers: ['rest', 'valsalva', 'squat'] }, 'estenosis aortica aortic stenosis carotidas crescendo decrescendo'),
+    sound('mitral-regurg', 'heart', t('Insuficiencia mitral', 'Mitral regurgitation'), t('Flujo retrógrado de ventrículo a aurícula izquierda; soplo holosistólico soplante.', 'Retrograde flow from left ventricle to left atrium; a blowing holosystolic murmur.'), t('Ápex; puede irradiar a axila izquierda.', 'Apex; may radiate to the left axilla.'), t('Desde S1 hasta S2.', 'From S1 to S2.'), t('La intensidad no siempre refleja gravedad; puede coexistir S3.', 'Intensity does not always reflect severity; S3 may coexist.'), ['heart', 'systolic'], { kind: 'heart', pattern: 'mitral-regurg', bpm: 72, maneuvers: ['rest', 'handgrip'] }, 'insuficiencia regurgitacion mitral holosistolico axila'),
+    sound('aortic-regurg', 'heart', t('Insuficiencia aórtica', 'Aortic regurgitation'), t('Flujo retrógrado en diástole; soplo soplante en decrescendo. Puede coexistir presión diferencial amplia.', 'Diastolic retrograde flow; a blowing decrescendo murmur. Wide pulse pressure may coexist.'), t('Borde esternal izquierdo; sentado e inclinado hacia delante.', 'Left sternal border; seated and leaning forward.'), t('Protodiástole, después de S2.', 'Early diastole, after S2.'), t('Ausculta al final de la espiración; no diagnostiques solo por intensidad.', 'Listen at end expiration; do not diagnose by intensity alone.'), ['heart', 'diastolic'], { kind: 'heart', pattern: 'aortic-regurg', bpm: 72, maneuvers: ['rest', 'handgrip'] }, 'insuficiencia regurgitacion aortica diastolico'),
+    sound('austin-flint', 'heart', t('Austin Flint · insuficiencia aórtica severa', 'Austin Flint · severe aortic regurgitation'), t('Retumbo mesodiastólico funcional por impacto del flujo regurgitante sobre la valva mitral.', 'Functional mid-diastolic rumble from regurgitant flow impacting the mitral leaflet.'), t('Ápex; campana y decúbito lateral izquierdo.', 'Apex; bell and left lateral decubitus.'), t('Mediotardío en diástole; puede acompañar soplo aórtico protodiastólico.', 'Mid-to-late diastole; may accompany an early diastolic aortic murmur.'), t('Puede simular estenosis mitral, pero no suele haber chasquido de apertura.', 'May mimic mitral stenosis but usually lacks an opening snap.'), ['aorticRegurg', 'diastolic'], { kind: 'heart', pattern: 'austin-flint', bpm: 78 }, 'austin flint insuficiencia aortica severa retumbo', true),
+    sound('carey-coombs', 'heart', t('Carey Coombs · valvulitis reumática', 'Carey Coombs · rheumatic valvulitis'), t('Retumbo mesodiastólico de valvulitis mitral aguda en fiebre reumática; puede acompañar insuficiencia mitral.', 'Mid-diastolic rumble from acute mitral valvulitis in rheumatic fever; may accompany mitral regurgitation.'), t('Ápex; campana, decúbito lateral izquierdo.', 'Apex; bell, left lateral decubitus.'), t('Mesodiástole; sin chasquido de apertura ni refuerzo presistólico típico.', 'Mid-diastole; without a typical opening snap or presystolic accentuation.'), t('Puede desaparecer al mejorar la valvulitis; no equivale a estenosis mitral crónica.', 'May disappear as valvulitis improves; it is not chronic mitral stenosis.'), ['rheumatic'], { kind: 'heart', pattern: 'carey-coombs', bpm: 90 }, 'carey coombs reumatica valvulitis raro', true),
+    sound('mitral-stenosis', 'heart', t('Estenosis mitral + chasquido de apertura', 'Mitral stenosis + opening snap'), t('Obstrucción al llenado mitral; retumbo diastólico grave, a menudo precedido por chasquido de apertura.', 'Obstructed mitral filling; a low diastolic rumble, often preceded by an opening snap.'), t('Ápex, decúbito lateral izquierdo; campana.', 'Apex, left lateral decubitus; bell.'), t('Diástole, después de S2; puede haber refuerzo presistólico si hay ritmo sinusal.', 'Diastole after S2; presystolic accentuation may occur in sinus rhythm.'), t('Un intervalo corto S2–chasquido se ha relacionado con presión auricular izquierda elevada; no es fiable por sí solo.', 'A short S2-to-opening-snap interval has been linked to higher left atrial pressure; it is not reliable alone.'), ['heart', 'diastolic'], { kind: 'heart', pattern: 'mitral-stenosis', bpm: 72 }, 'estenosis mitral chasquido apertura opening snap retumbo'),
+    sound('tricuspid-regurg', 'heart', t('Insuficiencia tricuspídea · Carvallo', 'Tricuspid regurgitation · Carvallo'), t('Regurgitación al lado derecho; soplo holosistólico que puede aumentar con inspiración.', 'Right-sided regurgitation; a holosystolic murmur that may increase with inspiration.'), t('Borde esternal inferior izquierdo.', 'Lower left sternal border.'), t('Sístole; signo de Carvallo al inspirar.', 'Systole; Carvallo sign during inspiration.'), t('El aumento inspiratorio ayuda a diferenciarlo de la insuficiencia mitral.', 'Inspiratory augmentation helps distinguish it from mitral regurgitation.'), ['heart', 'murmurs'], { kind: 'heart', pattern: 'tricuspid-regurg', bpm: 72, maneuvers: ['rest', 'inspiration'] }, 'tricuspide tricuspid regurgitation carvallo inspiracion'),
+    sound('tricuspid-stenosis', 'heart', t('Estenosis tricuspídea', 'Tricuspid stenosis'), t('Obstrucción al flujo auriculoventricular derecho; retumbo diastólico que aumenta con inspiración.', 'Obstructed right atrioventricular flow; a diastolic rumble that increases with inspiration.'), t('Borde esternal inferior izquierdo; campana.', 'Lower left sternal border; bell.'), t('Diástole, a menudo con refuerzo inspiratorio.', 'Diastole, often with inspiratory augmentation.'), t('Poco frecuente; distingue del retumbo mitral por localización y respuesta respiratoria.', 'Uncommon; distinguish from mitral rumble by location and respiratory response.'), ['heart', 'diastolic'], { kind: 'heart', pattern: 'tricuspid-stenosis', bpm: 72, maneuvers: ['rest', 'inspiration'] }, 'tricuspide estenosis rara rare', true),
+    sound('pulmonic-stenosis', 'heart', t('Estenosis pulmonar', 'Pulmonic stenosis'), t('Obstrucción del tracto de salida derecho; soplo de eyección y posible click.', 'Right ventricular outflow obstruction; an ejection murmur and possible click.'), t('Borde esternal superior izquierdo.', 'Upper left sternal border.'), t('Mesosistólico; S2 puede estar ampliamente desdoblado.', 'Midsystole; S2 may be widely split.'), t('Aumenta con inspiración y no irradia ampliamente a carótidas como la estenosis aórtica.', 'Increases with inspiration and does not radiate widely to the carotids like aortic stenosis.'), ['heart', 'murmurs'], { kind: 'heart', pattern: 'pulmonic-stenosis', bpm: 72, maneuvers: ['rest', 'inspiration'] }, 'pulmonar pulmonic stenosis tetralogia'),
+    sound('pulmonic-regurg', 'heart', t('Insuficiencia pulmonar · Graham Steell', 'Pulmonic regurgitation · Graham Steell'), t('Regurgitación pulmonar; el soplo de Graham Steell se relaciona con hipertensión pulmonar.', 'Pulmonic regurgitation; a Graham Steell murmur is associated with pulmonary hypertension.'), t('Borde esternal superior izquierdo.', 'Upper left sternal border.'), t('Protodiástole, decrescendo; puede aumentar al inspirar.', 'Early diastole, decrescendo; may increase with inspiration.'), t('Puede parecerse a insuficiencia aórtica; compara la localización y la respiración.', 'May resemble aortic regurgitation; compare location and respiratory response.'), ['heart', 'diastolic'], { kind: 'heart', pattern: 'pulmonic-regurg', bpm: 72, maneuvers: ['rest', 'inspiration'] }, 'pulmonar graham steell regurgitacion'),
+    sound('vsd', 'heart', t('Comunicación interventricular · CIV', 'Ventricular septal defect · VSD'), t('Cortocircuito izquierda–derecha; soplo holosistólico áspero.', 'Left-to-right shunt; a harsh holosystolic murmur.'), t('Borde esternal inferior izquierdo.', 'Lower left sternal border.'), t('Holosistólico; puede ocultar S1 y S2.', 'Holosystolic; may obscure S1 and S2.'), t('Un defecto pequeño puede sonar fuerte; la intensidad no mide el tamaño.', 'A small defect can be loud; intensity does not measure size.'), ['heart', 'murmurs'], { kind: 'heart', pattern: 'vsd', bpm: 72, maneuvers: ['rest', 'handgrip'] }, 'civ vsd septal ventricular congenito', true),
+    sound('pda', 'heart', t('Ductus arterioso persistente · continuo', 'Patent ductus arteriosus · continuous'), t('Flujo continuo entre aorta y arteria pulmonar; soplo «en maquinaria» de Gibson.', 'Continuous aorta-to-pulmonary artery flow; a Gibson “machinery” murmur.'), t('Infraclavicular izquierdo / foco pulmonar.', 'Left infraclavicular / pulmonic area.'), t('Sístole y diástole; pico alrededor de S2.', 'Systole and diastole; peaks around S2.'), t('Puede ser solo sistólico con hipertensión pulmonar; no siempre es continuo.', 'It may be systolic only with pulmonary hypertension; it is not always continuous.'), ['pda', 'pdaModern', 'murmurs'], { kind: 'heart', pattern: 'pda', bpm: 82 }, 'ductus arterioso persistente pda continuo maquinaria gibson', true),
+    sound('coarctation', 'heart', t('Coartación aórtica · soplo dorsal', 'Aortic coarctation · back murmur'), t('Flujo turbulento por estrechez aórtica o circulación colateral; puede oírse entre escápulas.', 'Turbulent flow through aortic narrowing or collaterals; may be heard between scapulae.'), t('Espalda interescapular y precordio izquierdo.', 'Interscapular back and left precordium.'), t('Sistólico; puede ser continuo si la coartación es severa y hay colaterales.', 'Systolic; may be continuous in severe coarctation with collaterals.'), t('Compara presión de brazos y piernas; un gradiente >20 mmHg sugiere relevancia.', 'Compare arm and leg pressures; a gradient >20 mmHg suggests significance.'), ['coarct'], { kind: 'heart', pattern: 'coarctation', bpm: 88 }, 'coartacion aorta espalda interescapular gradiente', true),
+    sound('hocm', 'heart', t('Miocardiopatía hipertrófica obstructiva', 'Hypertrophic obstructive cardiomyopathy'), t('Obstrucción dinámica del tracto de salida izquierdo; soplo sistólico que aumenta al disminuir la precarga.', 'Dynamic left ventricular outflow obstruction; a systolic murmur that increases with reduced preload.'), t('Borde esternal izquierdo; no suele irradiar claramente a carótidas.', 'Left sternal border; usually not clearly transmitted to the carotids.'), t('Mesotelesistólico; puede coexistir S4.', 'Mid-to-late systole; S4 may coexist.'), t('Valsalva/ponerse de pie intensifica; sentadilla o elevar piernas lo atenúa.', 'Valsalva/standing intensifies it; squatting or leg raising softens it.'), ['hcm', 'systolic'], { kind: 'heart', pattern: 'hocm', bpm: 78, maneuvers: ['rest', 'valsalva', 'squat'] }, 'miocardiopatia hipertrofica obstructiva hocm hcm valsalva', true),
+    sound('pericardial-rub', 'heart', t('Roce pericárdico', 'Pericardial friction rub'), t('Fricción de hojas pericárdicas inflamadas; orienta a pericarditis, no confirma etiología.', 'Friction of inflamed pericardial layers; suggests pericarditis, not its cause.'), t('Borde esternal izquierdo; sentado e inclinado hacia delante.', 'Left sternal border; seated and leaning forward.'), t('Áspero, puede tener componentes sistólico y diastólico; persiste en apnea.', 'Grating; may have systolic and diastolic components; persists during breath-holding.'), t('A diferencia del roce pleural, no desaparece al contener la respiración.', 'Unlike a pleural rub, it does not disappear during breath-holding.'), ['heart', 'diastolic'], { kind: 'heart', pattern: 'pericardial-rub', bpm: 82 }, 'roce pericardico pericarditis friction rub'),
+    sound('pericardial-knock', 'heart', t('Golpe pericárdico · constricción', 'Pericardial knock · constriction'), t('Parada súbita del llenado por pericardio rígido; orienta a pericarditis constrictiva.', 'Abrupt halt of filling due to a rigid pericardium; suggests constrictive pericarditis.'), t('Borde esternal izquierdo.', 'Left sternal border.'), t('Protodiástole, antes que un S3 típico; sonido más agudo.', 'Early diastole, earlier than a typical S3; sharper sound.'), t('Puede acompañarse de ingurgitación yugular y signo de Kussmaul; requiere imagen.', 'May accompany jugular distension and Kussmaul sign; imaging is required.'), ['constrictive', 'heart'], { kind: 'heart', pattern: 'pericardial-knock', bpm: 86 }, 'golpe pericardico constrictiva knock raro', true),
+    sound('innocent-flow', 'heart', t('Soplo funcional / inocente', 'Innocent / flow murmur'), t('Flujo aumentado sin obstrucción valvular significativa; puede ocurrir en fiebre, embarazo o anemia.', 'Increased flow without significant valvular obstruction; may occur with fever, pregnancy or anemia.'), t('Borde esternal superior; varía con posición.', 'Upper sternal border; varies with position.'), t('Mesosistólico, suave, habitualmente sin irradiación marcada.', 'Midsystolic, soft, usually without marked radiation.'), t('Un soplo nuevo sintomático requiere evaluación; no lo etiquetes inocente solo por el audio.', 'A new symptomatic murmur requires evaluation; do not label it innocent from audio alone.'), ['heart', 'murmurs'], { kind: 'heart', pattern: 'innocent', bpm: 86 }, 'inocente funcional flujo innocent flow'),
+    sound('prosthetic-aortic', 'heart', t('Click de prótesis mecánica aórtica', 'Mechanical aortic prosthesis click'), t('Cierre mecánico audible; el sonido dominante suele asociarse a S2 en prótesis aórticas.', 'Audible mechanical closure; the dominant sound is usually associated with S2 in aortic prostheses.'), t('Base aórtica; depende del modelo y posición.', 'Aortic base; depends on model and position.'), t('S2 metálico y posible apertura sistólica.', 'Metallic S2 and possible systolic opening.'), t('No todos los modelos suenan igual; un cambio en el sonido puede orientar a disfunción.', 'Models differ; a change in sound may suggest dysfunction.'), ['prosthetic', 'prostheticUW'], { kind: 'heart', pattern: 'prosthetic-aortic', bpm: 72 }, 'protesis mecanica aortica click', true),
+    sound('prosthetic-click', 'heart', t('Click de prótesis mecánica mitral', 'Mechanical mitral prosthesis click'), t('Cierre mecánico audible; un cambio o desaparición puede indicar disfunción valvular.', 'Audible mechanical closure; a change or disappearance can indicate valve dysfunction.'), t('Ápex; depende del modelo y posición.', 'Apex; depends on model and position.'), t('S1 metálico y posible apertura después de S2.', 'Metallic S1 and possible opening after S2.'), t('No todos los modelos suenan igual; los soplos de flujo pueden ser normales.', 'Models differ; flow murmurs may be normal.'), ['prosthetic', 'prostheticUW'], { kind: 'heart', pattern: 'prosthetic', bpm: 72 }, 'protesis mecanica valvula mitral click', true),
+    sound('vesicular', 'lung', t('Vesicular normal', 'Normal vesicular'), t('Murmullo suave de los campos periféricos; predominio inspiratorio.', 'Soft peripheral breath sounds; inspiratory predominance.'), t('Campos periféricos; compara ambos lados.', 'Peripheral lung fields; compare both sides.'), t('Inspiración más larga y audible que la espiración.', 'Inspiration longer and louder than expiration.'), t('Escucha un ciclo completo y evita hacerlo sobre ropa o hueso.', 'Listen to a full cycle and avoid clothing or bone.'), ['lung', 'lungExam'], { kind: 'lung', pattern: 'vesicular', rr: 16, duration: 7 }, 'vesicular normal pulmon respiracion'),
+    sound('bronchovesicular', 'lung', t('Broncovesicular normal', 'Normal bronchovesicular'), t('Sonido de intensidad media sobre bronquios principales; inspiración y espiración similares.', 'Medium-intensity sound over major bronchi; inspiration and expiration similar.'), t('Primeros espacios intercostales anteriores / entre escápulas.', 'First anterior interspaces / between scapulae.'), t('Inspiración y espiración equilibradas.', 'Balanced inspiration and expiration.'), t('Si aparece en periferia puede sugerir consolidación.', 'If heard peripherally it may suggest consolidation.'), ['lung', 'lungExam'], { kind: 'lung', pattern: 'bronchovesicular', rr: 16, duration: 7 }, 'broncovesicular bronquios normal'),
+    sound('bronchial', 'lung', t('Bronquial / traqueal normal', 'Normal bronchial / tracheal'), t('Sonido tubular, alto y hueco, normal sobre tráquea y zonas centrales.', 'Loud, hollow tubular sound, normal over trachea and central areas.'), t('Tráquea y manubrio.', 'Trachea and manubrium.'), t('Expiración más larga y prominente.', 'Expiration longer and more prominent.'), t('Es anormal cuando se escucha en periferia.', 'It is abnormal when heard peripherally.'), ['lung', 'lungExam'], { kind: 'lung', pattern: 'bronchial', rr: 16, duration: 7 }, 'bronquial traqueal tubular'),
+    sound('peripheral-bronchial', 'lung', t('Bronquial periférico · consolidación', 'Peripheral bronchial · consolidation'), t('Transmisión anormal de sonido central; puede sugerir consolidación o colapso con bronquio permeable.', 'Abnormal transmission of central sound; may suggest consolidation or collapse with a patent bronchus.'), t('Zona periférica donde debería haber murmullo vesicular.', 'Peripheral area where vesicular sound should occur.'), t('Expiratorio, tubular, con pausa posible.', 'Expiratory, tubular, with a possible pause.'), t('El hallazgo requiere correlación clínica e imagen; no confirma neumonía por sí solo.', 'Clinical and imaging correlation is required; it does not alone confirm pneumonia.'), ['lung', 'lungExam'], { kind: 'lung', pattern: 'peripheral-bronchial', rr: 18, duration: 7 }, 'consolidacion neumonia bronquial periferico'),
+    sound('fine-crackles', 'lung', t('Crepitantes finos · tipo velcro', 'Fine crackles · Velcro-like'), t('Apertura de pequeñas vías aéreas; puede asociarse a fibrosis intersticial o edema pulmonar.', 'Opening of small airways; may accompany interstitial fibrosis or pulmonary edema.'), t('Bases, a menudo bilateral; compara simetría.', 'Bases, often bilateral; compare symmetry.'), t('Discontinuos, agudos, predominantemente al final de la inspiración.', 'Discontinuous, high-pitched, mainly late inspiration.'), t('No suelen cambiar con la tos; el patrón no es específico de una enfermedad.', 'They usually do not change with coughing; the pattern is not disease-specific.'), ['lung', 'lungExam', 'ipf'], { kind: 'lung', pattern: 'fine-crackles', rr: 18, duration: 7 }, 'crepitantes finos velcro estertores fibrosis edema inspiratorio'),
+    sound('coarse-crackles', 'lung', t('Crepitantes gruesos', 'Coarse crackles'), t('Secreciones o líquido en vías aéreas grandes; puede ocurrir en neumonía, EPOC o edema.', 'Secretions or fluid in larger airways; may occur in pneumonia, COPD or edema.'), t('Áreas con secreciones; puede ser localizado o difuso.', 'Areas with secretions; may be localized or diffuse.'), t('Discontinuos, graves y burbujeantes; pueden ocurrir en ambas fases.', 'Discontinuous, low and bubbling; may occur in both phases.'), t('Pueden disminuir tras la tos; compara con crepitantes finos.', 'May decrease after coughing; compare with fine crackles.'), ['lung', 'lungExam'], { kind: 'lung', pattern: 'coarse-crackles', rr: 18, duration: 7 }, 'crepitantes gruesos burbujas rales coarse crackles'),
+    sound('wheeze', 'lung', t('Sibilancias espiratorias', 'Expiratory wheeze'), t('Estrechamiento de vías aéreas pequeñas; frecuente en asma y EPOC.', 'Narrowing of small airways; common in asthma and COPD.'), t('Campos pulmonares, a menudo difuso.', 'Lung fields, often diffuse.'), t('Musical, continuo, predominantemente espiratorio.', 'Musical, continuous, predominantly expiratory.'), t('El silencio en un paciente grave puede indicar flujo mínimo, no mejoría.', 'Silence in a severely ill patient may indicate minimal airflow, not improvement.'), ['lung', 'lungExam', 'gina'], { kind: 'lung', pattern: 'wheeze', rr: 24, duration: 7 }, 'sibilancias wheeze asma epoc espiratorio'),
+    sound('rhonchi', 'lung', t('Roncus / ruidos graves', 'Rhonchi / low-pitched sounds'), t('Estrechamiento o secreciones en vías aéreas grandes; sonido ronco y grave.', 'Narrowing or secretions in larger airways; a low snoring sound.'), t('Campos centrales; puede cambiar con la tos.', 'Central fields; may change with coughing.'), t('Continuo, grave; puede escucharse en inspiración y espiración.', 'Continuous, low-pitched; may occur in inspiration and expiration.'), t('La tos puede modificarlo; no lo confundas con un roce pleural localizado.', 'Cough may alter it; do not confuse it with a localized pleural rub.'), ['lung', 'lungExam'], { kind: 'lung', pattern: 'rhonchi', rr: 18, duration: 7 }, 'roncus ronquidos rhonchi secreciones'),
+    sound('stridor', 'lung', t('Estridor inspiratorio', 'Inspiratory stridor'), t('Obstrucción alta de la vía aérea; puede ser una emergencia, por ejemplo en edema laríngeo.', 'Upper airway obstruction; may be an emergency, for example with laryngeal edema.'), t('Cuello / tráquea; suele ser más intenso que en tórax.', 'Neck / trachea; usually louder than over the chest.'), t('Agudo, predominantemente inspiratorio.', 'High-pitched, predominantly inspiratory.'), t('No lo confundas con sibilancias; valora la vía aérea y solicita ayuda si hay compromiso.', 'Do not confuse with wheeze; assess the airway and seek help if compromised.'), ['lung', 'lungExam', 'anaphylaxis'], { kind: 'lung', pattern: 'stridor', rr: 22, duration: 7 }, 'estridor stridor via aerea superior laringe anafilaxia'),
+    sound('pleural-rub', 'lung', t('Roce pleural', 'Pleural friction rub'), t('Pleuras inflamadas; puede ocurrir en pleuritis, neumonía, embolia o neoplasia.', 'Inflamed pleura; may occur in pleuritis, pneumonia, embolism or malignancy.'), t('Localizado, a menudo con dolor pleurítico.', 'Localized, often with pleuritic pain.'), t('Áspero, en inspiración y espiración; desaparece al contener la respiración.', 'Grating during inspiration and expiration; disappears during breath-holding.'), t('A diferencia del roce pericárdico, sigue al ciclo respiratorio.', 'Unlike a pericardial rub, it follows the respiratory cycle.'), ['pleural', 'lung'], { kind: 'lung', pattern: 'pleural-rub', rr: 18, duration: 7 }, 'roce pleural pleuritis friction rub'),
+    sound('diminished', 'lung', t('Murmullo disminuido', 'Diminished breath sounds'), t('Menor flujo o transmisión; puede ocurrir en derrame, neumotórax u obstrucción severa.', 'Reduced airflow or transmission; may occur with effusion, pneumothorax or severe obstruction.'), t('Zona afectada; compara con el lado contralateral.', 'Affected area; compare with the contralateral side.'), t('Muy suave durante el ciclo respiratorio.', 'Very soft throughout the respiratory cycle.'), t('La ausencia unilateral con dolor o hipotensión exige evaluación urgente.', 'Unilateral absence with pain or hypotension requires urgent evaluation.'), ['lung', 'lungExam'], { kind: 'lung', pattern: 'diminished', rr: 18, duration: 7 }, 'disminuido disminucion neumotorax derrame'),
+    sound('absent-lung', 'lung', t('Murmullo ausente', 'Absent breath sounds'), t('Ausencia de sonido transmitido; puede indicar neumotórax, derrame o ausencia de ventilación.', 'No transmitted sound; may indicate pneumothorax, effusion or absent ventilation.'), t('Zona afectada; confirma con comparación bilateral.', 'Affected area; confirm with bilateral comparison.'), t('Sin murmullo durante el ciclo observado.', 'No breath sound during the observed cycle.'), t('El silencio del clip es intencional; no diagnostiques sin examinar al paciente.', 'The clip is intentionally silent; do not diagnose without examining the patient.'), ['lung', 'lungExam'], { kind: 'lung', pattern: 'absent', rr: 18, duration: 7 }, 'ausente ausencia silencio pneumothorax'),
+    sound('silent-chest', 'lung', t('Tórax silencioso · asma grave', 'Silent chest · severe asthma'), t('Flujo tan reducido que desaparecen las sibilancias; puede indicar obstrucción crítica.', 'Airflow so reduced that wheeze disappears; may indicate critical obstruction.'), t('Campos pulmonares; evalúa esfuerzo y estado mental.', 'Lung fields; assess effort and mental status.'), t('Silencio pese a esfuerzo respiratorio; ejemplo intencionalmente sin sonido.', 'Silence despite respiratory effort; intentionally silent example.'), t('No es mejoría; integra saturación, esfuerzo, habla y nivel de conciencia.', 'It is not improvement; integrate saturation, effort, speech and mental status.'), ['lung', 'lungExam', 'gina'], { kind: 'lung', pattern: 'absent', rr: 30, duration: 7 }, 'torax silencioso silent chest asma grave'),
+    sound('squawk', 'lung', t('Squawk / chirrido inspiratorio', 'Inspiratory squawk / squeak'), t('Chirrido corto asociado a enfermedad intersticial; especialmente neumonitis por hipersensibilidad.', 'Short squeak associated with interstitial disease; especially hypersensitivity pneumonitis.'), t('Campos superiores o difuso según la enfermedad.', 'Upper fields or diffuse depending on disease.'), t('Breve, musical, al final de inspiración; puede seguir a crepitantes.', 'Brief, musical, late inspiration; may follow crackles.'), t('No es específico; pregunta por exposición a aves, moho u otros antígenos.', 'Not specific; ask about birds, mold or other antigen exposures.'), ['hp', 'lung'], { kind: 'lung', pattern: 'squawk', rr: 18, duration: 7 }, 'squawk chirrido neumonitis hipersensibilidad aves', true),
+    sound('resonance-normal', 'lung', t('Resonancia vocal normal · voz atenuada', 'Normal vocal resonance · muffled voice'), t('El pulmón normal filtra frecuencias altas; la voz suele oírse distante e ininteligible.', 'Normal lung filters high frequencies; voice is usually distant and unintelligible.'), t('Campos simétricos; compara ambos lados.', 'Symmetric fields; compare both sides.'), t('Se requiere que el paciente hable o susurre; no es un ruido respiratorio espontáneo.', 'Requires the patient to speak or whisper; it is not spontaneous breath sound.'), t('El clip es una aproximación de formantes, no una grabación ni una voz clínica.', 'The clip approximates formants; it is not a recording or a clinical voice.'), ['lung'], { kind: 'lung', pattern: 'resonance-normal', duration: 5 }, 'resonancia vocal normal voz atenuada'),
+    sound('bronchophony', 'lung', t('Broncofonía · voz más clara', 'Bronchophony · clearer voice'), t('La voz se transmite más alta y cercana; puede sugerir consolidación.', 'Voice is transmitted louder and closer; may suggest consolidation.'), t('Zona sospechosa; compara con el lado contralateral.', 'Suspected area; compare with the opposite side.'), t('Durante la voz del paciente; no es un ruido respiratorio espontáneo.', 'During patient speech; not spontaneous breath sound.'), t('La demostración usa formantes sintéticos; no reproduce palabras reales.', 'The demonstration uses synthetic formants; it does not reproduce real words.'), ['lung'], { kind: 'lung', pattern: 'bronchophony', duration: 5 }, 'broncofonia bronchophony voz consolidacion'),
+    sound('egophony', 'lung', t('Egofonía · cambio E a A', 'Egophony · E-to-A change'), t('Cambio nasal de la vocal E a A; puede orientar a consolidación.', 'Nasal E-to-A vowel change; may suggest consolidation.'), t('Zona sospechosa; compara ambos lados.', 'Suspected area; compare both sides.'), t('Durante la emisión de una vocal sostenida.', 'During sustained vowel production.'), t('El clip ilustra formantes E y A; no es una voz grabada ni un diagnóstico.', 'The clip illustrates E and A formants; it is not a recorded voice or diagnosis.'), ['lung'], { kind: 'lung', pattern: 'egophony', duration: 5 }, 'egofonia egophony e a vocal'),
+    sound('pectoriloquy', 'lung', t('Pectoriloquia susurrada', 'Whispered pectoriloquy'), t('El susurro se transmite con claridad; puede sugerir consolidación.', 'A whisper is transmitted clearly; may suggest consolidation.'), t('Zona sospechosa; compara con el lado contralateral.', 'Suspected area; compare with the opposite side.'), t('Durante un susurro; normalmente es ininteligible.', 'During whispering; normally unintelligible.'), t('El clip muestra claridad relativa con ruido filtrado; no reproduce palabras.', 'The clip shows relative clarity with filtered noise; it does not reproduce words.'), ['lung'], { kind: 'lung', pattern: 'pectoriloquy', duration: 5 }, 'pectoriloquia susurrada whispered pectoriloquy'),
+    sound('monophonic-wheeze', 'lung', t('Sibilancia monofónica localizada', 'Localized monophonic wheeze'), t('Una obstrucción focal puede producir un tono dominante persistente.', 'A focal obstruction may produce a persistent dominant tone.'), t('Zona localizada; puede irradiar desde una vía aérea central.', 'Localized area; may radiate from a central airway.'), t('Musical, tonal, a menudo espiratorio.', 'Musical, tonal, often expiratory.'), t('Una sibilancia focal persistente no debe atribuirse automáticamente a asma.', 'A persistent focal wheeze should not automatically be attributed to asthma.'), ['lung', 'lungExam'], { kind: 'lung', pattern: 'monophonic', rr: 20, duration: 7 }, 'monofonica focal obstruccion masa cuerpo extrano'),
+    sound('bowel-normal', 'bowel', t('Ruidos intestinales normales', 'Normal bowel sounds'), t('Movimiento de gas y líquido; gorgoteos y clics irregulares.', 'Movement of gas and fluid; irregular gurgles and clicks.'), t('Abdomen; ausculta antes de palpar.', 'Abdomen; auscultate before palpation.'), t('Aproximadamente 5–35 sonidos/min; referencia variable.', 'Approximately 5–35 sounds/min; reference varies.'), t('La frecuencia aislada no diagnostica; considera dolor, vómitos y distensión.', 'Frequency alone is not diagnostic; consider pain, vomiting and distension.'), ['abdomen'], { kind: 'bowel', pattern: 'normal', duration: 7 }, 'intestinales normales borborigmos bowel normal'),
+    sound('bowel-hyper', 'bowel', t('Hiperactivos', 'Hyperactive bowel sounds'), t('Mayor actividad; puede ocurrir en gastroenteritis, hambre u obstrucción temprana.', 'Increased activity; may occur with gastroenteritis, hunger or early obstruction.'), t('Abdomen; evalúa los cuatro cuadrantes.', 'Abdomen; assess all four quadrants.'), t('Frecuentes, fuertes y a menudo agudos.', 'Frequent, loud and often high-pitched.'), t('No confundir actividad aumentada con diagnóstico de obstrucción.', 'Do not equate increased activity with a diagnosis of obstruction.'), ['abdomen'], { kind: 'bowel', pattern: 'hyper', duration: 7 }, 'hiperactivos hiperactivos gastroenteritis obstruccion'),
+    sound('bowel-hypo', 'bowel', t('Hipoactivos', 'Hypoactive bowel sounds'), t('Actividad disminuida; puede ocurrir tras cirugía, con opioides o íleo.', 'Reduced activity; may occur postoperatively, with opioids or ileus.'), t('Abdomen; escucha durante tiempo suficiente.', 'Abdomen; listen for sufficient time.'), t('Escasos y suaves; patrón ilustrativo.', 'Sparse and soft; illustrative pattern.'), t('No declares ausencia con unos segundos de escucha.', 'Do not declare absence after a few seconds.'), ['abdomen'], { kind: 'bowel', pattern: 'hypo', duration: 7 }, 'hipoactivos ileo opioides postoperatorio'),
+    sound('bowel-absent', 'bowel', t('Ausentes · silencio intestinal', 'Absent bowel sounds'), t('Ausencia prolongada puede acompañar íleo, peritonitis u obstrucción; no es diagnóstico aislado.', 'Prolonged absence may accompany ileus, peritonitis or obstruction; not diagnostic alone.'), t('Abdomen; escucha antes de palpar.', 'Abdomen; auscultate before palpation.'), t('Clip intencionalmente silencioso; no representa una evaluación clínica completa.', 'Intentionally silent clip; not a complete clinical assessment.'), t('La fuente recomienda 1–2 minutos si inicialmente ausentes; algunos expertos hasta 5.', 'The source recommends 1–2 minutes if initially absent; some experts use up to 5.'), ['abdomen'], { kind: 'bowel', pattern: 'absent', duration: 7 }, 'ausentes silencio intestinal ileo'),
+    sound('bowel-tinkling', 'bowel', t('Tinkling / metálicos de obstrucción', 'Tinkling / obstruction sounds'), t('Sonidos agudos y musicales con rachas; pueden orientar a obstrucción intestinal temprana.', 'High-pitched musical sounds with rushes; may suggest early intestinal obstruction.'), t('Abdomen; correlaciona con distensión y vómitos.', 'Abdomen; correlate with distension and vomiting.'), t('Rachas agudas intermitentes.', 'Intermittent high-pitched rushes.'), t('Puede evolucionar a hipoactividad; el contexto es esencial.', 'May evolve into hypoactivity; context is essential.'), ['abdomen'], { kind: 'bowel', pattern: 'tinkling', duration: 7 }, 'tinkling metalico obstruccion intestinal'),
+    sound('abdominal-rub', 'bowel', t('Roce abdominal · hígado / bazo', 'Abdominal rub · liver / spleen'), t('Roce infrecuente por inflamación de superficies serosas; puede localizarse sobre hígado, bazo o masa.', 'Infrequent rub from serosal inflammation; may localize over liver, spleen or a mass.'), t('Zona abdominal localizada; ausculta antes de palpar.', 'Localized abdominal area; auscultate before palpation.'), t('Puede seguir al movimiento respiratorio; áspero y localizado.', 'May follow respiratory movement; grating and localized.'), t('No es un ruido intestinal; el contexto y la localización son esenciales.', 'Not a bowel sound; context and location are essential.'), ['vascularAbd', 'abdomen'], { kind: 'bowel', pattern: 'abdominal-rub', duration: 7 }, 'roce abdominal higado bazo rub', true),
+    sound('borborygmi', 'bowel', t('Borborigmos / gorgoteo prolongado', 'Borborygmi / prolonged gurgling'), t('Gorgoteos prolongados por movimiento intestinal; puede ser normal con hambre.', 'Prolonged gurgling from intestinal movement; may be normal with hunger.'), t('Abdomen.', 'Abdomen.'), t('Ruidos prolongados, a veces audibles sin estetoscopio.', 'Prolonged sounds, sometimes audible without a stethoscope.'), t('Interpreta junto con síntomas y no solo por volumen.', 'Interpret alongside symptoms, not volume alone.'), ['abdomen'], { kind: 'bowel', pattern: 'borborygmi', duration: 7 }, 'borborigmos hambre gorgoteo'),
+    sound('carotid-bruit', 'vascular', t('Soplo carotídeo', 'Carotid bruit'), t('Flujo turbulento por estenosis u otra causa; puede irradiar desde un soplo cardíaco.', 'Turbulent flow from stenosis or another cause; may radiate from a cardiac murmur.'), t('Carótida; no comprimas ambas a la vez.', 'Carotid; do not compress both simultaneously.'), t('Habitualmente sistólico; puede extenderse a diástole.', 'Usually systolic; may extend into diastole.'), t('La ausencia de soplo no excluye estenosis; distingue de zumbido venoso.', 'Absence does not exclude stenosis; distinguish from venous hum.'), ['vascular', 'heart'], { kind: 'vascular', pattern: 'carotid', bpm: 72 }, 'carotideo bruit estenosis vascular'),
+    sound('abdominal-bruit', 'vascular', t('Soplo abdominal / renal', 'Abdominal / renal bruit'), t('Puede sugerir estenosis arterial o fístula; los soplos sistólicos pueden ser inespecíficos.', 'May suggest arterial stenosis or a fistula; systolic bruits may be nonspecific.'), t('Aorta y arterias renales; campana, antes de palpar.', 'Aorta and renal arteries; bell, before palpation.'), t('Sistólico o sistodiastólico según la causa.', 'Systolic or systolic–diastolic depending on cause.'), t('Un soplo continuo merece evaluación de comunicación arteriovenosa.', 'A continuous bruit warrants assessment for arteriovenous communication.'), ['vascularAbd', 'abdomen'], { kind: 'vascular', pattern: 'abdominal', bpm: 72 }, 'abdominal renal arteria soplo bruit'),
+    sound('venous-hum', 'vascular', t('Zumbido venoso cervical', 'Cervical venous hum'), t('Flujo venoso turbulento; frecuente en niños y puede ser benigno.', 'Turbulent venous flow; common in children and may be benign.'), t('Supraclavicular, sobre yugular interna; más a la derecha.', 'Supraclavicular over internal jugular; more often right-sided.'), t('Continuo, con énfasis diastólico.', 'Continuous, with diastolic emphasis.'), t('Puede desaparecer al comprimir suavemente la yugular o al recostarse.', 'May disappear with gentle jugular compression or recumbency.'), ['vascular'], { kind: 'vascular', pattern: 'venous', bpm: 72 }, 'zumbido venoso hum yugular'),
+    sound('duroziez', 'vascular', t('Duroziez · doble soplo femoral', 'Duroziez · femoral double bruit'), t('Soplo sistólico y diastólico sobre femoral al comprimir gradualmente; puede acompañar insuficiencia aórtica.', 'Systolic and diastolic femoral bruit under gradual compression; may accompany aortic regurgitation.'), t('Arteria femoral; se requiere compresión gradual con diafragma.', 'Femoral artery; gradual compression with the diaphragm is required.'), t('Sístole y diástole; puede verse en estados de alto gasto.', 'Systole and diastole; can occur in high-output states.'), t('No es específico de insuficiencia aórtica; integrar el examen.', 'Not specific to aortic regurgitation; integrate examination.'), ['merckAR', 'aorticRegurg', 'vascular'], { kind: 'vascular', pattern: 'duroziez', bpm: 72 }, 'duroziez femoral doble soplo aortica'),
+    sound('av-fistula', 'vascular', t('Fístula arteriovenosa · continuo', 'Arteriovenous fistula · continuous'), t('Comunicación entre arteria y vena; flujo continuo con acento sistólico.', 'Artery-to-vein communication; continuous flow with systolic accentuation.'), t('Sobre la fístula o el trayecto vascular afectado.', 'Over the fistula or affected vascular tract.'), t('Continuo, puede acompañarse de frémito.', 'Continuous; may be accompanied by a thrill.'), t('No confundir con zumbido venoso; el contexto y la localización importan.', 'Do not confuse with venous hum; context and location matter.'), ['vascular', 'vascularAbd'], { kind: 'vascular', pattern: 'fistula', bpm: 72 }, 'fistula arteriovenosa av continuo', true),
+    sound('korotkoff-1', 'pressure', t('Korotkoff I · sistólica', 'Korotkoff I · systolic'), t('Primeros golpes claros durante la desinflación; marcan la presión sistólica.', 'First clear taps during deflation; mark systolic pressure.'), t('Arteria braquial, fosa antecubital.', 'Brachial artery, antecubital fossa.'), t('Al menos dos golpes consecutivos.', 'At least two consecutive taps.'), t('Inflar por encima de la desaparición del pulso radial y desinflar lentamente.', 'Inflate above disappearance of the radial pulse and deflate slowly.'), ['korotkoff'], { kind: 'pressure', pattern: 'k1', bpm: 72 }, 'korotkoff fase 1 sistolica presion'),
+    sound('korotkoff-2', 'pressure', t('Korotkoff II · soplido', 'Korotkoff II · swishing'), t('Los golpes se suavizan y aparece un soplido; sin significado clínico independiente.', 'Taps soften and a swish appears; no independent clinical significance.'), t('Arteria braquial.', 'Brachial artery.'), t('Después de fase I durante desinflación.', 'After phase I during deflation.'), t('No la uses para marcar sistólica o diastólica.', 'Do not use it to mark systolic or diastolic pressure.'), ['korotkoff'], { kind: 'pressure', pattern: 'k2', bpm: 72 }, 'korotkoff fase 2 soplido'),
+    sound('korotkoff-3', 'pressure', t('Korotkoff III · golpes nítidos', 'Korotkoff III · crisp taps'), t('Los golpes vuelven a ser nítidos; sin significado clínico independiente.', 'Taps become crisp again; no independent clinical significance.'), t('Arteria braquial.', 'Brachial artery.'), t('Después de fase II.', 'After phase II.'), t('Puede haber una brecha auscultatoria entre fases II y III.', 'An auscultatory gap may occur between phases II and III.'), ['korotkoff'], { kind: 'pressure', pattern: 'k3', bpm: 72 }, 'korotkoff fase 3 golpes'),
+    sound('korotkoff-4', 'pressure', t('Korotkoff IV · amortiguamiento', 'Korotkoff IV · muffling'), t('Amortiguamiento brusco del sonido; útil si no se detecta fase V en algunos contextos.', 'Abrupt muffling; useful if phase V is not detectable in some contexts.'), t('Arteria braquial.', 'Brachial artery.'), t('Antes de la desaparición completa.', 'Before complete disappearance.'), t('En adultos se prefiere fase V para diastólica; fase IV se registra si V es indeterminable.', 'In adults phase V is preferred for diastolic; record phase IV if V is indeterminate.'), ['korotkoff'], { kind: 'pressure', pattern: 'k4', bpm: 72 }, 'korotkoff fase 4 amortiguamiento'),
+    sound('korotkoff-5', 'pressure', t('Korotkoff V · diastólica', 'Korotkoff V · diastolic'), t('Desaparición completa de los sonidos; marca diastólica en adultos.', 'Complete disappearance of sounds; marks adult diastolic pressure.'), t('Arteria braquial.', 'Brachial artery.'), t('Final de la desinflación; silencio intencional.', 'End of deflation; intentionally silent.'), t('Si no se detecta, documenta fase IV según contexto y protocolo.', 'If undetectable, document phase IV according to context and protocol.'), ['korotkoff'], { kind: 'pressure', pattern: 'k5', bpm: 72 }, 'korotkoff fase 5 diastolica silencio'),
+    sound('korotkoff-sequence', 'pressure', t('Korotkoff · secuencia I–V', 'Korotkoff · phases I–V sequence'), t('Demostración secuencial: golpes, soplido, golpes nítidos, amortiguamiento y silencio.', 'Sequential demonstration: taps, swish, crisp taps, muffling and silence.'), t('Arteria braquial; la simulación comprime el tiempo de desinflación.', 'Brachial artery; the simulation compresses deflation time.'), t('I–V en orden; el silencio final representa fase V.', 'I–V in order; final silence represents phase V.'), t('La desinflación clínica real suele ser de 2–3 mmHg/s; no uses el clip para medir.', 'Real clinical deflation is usually 2–3 mmHg/s; do not use the clip to measure.'), ['korotkoff'], { kind: 'pressure', pattern: 'sequence', bpm: 72, duration: 10 }, 'korotkoff secuencia fases i ii iii iv v'),
+    sound('auscultatory-gap', 'pressure', t('Brecha auscultatoria', 'Auscultatory gap'), t('Desaparición temporal entre fases II y III; puede subestimar sistólica o sobreestimar diastólica.', 'Temporary disappearance between phases II and III; may underestimate systolic or overestimate diastolic pressure.'), t('Arteria braquial durante desinflación.', 'Brachial artery during deflation.'), t('Silencio temporal seguido de retorno del sonido.', 'Temporary silence followed by return of sound.'), t('Palpa el pulso radial al inflar y continúa escuchando tras un silencio breve.', 'Palpate the radial pulse while inflating and continue listening after a brief silence.'), ['korotkoff'], { kind: 'pressure', pattern: 'gap', bpm: 72, duration: 8 }, 'brecha auscultatoria gap korotkoff'),
+    sound('monitor-qrs', 'monitor', t('Beep de QRS / pulso', 'QRS / pulse beep'), t('Tono de monitor asociado a complejos detectados; no confirma perfusión ni pulso real.', 'Monitor tone associated with detected complexes; does not confirm perfusion or an actual pulse.'), t('Altavoz del monitor; ilustrativo, no de una marca.', 'Monitor speaker; illustrative, not brand-specific.'), t('Se repite con cada QRS detectado.', 'Repeats with each detected QRS.'), t('En AESP puede haber QRS sin pulso; verifica pulso y perfusión.', 'In PEA there may be QRS without a pulse; verify pulse and perfusion.'), ['aha', 'alarm'], { kind: 'monitor', pattern: 'qrs', bpm: 72, duration: 4 }, 'beep qrs pulso monitor aesp pea'),
+    sound('monitor-warning', 'monitor', t('Alarma de advertencia', 'Warning alarm'), t('Ejemplo de aviso por parámetro fuera de límites; los tonos y prioridades dependen del equipo.', 'Example warning for an out-of-range parameter; tones and priorities depend on the device.'), t('Monitor; sonido genérico educativo.', 'Monitor; generic educational sound.'), t('Patrón repetitivo de prioridad media ilustrativa.', 'Illustrative repetitive medium-priority pattern.'), t('No es conforme ni equivalente a IEC 60601-1-8; verifica la alarma visual y al paciente.', 'Not compliant with or equivalent to IEC 60601-1-8; check the visual alarm and patient.'), ['alarm'], { kind: 'monitor', pattern: 'warning', duration: 4 }, 'alarma advertencia warning monitor'),
+    sound('monitor-vf', 'monitor', t('Alarma crítica · FV', 'Critical alarm · VF'), t('Ejemplo de alarma crítica para fibrilación ventricular; confirma pulso y protocolo.', 'Example critical alarm for ventricular fibrillation; confirm pulse and protocol.'), t('Monitor; sonido genérico educativo.', 'Monitor; generic educational sound.'), t('Patrón rápido e ilustrativo; no representa una marca.', 'Illustrative rapid pattern; not brand-specific.'), t('FV con ausencia de pulso es desfibrilable; la alarma no sustituye evaluación.', 'VF without pulse is shockable; the alarm does not replace assessment.'), ['aha', 'alarm'], { kind: 'monitor', pattern: 'vf', duration: 4 }, 'fv vf fibrilacion ventricular alarma critica'),
+    sound('monitor-asystole', 'monitor', t('Alarma de asistolia', 'Asystole alarm'), t('Ejemplo de alarma ante ausencia de complejos; confirma derivaciones y pulso antes de actuar.', 'Example alarm for absent complexes; confirm leads and pulse before acting.'), t('Monitor; sonido genérico educativo.', 'Monitor; generic educational sound.'), t('Tono continuo/urgente ilustrativo.', 'Illustrative continuous/urgent tone.'), t('La línea plana puede deberse a desconexión; no es diagnóstico por sí sola.', 'A flat line may reflect disconnection; it is not diagnostic alone.'), ['aha', 'alarm'], { kind: 'monitor', pattern: 'asystole', duration: 4 }, 'asistolia alarma flatline asystole'),
+    sound('monitor-charge', 'monitor', t('Carga del desfibrilador', 'Defibrillator charging'), t('Ejemplo de tono ascendente durante carga; confirma siempre la indicación y seguridad.', 'Example rising tone during charge; always confirm indication and safety.'), t('Desfibrilador simulado.', 'Simulated defibrillator.'), t('Ascendente hasta el estado listo.', 'Rises to a ready state.'), t('No reemplaza el aviso real del dispositivo ni la verificación de seguridad.', 'Does not replace the actual device alert or safety check.'), ['aha', 'alarm'], { kind: 'monitor', pattern: 'charge', duration: 3 }, 'carga desfibrilador charge aed'),
+    sound('monitor-shock', 'monitor', t('Descarga / shock', 'Shock delivery'), t('Efecto sonoro ilustrativo de descarga; no implica que el paciente recupere circulación.', 'Illustrative discharge sound; it does not imply restored circulation.'), t('Desfibrilador simulado.', 'Simulated defibrillator.'), t('Impacto breve seguido de silencio.', 'Brief impact followed by silence.'), t('Tras una descarga real se reanuda RCP inmediatamente según protocolo; verifica pulso al reevaluar.', 'After a real shock resume CPR immediately per protocol; check pulse at reassessment.'), ['aha'], { kind: 'monitor', pattern: 'shock', duration: 3 }, 'descarga shock desfibrilacion'),
+    sound('monitor-metronome', 'monitor', t('Metrónomo RCP · 110/min', 'CPR metronome · 110/min'), t('Guía temporal de compresiones; AHA 2025 indica 100–120/min en adultos.', 'Compression timing guide; AHA 2025 recommends 100–120/min in adults.'), t('Monitor / entrenador de RCP.', 'Monitor / CPR trainer.'), t('110 clics por minuto, ilustrativo.', '110 clicks/min, illustrative.'), t('No mide profundidad ni expansión; profundidad adulta al menos 5 cm y no más de 6 cm.', 'Does not measure depth or recoil; adult depth at least 5 cm and no more than 6 cm.'), ['aha'], { kind: 'monitor', pattern: 'metronome', bpm: 110, duration: 4 }, 'metronomo rcp cpr 110 compresiones')
+  ];
+  var cases = [
+    c('normal', t('Adulto sano · referencia', 'Healthy adult · reference'), t('Adulto en reposo, sin síntomas; ejemplo para calibrar la exploración y el monitor.', 'Resting adult without symptoms; example for calibrating examination and monitoring.'), 'NSR', { hr: 72, sys: 118, dia: 76, spo2: 98, co2: 40, resp: 16, tempF: 98.6 }, 'normal-heart', t('FC 60–100; FR 12–18 (MedlinePlus); SpO₂ 95–100%; ETCO₂ orientativo 35–45 mmHg.', 'HR 60–100; RR 12–18 (MedlinePlus); SpO₂ 95–100%; indicative ETCO₂ 35–45 mmHg.'), t('Valores ficticios plausibles; no son datos de pacientes. ETCO₂ no equivale a PaCO₂ en enfermedad crítica.', 'Plausible fictional values; not patient data. ETCO₂ is not equivalent to PaCO₂ in critical illness.'), ['vitals', 'spo2', 'capno', 'capnoRange'], false),
+    c('heart-failure', t('Insuficiencia cardíaca · S3 y crepitantes', 'Heart failure · S3 and crackles'), t('Adulto con disnea de esfuerzo, ortopnea y edema; S3 y crepitantes finos bilaterales.', 'Adult with exertional dyspnea, orthopnea and edema; S3 and bilateral fine crackles.'), 'AFIB', { hr: 108, sys: 102, dia: 68, spo2: 89, co2: 34, resp: 26, tempF: 98.2 }, 's3', t('S3 puede ser fisiológico en jóvenes; en adultos con síntomas puede apoyar disfunción ventricular. SpO₂ normal de referencia 95–100%.', 'S3 can be physiologic in youth; in symptomatic adults it may support ventricular dysfunction. Reference normal SpO₂ is 95–100%.'), t('Los crepitantes también pueden aparecer en fibrosis o neumonía; evalúa el contexto.', 'Crackles can also occur in fibrosis or pneumonia; assess context.'), ['heart', 'lung', 'spo2'], false),
+    c('asthma', t('Asma · sibilancias espiratorias', 'Asthma · expiratory wheeze'), t('Adulto con esfuerzo respiratorio marcado y sibilancias difusas tras exposición a un desencadenante.', 'Adult with marked respiratory effort and diffuse wheeze after trigger exposure.'), 'TACHY', { hr: 126, sys: 118, dia: 76, spo2: 89, co2: 50, resp: 30, tempF: 98.8 }, 'wheeze', t('Una PaCO₂ que se normaliza o eleva en asma grave puede ser alarmante; ETCO₂ depende del flujo y no sustituye gasometría.', 'Normalizing or rising PaCO₂ in severe asthma can be alarming; ETCO₂ depends on flow and does not replace blood gas.'), t('Si desaparece la sibilancia con esfuerzo persistente, considera tórax silencioso y evalúa urgencia.', 'If wheeze disappears while effort persists, consider silent chest and urgent assessment.'), ['lung', 'lungExam', 'capno', 'gina'], false),
+    c('anaphylaxis', t('Anafilaxia · estridor e hipotensión', 'Anaphylaxis · stridor and hypotension'), t('Adulto tras exposición a un probable alérgeno: urticaria, edema y compromiso respiratorio.', 'Adult after probable allergen exposure: urticaria, edema and respiratory compromise.'), 'TACHY', { hr: 132, sys: 78, dia: 46, spo2: 88, co2: 28, resp: 30, tempF: 98.2 }, 'stridor', t('Guía 2023: epinefrina IM temprana; dosis de referencia 0,01 mg/kg, máximo adulto 0,5 mg. No es una orden del simulador.', '2023 guidance: early IM epinephrine; reference 0.01 mg/kg, adult maximum 0.5 mg. Not a simulator order.'), t('Estridor orienta a obstrucción alta; el diagnóstico es clínico y puede no haber urticaria.', 'Stridor suggests upper airway obstruction; diagnosis is clinical and urticaria may be absent.'), ['anaphylaxis', 'lung'], false),
+    c('sepsis', t('Sepsis / shock séptico · perfusión', 'Sepsis / septic shock · perfusion'), t('Adulto con infección sospechada, fiebre y confusión; persiste hipotenso tras reanimación inicial y se considera vasopresor.', 'Adult with suspected infection, fever and confusion; remains hypotensive after initial resuscitation and a vasopressor is considered.'), 'TACHY', { hr: 124, sys: 82, dia: 50, spo2: 91, co2: 28, resp: 30, tempF: 102.6, lactate: 4.2 }, 'vesicular', t('SSC 2021: MAP inicial de 65 mmHg en shock séptico con vasopresores; lactato >2 mmol/L pese a reanimación forma parte del criterio de shock séptico.', 'SSC 2021: initial MAP target 65 mmHg in septic shock on vasopressors; lactate >2 mmol/L despite resuscitation is part of septic shock criteria.'), t('La PAM calculada del ejemplo es 61 mmHg. qSOFA no se recomienda como único cribado.', 'The example calculated MAP is 61 mmHg. qSOFA is not recommended as the sole screening tool.'), ['sepsis', 'vitals'], false),
+    c('pe', t('Embolia pulmonar · disnea súbita', 'Pulmonary embolism · sudden dyspnea'), t('Adulto con disnea súbita y dolor pleurítico; taquipnea y taquicardia pueden predominar.', 'Adult with sudden dyspnea and pleuritic pain; tachypnea and tachycardia may predominate.'), 'TACHY', { hr: 118, sys: 94, dia: 60, spo2: 90, co2: 22, resp: 28, tempF: 99.0 }, 'pleural-rub', t('La saturación normal no excluye embolia; el ETCO₂ puede bajar por aumento del espacio muerto, pero no diagnostica.', 'Normal saturation does not exclude embolism; ETCO₂ may fall from increased dead space but is not diagnostic.'), t('Roce pleural puede aparecer con infarto pulmonar; no está presente en todos los casos.', 'Pleural rub may occur with pulmonary infarction; it is not present in all cases.'), ['pe', 'pleural', 'capno'], false),
+    c('tension', t('Neumotórax a tensión · murmullo ausente', 'Tension pneumothorax · absent sounds'), t('Adulto con dolor unilateral, disnea, hipotensión y ausencia de murmullo en un lado.', 'Adult with unilateral pain, dyspnea, hypotension and absent sounds on one side.'), 'TACHY', { hr: 138, sys: 78, dia: 48, spo2: 83, co2: 25, resp: 34, tempF: 98.6 }, 'absent-lung', t('El diagnóstico de tensión es clínico y urgente; la ausencia unilateral de sonidos es una pista, no suficiente por sí sola.', 'Tension is a clinical emergency; unilateral absence is a clue, not sufficient alone.'), t('El silencio del clip representa un lado; compara siempre con el contralateral.', 'The silent clip represents one side; always compare with the opposite side.'), ['lungExam', 'aha'], false),
+    c('hocm', t('Miocardiopatía hipertrófica obstructiva', 'Hypertrophic obstructive cardiomyopathy'), t('Adulto joven con disnea y síncope de esfuerzo; soplo que aumenta con Valsalva.', 'Young adult with exertional dyspnea and syncope; murmur increases with Valsalva.'), 'NSR', { hr: 82, sys: 112, dia: 72, spo2: 98, co2: 38, resp: 16, tempF: 98.1 }, 'hocm', t('AHA/ACC 2024: gradiente de salida ≥30 mmHg en reposo o provocación define obstrucción; <50 en reposo puede requerir maniobras.', 'AHA/ACC 2024: LVOT gradient ≥30 mmHg at rest or provocation defines obstruction; <50 at rest may require maneuvers.'), t('El ejemplo usa valores ficticios; no simula ecocardiografía ni gradiente medido.', 'Example values are fictional; it does not simulate echocardiography or a measured gradient.'), ['hcm', 'hcmGuideline', 'systolic'], true),
+    c('coarctation', t('Coartación aórtica · gradiente brazo/pierna', 'Aortic coarctation · arm/leg gradient'), t('Adulto joven con hipertensión de miembros superiores y pulsos femorales disminuidos.', 'Young adult with upper-extremity hypertension and reduced femoral pulses.'), 'NSR', { hr: 88, sys: 172, dia: 92, spo2: 98, co2: 40, resp: 16, tempF: 98.2, legSys: 104 }, 'coarctation', t('Gradiente sistólico brazo–pierna >20 mmHg sugiere coartación significativa; ejemplo ficticio: brazo 172, pierna 104 (68 mmHg).', 'Arm–leg systolic gradient >20 mmHg suggests significant coarctation; fictional example: arm 172, leg 104 (68 mmHg).'), t('El soplo puede oírse entre escápulas; el clip es una síntesis educativa del patrón sistólico dorsal.', 'A murmur may be heard between scapulae; the clip is an educational synthesis of the dorsal systolic pattern.'), ['coarct'], true),
+    c('pda', t('Ductus arterioso persistente', 'Patent ductus arteriosus'), t('Adulto con soplo continuo infraclavicular y presión diferencial amplia.', 'Adult with a continuous infraclavicular murmur and wide pulse pressure.'), 'NSR', { hr: 94, sys: 112, dia: 48, spo2: 97, co2: 38, resp: 20, tempF: 98.4 }, 'pda', t('El soplo continuo suele tener máximo cerca de S2; puede desaparecer o ser solo sistólico con hipertensión pulmonar.', 'The continuous murmur often peaks near S2; it may disappear or become systolic only with pulmonary hypertension.'), t('Caso ficticio; no representa prevalencia ni una lectura de un paciente real.', 'Fictional case; it does not represent prevalence or a real patient reading.'), ['pda', 'pdaModern'], true),
+    c('ipf', t('Fibrosis pulmonar idiopática · velcro', 'Idiopathic pulmonary fibrosis · Velcro'), t('Adulto mayor con disnea progresiva, tos seca y crepitantes finos bibasales.', 'Older adult with progressive dyspnea, dry cough and bilateral basal fine crackles.'), 'NSR', { hr: 92, sys: 118, dia: 76, spo2: 89, co2: 35, resp: 24, tempF: 98.1 }, 'fine-crackles', t('Los crepitantes finos tipo velcro son clásicos; el diagnóstico requiere contexto, TC de alta resolución y exclusión de causas.', 'Fine Velcro-like crackles are classic; diagnosis requires context, HRCT and exclusion of causes.'), t('La saturación puede descender con ejercicio antes que en reposo; el ejemplo muestra reposo.', 'Saturation may fall with exercise before rest; the example shows rest.'), ['ipf', 'lung'], true),
+    c('constrictive', t('Pericarditis constrictiva · golpe pericárdico', 'Constrictive pericarditis · pericardial knock'), t('Adulto con congestión venosa, edema y golpe protodiastólico más temprano que S3.', 'Adult with venous congestion, edema and an early diastolic knock earlier than S3.'), 'NSR', { hr: 96, sys: 104, dia: 68, spo2: 95, co2: 36, resp: 20, tempF: 98.4 }, 'pericardial-knock', t('El golpe pericárdico se reporta en aproximadamente la mitad de los pacientes; el hallazgo no es obligatorio.', 'A pericardial knock is reported in roughly half of patients; it is not mandatory.'), t('El diagnóstico requiere imagen y contexto; no confundir con S3 o taponamiento.', 'Diagnosis requires imaging and context; do not confuse with S3 or tamponade.'), ['constrictive'], true),
+    c('arrest', t('Paro cardíaco · FV / RCP', 'Cardiac arrest · VF / CPR'), t('Adulto sin respuesta ni pulso; el monitor muestra fibrilación ventricular.', 'Unresponsive adult without a pulse; monitor shows ventricular fibrillation.'), 'VF', { hr: 0, sys: 0, dia: 0, spo2: 0, co2: 12, resp: 0, tempF: 98.6 }, 'monitor-vf', t('AHA 2025: FV y TV sin pulso son desfibrilables; compresiones 100–120/min, profundidad al menos 5 cm y no más de 6 cm.', 'AHA 2025: VF and pulseless VT are shockable; compressions 100–120/min, depth at least 5 cm and no more than 6 cm.'), t('SpO₂/PA no son fiables sin pulso; el ejemplo muestra guiones. ETCO₂ bajo durante RCP no es diagnóstico aislado.', 'SpO₂/BP are unreliable without pulse; the example shows dashes. Low ETCO₂ during CPR is not diagnostic alone.'), ['aha', 'post'], false),
+    c('hypersensitivity', t('Neumonitis por hipersensibilidad', 'Hypersensitivity pneumonitis'), t('Adulto con exposición a aves, tos y disnea; crepitantes y chirridos inspiratorios.', 'Adult exposed to birds with cough and dyspnea; crackles and inspiratory squeaks.'), 'NSR', { hr: 98, sys: 116, dia: 72, spo2: 91, co2: 36, resp: 24, tempF: 99.1 }, 'squawk', t('Los chirridos inspiratorios pueden acompañar enfermedad intersticial, incluida neumonitis por hipersensibilidad.', 'Inspiratory squeaks can accompany interstitial disease, including hypersensitivity pneumonitis.'), t('La exposición y la imagen son esenciales; la ausencia del chirrido no excluye la enfermedad.', 'Exposure history and imaging are essential; absence of the squeak does not exclude disease.'), ['hp', 'lung'], true),
+    c('rheumatic', t('Valvulitis reumática · Carey Coombs', 'Rheumatic valvulitis · Carey Coombs'), t('Adulto joven con fiebre, artritis y soplo nuevo; retumbo mesodiastólico de valvulitis mitral.', 'Young adult with fever, arthritis and a new murmur; mid-diastolic rumble of mitral valvulitis.'), 'TACHY', { hr: 108, sys: 108, dia: 66, spo2: 96, co2: 36, resp: 22, tempF: 101.3 }, 'carey-coombs', t('El soplo Carey Coombs puede acompañar carditis reumática activa y desaparecer al mejorar la valvulitis.', 'Carey Coombs murmur may accompany active rheumatic carditis and disappear as valvulitis improves.'), t('No es sinónimo de estenosis mitral crónica; el diagnóstico de fiebre reumática requiere criterios clínicos y evidencia de infección estreptocócica.', 'Not synonymous with chronic mitral stenosis; rheumatic fever diagnosis requires clinical criteria and evidence of streptococcal infection.'), ['rheumatic'], true),
+    c('post-rosc', t('Tras ROSC · objetivos de monitorización', 'Post-ROSC · monitoring targets'), t('Adulto tras retorno de circulación espontánea; ejemplo para revisar oxigenación y perfusión.', 'Adult after return of spontaneous circulation; example for reviewing oxygenation and perfusion.'), 'NSR', { hr: 92, sys: 112, dia: 72, spo2: 94, co2: 40, resp: 16, tempF: 98.6 }, 'monitor-qrs', t('AHA 2025: titula a SpO₂ 90–98% cuando sea fiable; objetivo PaCO₂ 35–45 mmHg salvo acidemia severa y PAM mínima 65 mmHg.', 'AHA 2025: titrate to SpO₂ 90–98% when reliable; target PaCO₂ 35–45 mmHg unless severe acidemia and minimum MAP 65 mmHg.'), t('ETCO₂ es orientativo y no sustituye PaCO₂; estos objetivos no son una orden individualizada.', 'ETCO₂ is indicative and does not replace PaCO₂; these targets are not individualized orders.'), ['post', 'postAlgorithm', 'capno'], false)
+  ];
+  var quiz = [
+    q('q1', t('Escucha: ¿qué sonido extra aparece después de S2?', 'Listen: which extra sound follows S2?'), [t('S3', 'S3'), t('S4', 'S4'), t('Click de eyección', 'Ejection click')], 0, t('S3 es protodiastólico y sigue a S2; S4 precede a S1.', 'S3 is early diastolic and follows S2; S4 precedes S1.'), 's3', ['heart']),
+    q('q2', t('¿Qué hallazgo orienta a obstrucción alta de la vía aérea?', 'Which finding suggests upper airway obstruction?'), [t('Sibilancia espiratoria', 'Expiratory wheeze'), t('Estridor inspiratorio', 'Inspiratory stridor'), t('Crepitantes finos', 'Fine crackles')], 1, t('El estridor suele ser inspiratorio y más intenso en cuello/tráquea; requiere evaluar la vía aérea.', 'Stridor is usually inspiratory and louder over neck/trachea; assess the airway.'), 'stridor', ['lung']),
+    q('q3', t('Un soplo aumenta con Valsalva y disminuye al sentarse en cuclillas. ¿Cuál es más compatible?', 'A murmur increases with Valsalva and decreases with squatting. Which is most compatible?'), [t('Estenosis aórtica', 'Aortic stenosis'), t('Miocardiopatía hipertrófica obstructiva', 'Hypertrophic obstructive cardiomyopathy'), t('Insuficiencia mitral', 'Mitral regurgitation')], 1, t('La menor precarga aumenta la obstrucción dinámica en MCH obstructiva; la estenosis aórtica suele disminuir con Valsalva.', 'Reduced preload increases dynamic obstruction in HOCM; aortic stenosis usually decreases with Valsalva.'), 'hocm', ['hcm', 'systolic']),
+    q('q4', t('Crepitantes finos bibasales tipo velcro con tos seca y disnea progresiva: ¿qué diagnóstico considerar?', 'Bilateral basal Velcro-like crackles with dry cough and progressive dyspnea: what diagnosis should be considered?'), [t('Fibrosis pulmonar idiopática', 'Idiopathic pulmonary fibrosis'), t('Neumotórax a tensión', 'Tension pneumothorax'), t('Ductus arterioso persistente', 'Patent ductus arteriosus')], 0, t('Es un hallazgo clásico de fibrosis pulmonar idiopática, pero requiere TC de alta resolución y excluir causas.', 'It is a classic finding of idiopathic pulmonary fibrosis but requires HRCT and exclusion of causes.'), 'fine-crackles', ['ipf']),
+    q('q5', t('¿Qué combinación corresponde a estenosis mitral?', 'Which combination corresponds to mitral stenosis?'), [t('Click mesosistólico y soplo tardío', 'Midsystolic click and late murmur'), t('Chasquido de apertura y retumbo diastólico', 'Opening snap and diastolic rumble'), t('Soplo continuo con pico en S2', 'Continuous murmur peaking at S2')], 1, t('El chasquido de apertura seguido de retumbo diastólico es característico de estenosis mitral.', 'An opening snap followed by a diastolic rumble is characteristic of mitral stenosis.'), 'mitral-stenosis', ['diastolic']),
+    q('q6', t('En shock séptico con vasopresores, ¿qué PAM inicial recomienda SSC 2021?', 'In septic shock on vasopressors, what initial MAP does SSC 2021 recommend?'), [t('≥65 mmHg', '≥65 mmHg'), t('≥90 mmHg', '≥90 mmHg'), t('≥45 mmHg', '≥45 mmHg')], 0, t('SSC 2021 recomienda una PAM inicial de 65 mmHg en shock séptico con vasopresores.', 'SSC 2021 recommends an initial MAP of 65 mmHg in septic shock on vasopressors.'), null, ['sepsis']),
+    q('q7', t('¿Qué gradiente sistólico brazo–pierna sugiere coartación significativa?', 'Which arm–leg systolic gradient suggests significant coarctation?'), [t('>20 mmHg', '>20 mmHg'), t('<5 mmHg', '<5 mmHg'), t('Solo si es 0 mmHg', 'Only if it is 0 mmHg')], 0, t('Un gradiente sistólico >20 mmHg entre miembros superiores e inferiores sugiere coartación significativa.', 'A systolic gradient >20 mmHg between upper and lower limbs suggests significant coarctation.'), null, ['coarct']),
+    q('q8', t('¿Qué ritmo es desfibrilable en paro cardíaco adulto según AHA 2025?', 'Which adult cardiac arrest rhythm is shockable according to AHA 2025?'), [t('Asistolia', 'Asystole'), t('AESP / PEA', 'PEA'), t('FV o TV sin pulso', 'VF or pulseless VT')], 2, t('FV y TV sin pulso son desfibrilables; asistolia y AESP no. TV con pulso se aborda por otro algoritmo.', 'VF and pulseless VT are shockable; asystole and PEA are not. VT with a pulse follows another algorithm.'), null, ['aha', 'tachy']),
+    q('q9', t('¿Qué diferencia al roce pericárdico del pleural?', 'What distinguishes a pericardial from a pleural rub?'), [t('El pericárdico persiste al contener la respiración', 'The pericardial rub persists during breath-holding'), t('El pleural solo se oye en diástole', 'The pleural rub is only heard in diastole'), t('Son indistinguibles en cualquier maniobra', 'They are indistinguishable in all maneuvers')], 0, t('El roce pericárdico sigue al ciclo cardíaco y puede persistir en apnea; el pleural sigue a la respiración.', 'A pericardial rub follows the cardiac cycle and may persist during apnea; a pleural rub follows respiration.'), 'pericardial-rub', ['heart', 'pleural']),
+    q('q10', t('¿Qué rango de SpO₂ recomienda AHA 2025 tras ROSC cuando la medición es fiable?', 'What SpO₂ range does AHA 2025 recommend after ROSC when measurement is reliable?'), [t('90–98%', '90–98%'), t('100% siempre', 'Always 100%'), t('75–85%', '75–85%')], 0, t('Tras ROSC se recomienda 100% de oxígeno hasta medir de forma fiable y luego titular a SpO₂ 90–98%.', 'After ROSC, 100% oxygen is recommended until reliable measurement, then titrate to SpO₂ 90–98%.'), null, ['post', 'postAlgorithm'])
+  ];
+  function find(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
+  function local(value, language) { return value && (value[language] || value.es) || ''; }
+  function normalize(value) { return String(value || '').toLowerCase().replace(/[áàäâ]/g, 'a').replace(/[éèëê]/g, 'e').replace(/[íìïî]/g, 'i').replace(/[óòöô]/g, 'o').replace(/[úùüû]/g, 'u').replace(/ñ/g, 'n'); }
+  function search(category, query, language) {
+    var terms = normalize(query).split(/\s+/).filter(function (term) { return !!term; });
+    return sounds.filter(function (item) {
+      if (category !== 'all' && item.category !== category) return false;
+      var haystack = normalize(item.id + ' ' + local(item.name, language) + ' ' + item.name.es + ' ' + item.name.en + ' ' + item.keywords + ' ' + local(item.meaning, language));
+      return terms.every(function (term) { return haystack.indexOf(term) !== -1; });
+    });
+  }
+  return { categories: categories, sources: sources, sounds: sounds, cases: cases, quiz: quiz, findSound: function (id) { return find(sounds, id); }, findCase: function (id) { return find(cases, id); }, findCategory: function (id) { return find(categories, id); }, local: local, search: search };
+}));
+</script>
+<script id="audioScript">
+/* DART — síntesis de audio educativa. No contiene grabaciones clínicas ni datos de pacientes. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.DARTAudio = factory();
+}(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+  var TAU = Math.PI * 2;
+  function clamp(value, low, high) { return Math.max(low, Math.min(high, value)); }
+  function phase(time, period) { return ((time / period) % 1 + 1) % 1; }
+  function sine(time, frequency) { return Math.sin(TAU * time * frequency); }
+  function random(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return (seed / 4294967296) * 2 - 1; }; }
+  function hash(text) { var value = 2166136261; for (var i = 0; i < text.length; i++) { value ^= text.charCodeAt(i); value = (value * 16777619) >>> 0; } return value || 1; }
+  function windowAt(value, start, end, shape) {
+    if (value < start || value >= end) return 0;
+    var x = (value - start) / (end - start);
+    if (shape === 'decay') return Math.pow(1 - x, 1.5);
+    if (shape === 'rise') return Math.pow(x, 1.3);
+    if (shape === 'flat') return Math.min(1, x * 8, (1 - x) * 8);
+    if (shape === 'plateau') return Math.min(1, x * 5, (1 - x) * 5);
+    return Math.sin(Math.PI * x) * Math.sin(Math.PI * x);
+  }
+  function event(age, frequency, duration, gain) {
+    if (age < 0 || age > duration) return 0;
+    var env = (1 - Math.exp(-age * 220)) * Math.exp(-age * (4.8 / duration));
+    return gain * env * (sine(age, frequency) + 0.30 * sine(age, frequency * 1.72) + 0.12 * sine(age, frequency * 2.31));
+  }
+  function click(age, frequency, gain) { return event(age, frequency, 0.075, gain) + event(age, frequency * 1.65, 0.045, gain * 0.22); }
+  function cycleAge(p, at, period) { var age = (p - at) * period; if (age < 0) age += period; return age; }
+  function murmur(p, start, end, shape, noise, toneFrequency, gain) { return windowAt(p, start, end, shape) * gain * (noise * 0.78 + (toneFrequency ? sine(p * 2.4, toneFrequency) * 0.22 : 0)); }
+  function heart(t, p, period, spec, maneuver, noise) {
+    var pattern = spec.pattern; var value = 0; var inspiration = Math.floor(t / 2.4) % 2 === 0;
+    var s1 = event(cycleAge(p, 0.08, period), 78, 0.12, 0.65) + event(cycleAge(p, 0.08, period), 148, 0.075, 0.15);
+    var s2 = event(cycleAge(p, 0.46, period), 118, 0.105, 0.55) + event(cycleAge(p, 0.46, period), 184, 0.075, 0.10);
+    if (pattern === 's1') return s1;
+    if (pattern === 's2') return s2;
+    value = s1 + s2;
+    if (pattern === 'split-s1') value += event(cycleAge(p, 0.08 + 0.065 / period, period), 90, 0.09, 0.42);
+    if (pattern === 'loud-p2') value += event(cycleAge(p, 0.46 + 0.025 / period, period), 155, 0.10, 0.70);
+    if (pattern === 's3' || pattern === 'carey-coombs') value += event(cycleAge(p, 0.60, period), 60, 0.17, 0.50) + event(cycleAge(p, 0.60, period), 86, 0.11, 0.17);
+    if (pattern === 's4') value += event(cycleAge(p, 0.98, period), 67, 0.14, 0.45) + event(cycleAge(p, 0.98, period), 95, 0.10, 0.16);
+    if (pattern === 'summation') { value += event(cycleAge(p, 0.67, period), 63, 0.16, 0.48); value += event(cycleAge(p, 0.88, period), 73, 0.13, 0.42); }
+    if (pattern === 'split-phys' || pattern === 'split-fixed' || pattern === 'split-wide' || pattern === 'split-paradox') {
+      var delay = pattern === 'split-fixed' ? 0.078 : pattern === 'split-wide' ? (inspiration ? 0.105 : 0.065) : pattern === 'split-paradox' ? (inspiration ? 0.008 : -0.075) : (inspiration ? 0.055 : 0.008);
+      if (pattern === 'split-paradox') value -= s2;
+      if (pattern === 'split-paradox') value += event(cycleAge(p, 0.46, period), 118, 0.105, 0.53);
+      value += event(cycleAge(p, 0.46 + delay / period, period), 140, 0.085, 0.42);
+    }
+    if (pattern === 'ejection-click' || pattern === 'pulmonic-stenosis') value += click(cycleAge(p, 0.14, period), 680, 0.35);
+    if (pattern === 'pulmonic-click') value += click(cycleAge(p, 0.14, period), 700, maneuver === 'inspiration' ? 0.16 : 0.44);
+    if (pattern === 'opening-snap') value += click(cycleAge(p, 0.53, period), 540, 0.47);
+    if (pattern === 'mvp') {
+      var clickAt = maneuver === 'valsalva' ? 0.23 : maneuver === 'squat' ? 0.36 : 0.30;
+      value += click(cycleAge(p, clickAt, period), 720, 0.45);
+      value += murmur(p, clickAt + 0.025, 0.46, 'rise', noise.mid, 240, 0.21);
+    }
+    if (pattern === 'aortic-stenosis') value += murmur(p, 0.14, 0.43, 'crescendo', noise.mid, 260, maneuver === 'valsalva' ? 0.19 : maneuver === 'squat' ? 0.46 : 0.32);
+    if (pattern === 'mitral-regurg') value += murmur(p, 0.08, 0.46, 'flat', noise.mid, 300, maneuver === 'handgrip' ? 0.48 : 0.34);
+    if (pattern === 'aortic-regurg' || pattern === 'austin-flint') value += murmur(p, 0.48, 0.82, 'decay', noise.high, 460, pattern === 'austin-flint' ? 0.19 : maneuver === 'handgrip' ? 0.42 : 0.28);
+    if (pattern === 'austin-flint') value += murmur(p, 0.62, 0.90, 'crescendo', noise.low, 145, 0.30);
+    if (pattern === 'carey-coombs') value += murmur(p, 0.64, 0.84, 'crescendo', noise.low, 150, 0.30);
+    if (pattern === 'mitral-stenosis') { value += click(cycleAge(p, 0.53, period), 540, 0.42); value += murmur(p, 0.56, 0.96, 'decay', noise.low, 130, 0.35) + murmur(p, 0.89, 0.98, 'rise', noise.low, 125, 0.18); }
+    if (pattern === 'tricuspid-regurg') value += murmur(p, 0.08, 0.46, 'flat', noise.mid, 260, maneuver === 'inspiration' ? 0.45 : 0.28);
+    if (pattern === 'tricuspid-stenosis') value += murmur(p, 0.55, 0.92, 'decay', noise.low, 135, maneuver === 'inspiration' ? 0.42 : 0.27);
+    if (pattern === 'pulmonic-stenosis') value += murmur(p, 0.15, 0.43, 'crescendo', noise.mid, 275, maneuver === 'inspiration' ? 0.46 : 0.30);
+    if (pattern === 'pulmonic-regurg') value += murmur(p, 0.48, 0.77, 'decay', noise.high, 435, maneuver === 'inspiration' ? 0.37 : 0.25);
+    if (pattern === 'vsd') value += murmur(p, 0.08, 0.46, 'plateau', noise.mid, 280, maneuver === 'handgrip' ? 0.57 : 0.44);
+    if (pattern === 'pda') { var continuous = 0.15 + 0.68 * Math.exp(-Math.pow((p - 0.47) / 0.23, 2)); value += continuous * (noise.mid * 0.62 + sine(t, 235) * 0.11); }
+    if (pattern === 'hocm') value += murmur(p, 0.18, 0.46, 'rise', noise.mid, 255, maneuver === 'valsalva' ? 0.53 : maneuver === 'squat' ? 0.13 : 0.32) + event(cycleAge(p, 0.98, period), 67, 0.13, 0.18);
+    if (pattern === 'pericardial-rub') value += (windowAt(p, 0.10, 0.26, 'crescendo') + 0.85 * windowAt(p, 0.48, 0.65, 'crescendo') + 0.40 * windowAt(p, 0.77, 0.91, 'crescendo')) * (noise.high * 0.55 + sine(t, 380) * 0.09);
+    if (pattern === 'pericardial-knock') value += click(cycleAge(p, 0.52, period), 235, 0.67);
+    if (pattern === 'innocent') value += murmur(p, 0.16, 0.40, 'crescendo', noise.mid, 235, 0.20);
+    if (pattern === 'prosthetic') { value += click(cycleAge(p, 0.08, period), 1080, 0.75) + click(cycleAge(p, 0.55, period), 910, 0.42); }
+    if (pattern === 'prosthetic-aortic') { value += click(cycleAge(p, 0.46, period), 1120, 0.76) + click(cycleAge(p, 0.14, period), 930, 0.38); }
+    if (pattern === 'coarctation') value += murmur(p, 0.14, 0.44, 'crescendo', noise.mid, 285, 0.38) + murmur(p, 0.48, 0.63, 'decay', noise.mid, 235, 0.10);
+    return value + noise.white * 0.006;
+  }
+  function lung(t, p, period, spec, noise) {
+    var pattern = spec.pattern;
+    if (pattern === 'absent') return 0;
+    var insp = windowAt(p, 0.06, 0.50, 'crescendo'); var exp = windowAt(p, 0.54, 0.94, 'crescendo');
+    var value = 0;
+    if (pattern === 'vesicular') value = (insp * 0.30 + exp * 0.11) * (noise.low * 0.80 + noise.mid * 0.28);
+    if (pattern === 'bronchovesicular') value = (insp * 0.34 + exp * 0.29) * (noise.mid * 0.62 + noise.low * 0.45);
+    if (pattern === 'bronchial' || pattern === 'peripheral-bronchial') value = (insp * 0.28 + exp * 0.46) * (noise.mid * 0.75 + noise.high * 0.18 + sine(t, 180) * 0.09);
+    if (pattern === 'fine-crackles' || pattern === 'squawk') {
+      value = (insp * 0.20 + exp * 0.06) * noise.low;
+      for (var f = 0; f < 5; f++) value += event(cycleAge(p, 0.32 + f * 0.037, period), 880 + f * 60, 0.025, 0.36) * (0.78 + noise.high * 0.28);
+    }
+    if (pattern === 'coarse-crackles') {
+      value = (insp * 0.22 + exp * 0.10) * noise.low;
+      for (var c = 0; c < 4; c++) value += event(cycleAge(p, 0.18 + c * 0.14, period), 245 + c * 41, 0.060, 0.44) * (0.75 + noise.mid * 0.45);
+    }
+    if (pattern === 'wheeze') value = (insp * 0.19 + exp * 0.50) * (sine(t, 490 + 22 * Math.sin(t * 3)) * 0.43 + sine(t, 720) * 0.16 + noise.mid * 0.25);
+    if (pattern === 'monophonic') value = (insp * 0.10 + exp * 0.53) * (sine(t, 535) * 0.57 + noise.mid * 0.12);
+    if (pattern === 'rhonchi') value = (insp * 0.33 + exp * 0.39) * (sine(t, 142) * 0.40 + sine(t, 191) * 0.15 + noise.low * 0.40);
+    if (pattern === 'stridor') value = (insp * 0.62 + exp * 0.12) * (sine(t, 805) * 0.48 + sine(t, 1090) * 0.18 + noise.high * 0.11);
+    if (pattern === 'pleural-rub') value = (windowAt(p, 0.17, 0.46, 'crescendo') + windowAt(p, 0.61, 0.88, 'crescendo')) * (noise.high * 0.56 + sine(t, 330) * 0.11);
+    if (pattern === 'diminished') value = (insp * 0.07 + exp * 0.03) * (noise.low * 0.75 + noise.mid * 0.22);
+    if (pattern === 'squawk') { var age = cycleAge(p, 0.43, period); if (age < 0.16) value += Math.sin(TAU * (650 * age + 360 * age * age)) * windowAt(age, 0, 0.16, 'crescendo') * 0.40; }
+    if (pattern === 'resonance-normal' || pattern === 'bronchophony' || pattern === 'egophony' || pattern === 'pectoriloquy') {
+      var phrase = t % 2.4; var envelope = windowAt(phrase, 0.20, 1.65, 'crescendo'); var fundamental = 125 + 4 * Math.sin(t * 3);
+      var f1 = 520; var f2 = 1750; if (pattern === 'egophony' && Math.floor(t / 2.4) % 2 === 1) { f1 = 760; f2 = 1200; }
+      if (pattern === 'resonance-normal') value = envelope * (sine(t, fundamental) * 0.13 + sine(t, f1) * 0.05 + noise.low * 0.05);
+      if (pattern === 'bronchophony') value = envelope * (sine(t, fundamental) * 0.19 + sine(t, f1) * 0.15 + sine(t, f2) * 0.11 + noise.mid * 0.05);
+      if (pattern === 'egophony') value = envelope * (sine(t, fundamental) * 0.15 + sine(t, f1) * 0.19 + sine(t, f2) * 0.13);
+      if (pattern === 'pectoriloquy') value = envelope * (noise.mid * 0.24 + noise.high * 0.18 + sine(t, f1) * 0.10 + sine(t, f2) * 0.08);
+    }
+    return value;
+  }
+  function bowel(t, spec, noise) {
+    var pattern = spec.pattern; if (pattern === 'absent') return 0;
+    if (pattern === 'abdominal-rub') { var cycle = phase(t, 3.3); return (windowAt(cycle, 0.12, 0.45, 'crescendo') + windowAt(cycle, 0.60, 0.88, 'crescendo')) * (noise.high * 0.46 + sine(t, 325) * 0.08); }
+    var events = pattern === 'hyper' ? [0.4, 1.0, 1.6, 2.25, 2.85, 3.45, 4.05, 4.7, 5.3, 5.9, 6.5] : pattern === 'hypo' ? [2.2, 5.8] : pattern === 'tinkling' ? [0.6, 1.0, 2.8, 3.15, 5.0, 5.4] : pattern === 'borborygmi' ? [0.8, 3.3, 5.8] : [0.8, 3.0, 5.2];
+    var value = 0;
+    for (var i = 0; i < events.length; i++) {
+      var age = t - events[i]; if (age < 0) continue;
+      var duration = pattern === 'borborygmi' ? 0.78 : pattern === 'tinkling' ? 0.22 : 0.29;
+      if (age >= duration) continue;
+      var envelope = windowAt(age, 0, duration, 'crescendo');
+      if (pattern === 'tinkling') value += envelope * (sine(age, 820 + i * 33) * 0.43 + sine(age, 1150) * 0.13);
+      else value += envelope * (sine(age, 180 + i * 27 + 65 * Math.sin(age * 13)) * 0.36 + noise.low * 0.45 + noise.mid * 0.12);
+    }
+    return value;
+  }
+  function vascular(t, p, period, spec, noise) {
+    var pattern = spec.pattern; var value = 0;
+    if (pattern === 'carotid') value = murmur(p, 0.10, 0.50, 'crescendo', noise.mid, 250, 0.50);
+    if (pattern === 'abdominal') value = murmur(p, 0.12, 0.50, 'crescendo', noise.mid, 230, 0.45) + murmur(p, 0.52, 0.82, 'decay', noise.mid, 210, 0.15);
+    if (pattern === 'duroziez') value = murmur(p, 0.12, 0.48, 'crescendo', noise.mid, 250, 0.48) + murmur(p, 0.54, 0.87, 'decay', noise.high, 340, 0.34);
+    if (pattern === 'venous') value = (0.16 + 0.20 * windowAt(p, 0.50, 0.95, 'crescendo')) * (noise.low * 0.60 + sine(t, 190) * 0.16);
+    if (pattern === 'fistula') value = (0.18 + 0.48 * windowAt(p, 0.09, 0.52, 'crescendo')) * (noise.mid * 0.63 + sine(t, 225) * 0.15);
+    return value;
+  }
+  function pressure(t, p, period, spec, noise) {
+    var pattern = spec.pattern; if (pattern === 'k5') return 0;
+    if (pattern === 'sequence') { var stage = Math.floor(t / 2); if (stage >= 4) return 0; pattern = ['k1', 'k2', 'k3', 'k4'][stage]; }
+    var beat = Math.floor(t / period); if (pattern === 'gap' && (beat === 2 || beat === 3)) return 0;
+    var age = cycleAge(p, 0.12, period);
+    if (pattern === 'k1' || pattern === 'gap') return event(age, 155, 0.09, 0.60) + event(age, 245, 0.06, 0.18);
+    if (pattern === 'k2') return event(age, 145, 0.12, 0.27) + murmur(p, 0.13, 0.31, 'crescendo', noise.mid, 210, 0.34);
+    if (pattern === 'k3') return event(age, 175, 0.075, 0.72) + event(age, 290, 0.055, 0.25);
+    if (pattern === 'k4') return event(age, 95, 0.15, 0.30) + murmur(p, 0.13, 0.30, 'decay', noise.low, 145, 0.30);
+    return 0;
+  }
+  function monitor(t, p, period, spec, noise) {
+    var pattern = spec.pattern; var value = 0;
+    if (pattern === 'qrs' || pattern === 'metronome') value = event(cycleAge(p, 0.10, period), pattern === 'metronome' ? 930 : 880, pattern === 'metronome' ? 0.055 : 0.10, 0.52);
+    if (pattern === 'warning') { var warning = phase(t, 1.4); value = event(cycleAge(warning, 0.10, 1.4), 720, 0.12, 0.48) + event(cycleAge(warning, 0.28, 1.4), 720, 0.12, 0.48); }
+    if (pattern === 'asystole') value = sine(t, 740) * (0.42 + 0.07 * Math.sin(t * 4));
+    if (pattern === 'vf') { var urgent = phase(t, 0.65); value = event(cycleAge(urgent, 0.05, 0.65), 860, 0.10, 0.50) + event(cycleAge(urgent, 0.32, 0.65), 1040, 0.10, 0.50) + event(cycleAge(urgent, 0.58, 0.65), 860, 0.08, 0.45); }
+    if (pattern === 'charge') { var local = t % 0.20; var frequency = 460 + (t / (spec.duration || 3)) * 680; value = event(local, frequency, 0.10, 0.37); }
+    if (pattern === 'shock') { if (t > 0.32 && t < 0.46) value = noise.white * 0.75 * Math.exp(-(t - 0.32) * 15); }
+    return value;
+  }
+  function render(spec, sampleRate, maneuver) {
+    if (!spec || !spec.kind) return { samples: new Float32Array(0), sampleRate: sampleRate || 22050, duration: 0 };
+    sampleRate = sampleRate || 22050;
+    var duration = spec.duration || (spec.kind === 'heart' || spec.kind === 'vascular' || spec.kind === 'pressure' ? 6 : spec.kind === 'lung' || spec.kind === 'bowel' ? 7 : 4);
+    var length = Math.round(sampleRate * duration); var samples = new Float32Array(length); var rng = random(hash(spec.pattern || spec.kind));
+    var period = 60 / (spec.bpm || 72); if (spec.kind === 'lung') period = 60 / (spec.rr || 16);
+    var low = 0; var mid = 0; var peak = 0;
+    for (var i = 0; i < length; i++) {
+      var t = i / sampleRate; var p = phase(t, period); var white = rng();
+      low += 0.085 * (white - low); mid += 0.28 * (white - mid);
+      var noise = { white: white, low: low * 3.8, mid: (mid - low) * 4.4, high: (white - mid) * 0.92 };
+      var value = 0;
+      if (spec.kind === 'heart') value = heart(t, p, period, spec, maneuver || 'rest', noise);
+      else if (spec.kind === 'lung') value = lung(t, p, period, spec, noise);
+      else if (spec.kind === 'bowel') value = bowel(t, spec, noise);
+      else if (spec.kind === 'vascular') value = vascular(t, p, period, spec, noise);
+      else if (spec.kind === 'pressure') value = pressure(t, p, period, spec, noise);
+      else if (spec.kind === 'monitor') value = monitor(t, p, period, spec, noise);
+      var fade = Math.min(1, t / 0.03, (duration - t) / 0.05);
+      value *= fade; samples[i] = value; peak = Math.max(peak, Math.abs(value));
+    }
+    if (peak > 0.76) { var scale = 0.76 / peak; for (var j = 0; j < length; j++) samples[j] *= scale; }
+    return { samples: samples, sampleRate: sampleRate, duration: duration };
+  }
+  function wav(rendered) {
+    var samples = rendered.samples; var sampleRate = rendered.sampleRate; var length = samples.length * 2;
+    var buffer = new ArrayBuffer(44 + length); var view = new DataView(buffer);
+    function ascii(offset, text) { for (var i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i)); }
+    ascii(0, 'RIFF'); view.setUint32(4, 36 + length, true); ascii(8, 'WAVE'); ascii(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true); view.setUint32(24, sampleRate, true); view.setUint32(28, sampleRate * 2, true); view.setUint16(32, 2, true); view.setUint16(34, 16, true); ascii(36, 'data'); view.setUint32(40, length, true);
+    for (var index = 0; index < samples.length; index++) { var value = clamp(samples[index], -1, 1); view.setInt16(44 + index * 2, value < 0 ? Math.round(value * 32768) : Math.round(value * 32767), true); }
+    return buffer;
+  }
+  return { render: render, wav: wav };
+}));
+</script>
 <script id="appScript">
 /* DART Sim Pro — Simulador ECG offline y multiplataforma (HTML5 Canvas). */
 (function () {
@@ -854,7 +1359,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     BRADY: { name: "Sinus Bradycardia", desc: "Lento < 60 bpm", hr: 42, sys: 96, dia: 60, spo2: 94, co2: 36, resp: 10, shockable: false },
     TACHY: { name: "Sinus Tachycardia", desc: "Rápido > 100 bpm", hr: 132, sys: 112, dia: 74, spo2: 96, co2: 35, resp: 22, shockable: false },
     AFIB: { name: "Atrial Fibrillation", desc: "Irregular sin onda P", hr: 110, sys: 108, dia: 70, spo2: 95, co2: 37, resp: 18, shockable: false },
-    VT: { name: "Ventricular Tachycardia", desc: "QRS ancho · Desfibrilable", hr: 170, sys: 78, dia: 48, spo2: 86, co2: 26, resp: 24, shockable: true },
+    VT: { name: "Ventricular Tachycardia", desc: "QRS ancho · SIN pulso · Shock", hr: 170, sys: 0, dia: 0, spo2: 0, co2: 12, resp: 0, shockable: true },
     VF: { name: "Ventricular Fibrillation", desc: "Caótico · SIN pulso · Shock", hr: 0, sys: 0, dia: 0, spo2: 0, co2: 12, resp: 0, shockable: true },
     PEA: { name: "PEA", desc: "Actividad eléctrica sin pulso", hr: 52, sys: 0, dia: 0, spo2: 0, co2: 14, resp: 0, shockable: false },
     ASYSTOLE: { name: "Asystole", desc: "Línea isoeléctrica · No shock", hr: 0, sys: 0, dia: 0, spo2: 0, co2: 8, resp: 0, shockable: false },
@@ -868,7 +1373,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     ],
     Acls: [
       { id: 120, title: "Cardiac Arrest VF -> ROSC", steps: ["VF", "PEA", "NSR"] },
-      { id: 121, title: "Unstable VT -> Shock -> NSR", steps: ["VT", "NSR"] }
+      { id: 121, title: "Pulseless VT -> Shock -> NSR", steps: ["VT", "NSR"] }
     ],
     Nrp: [{ id: 130, title: "Neonatal Bradycardia", steps: ["BRADY", "NSR"] }],
     Pals: [{ id: 135, title: "Pediatric SVT / Tachy", steps: ["TACHY", "NSR"] }],
@@ -889,7 +1394,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     pacerOn: false, pacerPaused: false, pacerRate: 70, pacerAmp: 4, pulseMode: "normal", sync: false,
     energy: 150, charged: false, shocks: 0, tempF: 98.6, tempUnit: "F", lenUnit: "in",
     ecgColor: "#2dd4d4", ecgWidth: 2.2, ecgHidden: false, controlsHidden: false,
-    cprMode: false, cprHits: [], cprDepth: 0, cprRate: 0, seconds: 0
+    cprMode: false, cprHits: [], cprDepth: 0, cprRate: 0, seconds: 0, clinicalVitals: null
   };
   var toastTimer;
   var modalStack = [];
@@ -910,14 +1415,22 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
   var lastY = {};
   var mediaUrls = {};
   var mediaReaders = {};
+  var presentationLanguage = "es";
+  var clinicalState = { tab: "sounds", category: "all", soundId: "normal-heart", caseId: "normal", rareOnly: false, maneuver: "rest", quizIndex: 0, quizAnswers: [], quizFinished: false };
+  var clinicalAudioUrl = null;
+  var clinicalAudioKey = null;
 
   function setLanguage(language) {
     if (language !== "en" && language !== "es") language = "es";
+    presentationLanguage = language;
+    document.documentElement.lang = language;
     each($("[data-es][data-en]"), function (el) { setText(el, el.getAttribute("data-" + language)); });
     each($("[data-es-label][data-en-label]"), function (el) { el.setAttribute("aria-label", el.getAttribute("data-" + language + "-label")); });
+    each($("[data-es-placeholder][data-en-placeholder]"), function (el) { el.setAttribute("placeholder", el.getAttribute("data-" + language + "-placeholder")); });
     each($("[data-language-scope]"), function (el) { el.setAttribute("lang", language); });
     each($("[data-language]"), function (button) { setPressed(button, data(button, "language") === language); });
     try { if (window.localStorage) window.localStorage.setItem("dart-presentation-language", language); } catch (error) {}
+    if (initialized && window.DARTClinical) { renderClinical(); applyRhythm(state.rhythmKey); }
   }
   each($("[data-language]"), function (button) { button.onclick = function () { setLanguage(data(button, "language")); }; });
   try { if (window.localStorage) setLanguage(window.localStorage.getItem("dart-presentation-language") || "es"); } catch (error) { setLanguage("es"); }
@@ -946,6 +1459,12 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
 
   function currentRhythm() {
     var base = RHYTHMS[state.rhythmKey];
+    if (state.clinicalVitals && state.clinicalVitals.rhythm === state.rhythmKey) {
+      var clinical = {};
+      forEachKey(base, function (key, value) { clinical[key] = value; });
+      each(["hr", "sys", "dia", "spo2", "co2", "resp"], function (key) { if (state.clinicalVitals[key] !== undefined) clinical[key] = state.clinicalVitals[key]; });
+      base = clinical;
+    }
     if (state.pacerOn && !state.pacerPaused && state.pacerAmp >= 4 && base.hr < state.pacerRate && state.rhythmKey !== "VF" && state.rhythmKey !== "ASYSTOLE") {
       var paced = {};
       forEachKey(base, function (key, value) { paced[key] = value; });
@@ -973,9 +1492,12 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     setText(byId("cprDepthTxt"), value);
   }
 
+  function clearClinical() { state.clinicalVitals = null; }
+
   function applyRhythm(key) {
     if (!RHYTHMS[key]) return;
     var previousKey = state.rhythmKey;
+    if (state.clinicalVitals && state.clinicalVitals.rhythm !== key) clearClinical();
     state.rhythmKey = key;
     var r = currentRhythm();
     setText(byId("v-hr"), r.hr);
@@ -987,7 +1509,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     setText(byId("v-resp"), r.resp);
     setText(byId("rhythmName"), r.name);
     setText(byId("rhythmDesc"), r.desc);
-    setText(byId("scenarioBadge"), state.scenario.id + " · " + key + " (" + r.hr + " bpm)");
+    setText(byId("scenarioBadge"), state.clinicalVitals ? (presentationLanguage === "en" ? "CASE" : "CASO") + " · " + key + " (" + r.hr + " bpm)" : state.scenario.id + " · " + key + " (" + r.hr + " bpm)");
     setText(byId("pacerRate"), state.pacerRate);
     setText(byId("pacerAmp"), state.pacerAmp);
     setText(byId("pacerState"), state.pacerOn ? (state.pacerPaused ? "PAUSED" : "ON") : "OFF");
@@ -995,7 +1517,8 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     setPressed(byId("btnPacerPause"), state.pacerPaused);
     setText(byId("v-energy"), state.energy + "j");
     setText(byId("v-shockCount"), "Shock - " + state.shocks);
-    setText(byId("v-temp"), state.tempUnit === "F" ? state.tempF.toFixed(1) + " °F" : (((state.tempF - 32) * 5) / 9).toFixed(1) + " °C");
+    var temperature = state.clinicalVitals && state.clinicalVitals.tempF !== undefined ? state.clinicalVitals.tempF : state.tempF;
+    setText(byId("v-temp"), state.tempUnit === "F" ? temperature.toFixed(1) + " °F" : (((temperature - 32) * 5) / 9).toFixed(1) + " °C");
     setClass(byId("btnSync"), "on", state.sync);
     setPressed(byId("btnSync"), state.sync);
     byId("btnShock").disabled = !state.charged;
@@ -1194,11 +1717,11 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
   on("btnStop", function () { setRunning(false); toast("Monitor en pausa"); });
   on("btnResume", function () { setRunning(true); toast("Monitor reanudado"); });
   on("btnReset", function () {
-    state.stepIdx = 0; state.shocks = 0; state.charged = false; state.seconds = 0; lastClock = new Date().getTime();
+    state.stepIdx = 0; state.shocks = 0; state.charged = false; state.seconds = 0; lastClock = new Date().getTime(); clearClinical();
     applyRhythm(state.scenario.steps[0]); updateClock(); resetWaves(); toast("Escenario reiniciado");
   });
-  on("btnPrev", function () { state.stepIdx = Math.max(0, state.stepIdx - 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
-  on("btnNext", function () { state.stepIdx = Math.min(state.scenario.steps.length - 1, state.stepIdx + 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
+  on("btnPrev", function () { clearClinical(); state.stepIdx = Math.max(0, state.stepIdx - 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
+  on("btnNext", function () { clearClinical(); state.stepIdx = Math.min(state.scenario.steps.length - 1, state.stepIdx + 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
   on("btnManual", function () { toast("Modo Manual: usa Rhythm Keypad o Previous/Next"); });
 
   var fallbackFullscreen = false;
@@ -1367,13 +1890,13 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
       var title = document.createElement("b"); setText(title, scenario.id + " " + scenario.title);
       var steps = document.createElement("small"); setText(steps, scenario.steps.join(" → "));
       item.appendChild(title); item.appendChild(steps);
-      item.onclick = function () { state.scenario = scenario; state.stepIdx = 0; applyRhythm(scenario.steps[0]); closeModal("modalScenarios"); toast("Escenario " + scenario.id + " cargado"); };
+      item.onclick = function () { clearClinical(); state.scenario = scenario; state.stepIdx = 0; applyRhythm(scenario.steps[0]); closeModal("modalScenarios"); toast("Escenario " + scenario.id + " cargado"); };
       list.appendChild(item);
     });
   }
   on("btnScenarios", function () { renderScenarios(); openModal("modalScenarios"); });
   on("btnRunSchedule", function () {
-    state.stepIdx = (state.stepIdx + 1) % state.scenario.steps.length;
+    clearClinical(); state.stepIdx = (state.stepIdx + 1) % state.scenario.steps.length;
     applyRhythm(state.scenario.steps[state.stepIdx]);
     toast("Paso " + (state.stepIdx + 1) + "/" + state.scenario.steps.length + ": " + state.rhythmKey);
   });
@@ -1383,7 +1906,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     var button = document.createElement("button"); button.type = "button";
     setText(button, rhythm.name); var description = document.createElement("small"); setText(description, rhythm.desc);
     button.appendChild(description);
-    button.onclick = function () { applyRhythm(key); closeModal("modalKeypad"); };
+    button.onclick = function () { clearClinical(); applyRhythm(key); closeModal("modalKeypad"); };
     keypad.appendChild(button);
   });
   on("btnKeypad", function () { openModal("modalKeypad"); });
@@ -1562,6 +2085,218 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     }
   });
 
+  // ===== LABORATORIO CLÍNICO, AUDIO Y PRÁCTICA =====
+  function clinicalText(es, en) { return presentationLanguage === "en" ? en : es; }
+  function clinicalLocal(value) { return window.DARTClinical.local(value, presentationLanguage); }
+  function clinicalElement(tag, text, className) { var element = document.createElement(tag); if (text !== undefined) setText(element, text); if (className) element.className = className; return element; }
+  function clinicalParagraph(container, label, value) { var paragraph = clinicalElement("p"); paragraph.appendChild(clinicalElement("strong", label + ": ")); paragraph.appendChild(document.createTextNode(value)); container.appendChild(paragraph); }
+  function clinicalSources(container, ids) {
+    if (!container) return; container.innerHTML = "";
+    if (!ids || !ids.length) return;
+    container.appendChild(clinicalElement("strong", clinicalText("Fuentes clínicas", "Clinical sources")));
+    each(ids, function (id) {
+      var source = window.DARTClinical.sources[id]; if (!source) return;
+      var link = clinicalElement("a", source.name); link.href = source.url; link.target = "_blank"; link.rel = "noopener noreferrer"; container.appendChild(link);
+    });
+  }
+  function activateClinicalTab(tab, focus) {
+    if (tab !== "sounds" && tab !== "cases" && tab !== "quiz") return;
+    clinicalState.tab = tab;
+    each($("[data-clinical-tab]"), function (button) {
+      var active = data(button, "clinical-tab") === tab; button.setAttribute("aria-selected", active ? "true" : "false"); button.tabIndex = active ? 0 : -1;
+      var panel = byId(button.getAttribute("aria-controls")); setHidden(panel, !active); if (active && focus) button.focus();
+    });
+  }
+  function renderClinicalCategories() {
+    var target = byId("clinicalCategories"); if (!target) return; target.innerHTML = "";
+    var all = clinicalElement("button", clinicalText("Todas", "All")); all.type = "button"; all.setAttribute("data-category", "all");
+    function add(button, id) { setPressed(button, clinicalState.category === id); button.onclick = function () { clinicalState.category = id; renderClinicalCategories(); renderSoundList(); var next = target.querySelector('[data-category="' + id + '"]'); if (next) next.focus(); }; target.appendChild(button); }
+    add(all, "all");
+    each(window.DARTClinical.categories, function (category) { var button = clinicalElement("button", clinicalLocal(category.name)); button.type = "button"; button.setAttribute("data-category", category.id); add(button, category.id); });
+  }
+  function renderSoundList() {
+    var list = byId("clinicalList"); if (!list) return; list.innerHTML = "";
+    var sounds = window.DARTClinical.search(clinicalState.category, byId("clinicalSearch").value, presentationLanguage);
+    setText(byId("clinicalCount"), sounds.length + " " + clinicalText("sonidos", "sounds"));
+    if (!sounds.length) { list.appendChild(clinicalElement("p", clinicalText("No se encontraron sonidos. Prueba otra palabra o categoría.", "No sounds found. Try another word or category."), "clinical-empty")); return; }
+    each(sounds, function (sound) {
+      var button = clinicalElement("button"); button.type = "button"; button.setAttribute("data-sound", sound.id); setPressed(button, sound.id === clinicalState.soundId);
+      button.appendChild(clinicalElement("span", clinicalLocal(sound.name)));
+      var category = window.DARTClinical.findCategory(sound.category);
+      button.appendChild(clinicalElement("small", clinicalLocal(category.name) + (sound.rare ? " · " + clinicalText("Poco frecuente", "Less common") : "")));
+      button.onclick = function () { selectClinicalSound(sound.id, false); var next = list.querySelector('[data-sound="' + sound.id + '"]'); if (next) next.focus(); };
+      list.appendChild(button);
+    });
+  }
+  function renderSoundDetail() {
+    var detail = byId("clinicalDetail"); if (!detail) return; detail.innerHTML = "";
+    var sound = window.DARTClinical.findSound(clinicalState.soundId); if (!sound) return;
+    var category = window.DARTClinical.findCategory(sound.category);
+    detail.appendChild(clinicalElement("h3", clinicalLocal(sound.name)));
+    var tag = clinicalElement("span", clinicalLocal(category.name), "clinical-tag"); detail.appendChild(tag);
+    if (sound.rare) detail.appendChild(clinicalElement("span", clinicalText("Raro / poco frecuente", "Rare / less common"), "clinical-tag clinical-rare"));
+    clinicalParagraph(detail, clinicalText("Significado", "Meaning"), clinicalLocal(sound.meaning));
+    clinicalParagraph(detail, clinicalText("Localización", "Location"), clinicalLocal(sound.location));
+    clinicalParagraph(detail, clinicalText("Momento", "Timing"), clinicalLocal(sound.timing));
+    clinicalParagraph(detail, clinicalText("Pista clínica", "Clinical clue"), clinicalLocal(sound.tip));
+    var sources = clinicalElement("div", undefined, "clinical-sources"); detail.appendChild(sources); clinicalSources(sources, sound.sources);
+    var wrap = byId("clinicalManeuverWrap"); var select = byId("clinicalManeuver");
+    var maneuvers = sound.audio.maneuvers || [];
+    setHidden(wrap, !maneuvers.length); select.innerHTML = "";
+    if (maneuvers.length) {
+      if (maneuvers.indexOf(clinicalState.maneuver) === -1) clinicalState.maneuver = "rest";
+      each(maneuvers, function (id) {
+        var option = clinicalElement("option", id === "rest" ? clinicalText("Reposo", "Rest") : id === "valsalva" ? "Valsalva" : id === "squat" ? clinicalText("Sentadilla", "Squat") : id === "handgrip" ? clinicalText("Apretar manos", "Handgrip") : clinicalText("Inspiración", "Inspiration")); option.value = id; select.appendChild(option);
+      });
+      select.value = clinicalState.maneuver;
+    } else clinicalState.maneuver = "rest";
+    syncClinicalAudioStatus();
+  }
+  function syncClinicalAudioStatus() {
+    var status = byId("clinicalAudioStatus"); var audio = byId("clinicalAudio"); if (!status || !audio) return;
+    var sound = window.DARTClinical.findSound(clinicalState.soundId); if (!sound) return;
+    if (!clinicalAudioKey) setText(status, clinicalText("Selecciona un sonido y pulsa Reproducir. Usa volumen bajo.", "Select a sound and press Play. Use low volume."));
+    else if (!audio.paused && !audio.ended) setText(status, clinicalText("Reproduciendo: ", "Playing: ") + clinicalLocal(sound.name));
+    else if (audio.ended) setText(status, clinicalText("Finalizado: ", "Finished: ") + clinicalLocal(sound.name));
+    else setText(status, clinicalText("Listo: ", "Ready: ") + clinicalLocal(sound.name));
+  }
+  function stopClinicalAudio(clear) {
+    var audio = byId("clinicalAudio"); if (!audio) return;
+    if (audio.pause) audio.pause(); try { audio.currentTime = 0; } catch (error) {}
+    if (clear) {
+      audio.removeAttribute("src"); if (audio.load) audio.load();
+      if (clinicalAudioUrl && window.URL && window.URL.revokeObjectURL) window.URL.revokeObjectURL(clinicalAudioUrl);
+      clinicalAudioUrl = null; clinicalAudioKey = null;
+    }
+    byId("clinicalStop").disabled = !clinicalAudioKey;
+    syncClinicalAudioStatus();
+  }
+  function selectClinicalSound(id, reveal) {
+    var sound = window.DARTClinical.findSound(id); if (!sound) return;
+    if (reveal) { clinicalState.category = "all"; byId("clinicalSearch").value = ""; }
+    if (clinicalState.soundId !== id) { stopClinicalAudio(true); clinicalState.soundId = id; clinicalState.maneuver = "rest"; }
+    renderClinicalCategories(); renderSoundList(); renderSoundDetail();
+    if (reveal) byId("clinicalPlay").focus();
+  }
+  function prepareClinicalAudio() {
+    var sound = window.DARTClinical.findSound(clinicalState.soundId); var audio = byId("clinicalAudio");
+    if (!sound || !audio || !window.DARTAudio) { setText(byId("clinicalAudioStatus"), clinicalText("Este navegador no puede generar el audio.", "This browser cannot generate the audio.")); return false; }
+    var key = sound.id + ":" + clinicalState.maneuver;
+    if (clinicalAudioKey === key && audio.getAttribute("src")) return true;
+    stopClinicalAudio(true);
+    try {
+      var buffer = window.DARTAudio.wav(window.DARTAudio.render(sound.audio, 22050, clinicalState.maneuver));
+      if (window.Blob && window.URL && window.URL.createObjectURL) { clinicalAudioUrl = window.URL.createObjectURL(new window.Blob([buffer], { type: "audio/wav" })); audio.src = clinicalAudioUrl; }
+      else if (window.btoa) { var bytes = new Uint8Array(buffer); var binary = ""; for (var i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); audio.src = "data:audio/wav;base64," + window.btoa(binary); }
+      else { setText(byId("clinicalAudioStatus"), clinicalText("Este navegador no puede abrir el audio sintetizado.", "This browser cannot open synthetic audio.")); return false; }
+      audio.volume = Number(byId("clinicalVolume").value); audio.loop = byId("clinicalLoop").checked;
+      if (audio.load) audio.load(); clinicalAudioKey = key; byId("clinicalStop").disabled = false; syncClinicalAudioStatus(); return true;
+    } catch (error) { setText(byId("clinicalAudioStatus"), clinicalText("No se pudo preparar el audio en este navegador.", "Could not prepare audio in this browser.")); return false; }
+  }
+  function playClinicalAudio() {
+    if (!prepareClinicalAudio()) return;
+    var audio = byId("clinicalAudio");
+    try { var playing = audio.play(); if (playing && playing.then) playing.then(syncClinicalAudioStatus, function () { setText(byId("clinicalAudioStatus"), clinicalText("No se pudo reproducir. Usa los controles nativos o comprueba el volumen.", "Could not play. Use native controls or check volume.")); }); }
+    catch (error) { setText(byId("clinicalAudioStatus"), clinicalText("No se pudo reproducir. Usa los controles nativos o comprueba el volumen.", "Could not play. Use native controls or check volume.")); }
+  }
+  function downloadClinicalAudio() {
+    if (!prepareClinicalAudio()) return;
+    var sound = window.DARTClinical.findSound(clinicalState.soundId); var audio = byId("clinicalAudio");
+    var link = document.createElement("a"); link.href = audio.getAttribute("src"); link.download = "dart-" + sound.id + (clinicalState.maneuver !== "rest" ? "-" + clinicalState.maneuver : "") + ".wav";
+    if (typeof link.download === "undefined") { setText(byId("clinicalAudioStatus"), clinicalText("Este navegador no permite descargar. Usa los controles del reproductor.", "This browser does not allow downloads. Use the player controls.")); return; }
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+  }
+  function availableClinicalCases() { return window.DARTClinical.cases.filter(function (item) { return !clinicalState.rareOnly || item.rare; }); }
+  function renderCaseOptions() {
+    var select = byId("clinicalCaseSelect"); if (!select) return; select.innerHTML = "";
+    var cases = availableClinicalCases(); var selected = window.DARTClinical.findCase(clinicalState.caseId);
+    if (!selected || clinicalState.rareOnly && !selected.rare) clinicalState.caseId = cases[0].id;
+    each(cases, function (item) { var option = clinicalElement("option", clinicalLocal(item.name) + (item.rare ? " · " + clinicalText("Poco frecuente", "Less common") : "")); option.value = item.id; select.appendChild(option); });
+    select.value = clinicalState.caseId; byId("clinicalCaseRare").checked = clinicalState.rareOnly;
+  }
+  function caseVital(container, label, value) { var item = clinicalElement("div"); item.appendChild(clinicalElement("small", label)); item.appendChild(clinicalElement("b", value)); container.appendChild(item); }
+  function renderCaseDetail() {
+    var detail = byId("clinicalCaseDetail"); if (!detail) return; detail.innerHTML = "";
+    var item = window.DARTClinical.findCase(clinicalState.caseId); if (!item) return; var v = item.vitals;
+    detail.appendChild(clinicalElement("h3", clinicalLocal(item.name)));
+    if (item.rare) detail.appendChild(clinicalElement("span", clinicalText("Raro / poco frecuente", "Rare / less common"), "clinical-tag clinical-rare"));
+    detail.appendChild(clinicalElement("p", clinicalLocal(item.story)));
+    detail.appendChild(clinicalElement("p", clinicalText("Ejemplo ficticio para demostración; no son datos de pacientes.", "Fictional demonstration example; not patient data.")));
+    var vitals = clinicalElement("div", undefined, "clinical-vitals"); detail.appendChild(vitals);
+    caseVital(vitals, clinicalText("FC / ritmo", "HR / rhythm"), v.hr + " bpm · " + item.rhythm);
+    caseVital(vitals, clinicalText("Presión arterial", "Blood pressure"), v.sys ? v.sys + "/" + v.dia + " mmHg" : "--/--");
+    caseVital(vitals, clinicalText("PAM calculada", "Calculated MAP"), v.sys ? Math.round((v.sys + 2 * v.dia) / 3) + " mmHg" : "--");
+    caseVital(vitals, "SpO₂", v.spo2 ? v.spo2 + "%" : "--"); caseVital(vitals, "ETCO₂", v.co2 + " mmHg"); caseVital(vitals, clinicalText("Respiración", "Respiration"), v.resp + "/min");
+    caseVital(vitals, clinicalText("Temperatura", "Temperature"), v.tempF.toFixed(1) + " °F / " + (((v.tempF - 32) * 5) / 9).toFixed(1) + " °C");
+    if (v.legSys !== undefined) caseVital(vitals, clinicalText("Sistólica de pierna", "Leg systolic"), v.legSys + " mmHg · Δ " + (v.sys - v.legSys));
+    if (v.lactate !== undefined) caseVital(vitals, clinicalText("Lactato (ejemplo)", "Lactate (example)"), v.lactate + " mmol/L");
+    clinicalParagraph(detail, clinicalText("Referencia clínica", "Clinical reference"), clinicalLocal(item.reference));
+    clinicalParagraph(detail, clinicalText("Límite del ejemplo", "Example limitation"), clinicalLocal(item.notes));
+    var sources = clinicalElement("div", undefined, "clinical-sources"); detail.appendChild(sources); clinicalSources(sources, item.sources);
+  }
+  function applyClinicalCase() {
+    var item = window.DARTClinical.findCase(clinicalState.caseId); if (!item) return;
+    state.clinicalVitals = { rhythm: item.rhythm, id: item.id };
+    forEachKey(item.vitals, function (key, value) { state.clinicalVitals[key] = value; });
+    state.pacerOn = false; state.pacerPaused = false; setRunning(true); applyRhythm(item.rhythm); primeWaves();
+    setText(byId("clinicalStatus"), clinicalText("Caso aplicado al monitor: ", "Case applied to monitor: ") + clinicalLocal(item.name));
+  }
+  function quizScore() { var score = 0; each(clinicalState.quizAnswers, function (answer, index) { if (answer === window.DARTClinical.quiz[index].correct) score++; }); return score; }
+  function renderQuiz() {
+    var questionContainer = byId("clinicalQuizQuestion"); var options = byId("clinicalQuizOptions"); var feedback = byId("clinicalQuizFeedback"); var result = byId("clinicalQuizResult");
+    if (!questionContainer || !options || !feedback || !result) return;
+    questionContainer.innerHTML = ""; options.innerHTML = ""; feedback.innerHTML = ""; feedback.className = "clinical-feedback"; result.innerHTML = "";
+    var quiz = window.DARTClinical.quiz; var total = quiz.length; var score = quizScore();
+    setText(byId("clinicalQuizProgress"), clinicalText("Pregunta ", "Question ") + (clinicalState.quizIndex + 1) + " / " + total + " · " + score + " " + clinicalText("correctas", "correct"));
+    if (clinicalState.quizFinished) {
+      setHidden(result, false); setHidden(byId("clinicalQuizNext"), true); setHidden(byId("clinicalQuizListen"), true);
+      result.appendChild(clinicalElement("strong", clinicalText("Práctica completada: ", "Practice complete: ") + score + " / " + total));
+      result.appendChild(clinicalElement("p", clinicalText("Revisa las explicaciones y repite; no es una certificación clínica.", "Review the explanations and repeat; this is not clinical certification."))); clinicalSources(byId("clinicalQuizSources"), []); return;
+    }
+    setHidden(result, true); setHidden(byId("clinicalQuizNext"), false);
+    var question = quiz[clinicalState.quizIndex]; var answer = clinicalState.quizAnswers[clinicalState.quizIndex]; var answered = answer !== undefined;
+    var title = clinicalElement("h3", clinicalLocal(question.question)); title.tabIndex = -1; questionContainer.appendChild(title);
+    each(question.options, function (option, index) {
+      var button = clinicalElement("button", clinicalLocal(option)); button.type = "button"; button.setAttribute("data-quiz-option", String(index));
+      if (answered) { button.disabled = true; if (index === question.correct) setClass(button, "correct", true); if (index === answer && index !== question.correct) setClass(button, "incorrect", true); }
+      button.onclick = function () { if (clinicalState.quizAnswers[clinicalState.quizIndex] !== undefined) return; clinicalState.quizAnswers[clinicalState.quizIndex] = index; renderQuiz(); byId("clinicalQuizNext").focus(); };
+      options.appendChild(button);
+    });
+    if (answered) { setText(feedback, (answer === question.correct ? clinicalText("Correcto. ", "Correct. ") : clinicalText("No es la opción más adecuada. ", "Not the best option. ")) + clinicalLocal(question.explanation)); setClass(feedback, answer === question.correct ? "correct" : "incorrect", true); }
+    clinicalSources(byId("clinicalQuizSources"), answered ? question.sources : []);
+    setHidden(byId("clinicalQuizListen"), !question.soundId); byId("clinicalQuizNext").disabled = !answered;
+    setText(byId("clinicalQuizNext"), clinicalState.quizIndex === total - 1 ? clinicalText("Ver resultados", "View results") : clinicalText("Siguiente", "Next"));
+  }
+  function renderClinical() { renderClinicalCategories(); renderSoundList(); renderSoundDetail(); renderCaseOptions(); renderCaseDetail(); renderQuiz(); }
+  function initClinical() {
+    if (!window.DARTClinical || !byId("laboratorio")) return;
+    each($("[data-clinical-tab]"), function (button) {
+      button.onclick = function () { activateClinicalTab(data(button, "clinical-tab"), false); };
+      listen(button, "keydown", function (event) {
+        var tabs = $("[data-clinical-tab]"); var index = tabs.indexOf(button); var next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length; else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length; else if (event.key === "Home") next = 0; else if (event.key === "End") next = tabs.length - 1; else return;
+        event.preventDefault(); activateClinicalTab(data(tabs[next], "clinical-tab"), true);
+      });
+    });
+    listen(byId("clinicalSearch"), "input", renderSoundList);
+    listen(byId("clinicalManeuver"), "change", function () { clinicalState.maneuver = byId("clinicalManeuver").value; stopClinicalAudio(true); });
+    on("clinicalPlay", playClinicalAudio); on("clinicalStop", function () { stopClinicalAudio(false); }); on("clinicalDownload", downloadClinicalAudio);
+    listen(byId("clinicalVolume"), "input", function () { byId("clinicalAudio").volume = Number(byId("clinicalVolume").value); });
+    listen(byId("clinicalLoop"), "change", function () { byId("clinicalAudio").loop = byId("clinicalLoop").checked; });
+    each(["play", "pause", "ended"], function (type) { listen(byId("clinicalAudio"), type, syncClinicalAudioStatus); });
+    listen(byId("clinicalAudio"), "error", function () { if (clinicalAudioKey) setText(byId("clinicalAudioStatus"), clinicalText("Audio no compatible con este navegador.", "Audio is not supported by this browser.")); });
+    listen(byId("clinicalCaseSelect"), "change", function () { clinicalState.caseId = byId("clinicalCaseSelect").value; renderCaseDetail(); });
+    listen(byId("clinicalCaseRare"), "change", function () { clinicalState.rareOnly = byId("clinicalCaseRare").checked; renderCaseOptions(); renderCaseDetail(); });
+    on("clinicalApplyCase", applyClinicalCase);
+    on("clinicalCaseListen", function () { var item = window.DARTClinical.findCase(clinicalState.caseId); if (item) { activateClinicalTab("sounds", false); selectClinicalSound(item.soundId, true); playClinicalAudio(); } });
+    on("clinicalQuizListen", function () { var question = window.DARTClinical.quiz[clinicalState.quizIndex]; if (question && question.soundId) { activateClinicalTab("sounds", false); selectClinicalSound(question.soundId, true); playClinicalAudio(); } });
+    on("clinicalQuizNext", function () { if (clinicalState.quizAnswers[clinicalState.quizIndex] === undefined) return; if (clinicalState.quizIndex === window.DARTClinical.quiz.length - 1) clinicalState.quizFinished = true; else clinicalState.quizIndex++; renderQuiz(); var heading = $("#clinicalQuizQuestion h3"); if (heading) heading.focus(); });
+    on("clinicalQuizRestart", function () { clinicalState.quizIndex = 0; clinicalState.quizAnswers = []; clinicalState.quizFinished = false; renderQuiz(); });
+    on("btnLab", function () { var section = byId("laboratorio"); if (section.scrollIntoView) section.scrollIntoView(); else window.location.hash = "laboratorio"; });
+    listen(window, "beforeunload", function () { stopClinicalAudio(true); });
+    renderClinical(); activateClinicalTab("sounds", false); byId("laboratorio").setAttribute("data-ready", "true");
+  }
+
   // ===== INICIALIZACIÓN Y FALLBACK DE RECURSOS =====
   function checkStyles() {
     var link = byId("appStyles");
@@ -1586,7 +2321,7 @@ button:focus, input:focus, a:focus { outline-color: #38e8d8; }
     var observer = new window.ResizeObserver(queueResize);
     observer.observe(byId("app"));
   }
-  applyRhythm("NSR"); syncHidden(); updateClock(); checkCanvas(); checkStyles(); primeWaves(); initialized = true;
+  applyRhythm("NSR"); syncHidden(); updateClock(); checkCanvas(); checkStyles(); primeWaves(); initClinical(); initialized = true;
   byId("app").setAttribute("data-ready", "true");
   window.setInterval(updateClock, 1000);
   if (canvasSupported) animationFrame = frameRequest.call(window, tick);
