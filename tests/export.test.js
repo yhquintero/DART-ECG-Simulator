@@ -33,10 +33,12 @@ test('portable ZIP is deterministic, complete and excludes secrets', t => {
   assert.equal(fs.readFileSync(first.archive + '.sha256', 'utf8'), first.checksum);
   assert.equal(fs.readFileSync(path.join(__dirname, '..', 'dist', 'dart-ecg-simulator.zip')).equals(archive), true);
   assert.equal(exportPackage().checksum, first.checksum);
-  for (const name of ['index.html', 'standalone.html', 'css/style.css', 'js/app.js', 'tools/server.js', 'tools/tls.js', 'tools/trust.js', 'package.json', 'README.txt', 'Iniciar-Windows.bat', 'Confiar-CA-Windows.bat', 'Iniciar-Linux-macOS.sh', 'docs/GUIA-DOCENTE.md', 'assets/social-preview.png', 'assets/desktop.png', 'assets/mobile.png']) assert.ok(contents[name], name);
+  for (const name of ['index.html', 'standalone.html', 'css/style.css', 'js/app.js', 'js/clinical.js', 'js/audio.js', 'tools/server.js', 'tools/tls.js', 'tools/trust.js', 'package.json', 'README.txt', 'Iniciar-Windows.bat', 'Confiar-CA-Windows.bat', 'Iniciar-Linux-macOS.sh', 'docs/GUIA-DOCENTE.md', 'docs/SONIDOS-CLINICOS.md', 'assets/social-preview.png', 'assets/desktop.png', 'assets/mobile.png']) assert.ok(contents[name], name);
   assert.ok(!Object.keys(contents).some(name => /(^|\/)(\.git|\.tls|node_modules)(\/|$)|-key\.pem$/.test(name)));
   assert.match(contents['standalone.html'].toString(), /<style id="appStyles">/);
   assert.match(contents['standalone.html'].toString(), /<script id="appScript">/);
+  assert.match(contents['standalone.html'].toString(), /<script id="clinicalScript">/);
+  assert.match(contents['standalone.html'].toString(), /<script id="audioScript">/);
   assert.deepEqual(pngDimensions(contents['assets/social-preview.png']), [1280, 640]);
   assert.equal(pngDimensions(contents['assets/desktop.png'])[0], 1440);
   assert.deepEqual(pngDimensions(contents['assets/mobile.png']), [780, 1688]);

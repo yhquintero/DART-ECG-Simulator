@@ -29,7 +29,7 @@
     BRADY: { name: "Sinus Bradycardia", desc: "Lento < 60 bpm", hr: 42, sys: 96, dia: 60, spo2: 94, co2: 36, resp: 10, shockable: false },
     TACHY: { name: "Sinus Tachycardia", desc: "Rápido > 100 bpm", hr: 132, sys: 112, dia: 74, spo2: 96, co2: 35, resp: 22, shockable: false },
     AFIB: { name: "Atrial Fibrillation", desc: "Irregular sin onda P", hr: 110, sys: 108, dia: 70, spo2: 95, co2: 37, resp: 18, shockable: false },
-    VT: { name: "Ventricular Tachycardia", desc: "QRS ancho · Desfibrilable", hr: 170, sys: 78, dia: 48, spo2: 86, co2: 26, resp: 24, shockable: true },
+    VT: { name: "Ventricular Tachycardia", desc: "QRS ancho · SIN pulso · Shock", hr: 170, sys: 0, dia: 0, spo2: 0, co2: 12, resp: 0, shockable: true },
     VF: { name: "Ventricular Fibrillation", desc: "Caótico · SIN pulso · Shock", hr: 0, sys: 0, dia: 0, spo2: 0, co2: 12, resp: 0, shockable: true },
     PEA: { name: "PEA", desc: "Actividad eléctrica sin pulso", hr: 52, sys: 0, dia: 0, spo2: 0, co2: 14, resp: 0, shockable: false },
     ASYSTOLE: { name: "Asystole", desc: "Línea isoeléctrica · No shock", hr: 0, sys: 0, dia: 0, spo2: 0, co2: 8, resp: 0, shockable: false },
@@ -43,7 +43,7 @@
     ],
     Acls: [
       { id: 120, title: "Cardiac Arrest VF -> ROSC", steps: ["VF", "PEA", "NSR"] },
-      { id: 121, title: "Unstable VT -> Shock -> NSR", steps: ["VT", "NSR"] }
+      { id: 121, title: "Pulseless VT -> Shock -> NSR", steps: ["VT", "NSR"] }
     ],
     Nrp: [{ id: 130, title: "Neonatal Bradycardia", steps: ["BRADY", "NSR"] }],
     Pals: [{ id: 135, title: "Pediatric SVT / Tachy", steps: ["TACHY", "NSR"] }],
@@ -64,7 +64,7 @@
     pacerOn: false, pacerPaused: false, pacerRate: 70, pacerAmp: 4, pulseMode: "normal", sync: false,
     energy: 150, charged: false, shocks: 0, tempF: 98.6, tempUnit: "F", lenUnit: "in",
     ecgColor: "#2dd4d4", ecgWidth: 2.2, ecgHidden: false, controlsHidden: false,
-    cprMode: false, cprHits: [], cprDepth: 0, cprRate: 0, seconds: 0
+    cprMode: false, cprHits: [], cprDepth: 0, cprRate: 0, seconds: 0, clinicalVitals: null
   };
   var toastTimer;
   var modalStack = [];
@@ -85,14 +85,22 @@
   var lastY = {};
   var mediaUrls = {};
   var mediaReaders = {};
+  var presentationLanguage = "es";
+  var clinicalState = { tab: "sounds", category: "all", soundId: "normal-heart", caseId: "normal", rareOnly: false, maneuver: "rest", quizIndex: 0, quizAnswers: [], quizFinished: false };
+  var clinicalAudioUrl = null;
+  var clinicalAudioKey = null;
 
   function setLanguage(language) {
     if (language !== "en" && language !== "es") language = "es";
+    presentationLanguage = language;
+    document.documentElement.lang = language;
     each($$("[data-es][data-en]"), function (el) { setText(el, el.getAttribute("data-" + language)); });
     each($$("[data-es-label][data-en-label]"), function (el) { el.setAttribute("aria-label", el.getAttribute("data-" + language + "-label")); });
+    each($$("[data-es-placeholder][data-en-placeholder]"), function (el) { el.setAttribute("placeholder", el.getAttribute("data-" + language + "-placeholder")); });
     each($$("[data-language-scope]"), function (el) { el.setAttribute("lang", language); });
     each($$("[data-language]"), function (button) { setPressed(button, data(button, "language") === language); });
     try { if (window.localStorage) window.localStorage.setItem("dart-presentation-language", language); } catch (error) {}
+    if (initialized && window.DARTClinical) { renderClinical(); applyRhythm(state.rhythmKey); }
   }
   each($$("[data-language]"), function (button) { button.onclick = function () { setLanguage(data(button, "language")); }; });
   try { if (window.localStorage) setLanguage(window.localStorage.getItem("dart-presentation-language") || "es"); } catch (error) { setLanguage("es"); }
@@ -121,6 +129,12 @@
 
   function currentRhythm() {
     var base = RHYTHMS[state.rhythmKey];
+    if (state.clinicalVitals && state.clinicalVitals.rhythm === state.rhythmKey) {
+      var clinical = {};
+      forEachKey(base, function (key, value) { clinical[key] = value; });
+      each(["hr", "sys", "dia", "spo2", "co2", "resp"], function (key) { if (state.clinicalVitals[key] !== undefined) clinical[key] = state.clinicalVitals[key]; });
+      base = clinical;
+    }
     if (state.pacerOn && !state.pacerPaused && state.pacerAmp >= 4 && base.hr < state.pacerRate && state.rhythmKey !== "VF" && state.rhythmKey !== "ASYSTOLE") {
       var paced = {};
       forEachKey(base, function (key, value) { paced[key] = value; });
@@ -148,9 +162,12 @@
     setText(byId("cprDepthTxt"), value);
   }
 
+  function clearClinical() { state.clinicalVitals = null; }
+
   function applyRhythm(key) {
     if (!RHYTHMS[key]) return;
     var previousKey = state.rhythmKey;
+    if (state.clinicalVitals && state.clinicalVitals.rhythm !== key) clearClinical();
     state.rhythmKey = key;
     var r = currentRhythm();
     setText(byId("v-hr"), r.hr);
@@ -162,7 +179,7 @@
     setText(byId("v-resp"), r.resp);
     setText(byId("rhythmName"), r.name);
     setText(byId("rhythmDesc"), r.desc);
-    setText(byId("scenarioBadge"), state.scenario.id + " · " + key + " (" + r.hr + " bpm)");
+    setText(byId("scenarioBadge"), state.clinicalVitals ? (presentationLanguage === "en" ? "CASE" : "CASO") + " · " + key + " (" + r.hr + " bpm)" : state.scenario.id + " · " + key + " (" + r.hr + " bpm)");
     setText(byId("pacerRate"), state.pacerRate);
     setText(byId("pacerAmp"), state.pacerAmp);
     setText(byId("pacerState"), state.pacerOn ? (state.pacerPaused ? "PAUSED" : "ON") : "OFF");
@@ -170,7 +187,8 @@
     setPressed(byId("btnPacerPause"), state.pacerPaused);
     setText(byId("v-energy"), state.energy + "j");
     setText(byId("v-shockCount"), "Shock - " + state.shocks);
-    setText(byId("v-temp"), state.tempUnit === "F" ? state.tempF.toFixed(1) + " °F" : (((state.tempF - 32) * 5) / 9).toFixed(1) + " °C");
+    var temperature = state.clinicalVitals && state.clinicalVitals.tempF !== undefined ? state.clinicalVitals.tempF : state.tempF;
+    setText(byId("v-temp"), state.tempUnit === "F" ? temperature.toFixed(1) + " °F" : (((temperature - 32) * 5) / 9).toFixed(1) + " °C");
     setClass(byId("btnSync"), "on", state.sync);
     setPressed(byId("btnSync"), state.sync);
     byId("btnShock").disabled = !state.charged;
@@ -369,11 +387,11 @@
   on("btnStop", function () { setRunning(false); toast("Monitor en pausa"); });
   on("btnResume", function () { setRunning(true); toast("Monitor reanudado"); });
   on("btnReset", function () {
-    state.stepIdx = 0; state.shocks = 0; state.charged = false; state.seconds = 0; lastClock = new Date().getTime();
+    state.stepIdx = 0; state.shocks = 0; state.charged = false; state.seconds = 0; lastClock = new Date().getTime(); clearClinical();
     applyRhythm(state.scenario.steps[0]); updateClock(); resetWaves(); toast("Escenario reiniciado");
   });
-  on("btnPrev", function () { state.stepIdx = Math.max(0, state.stepIdx - 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
-  on("btnNext", function () { state.stepIdx = Math.min(state.scenario.steps.length - 1, state.stepIdx + 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
+  on("btnPrev", function () { clearClinical(); state.stepIdx = Math.max(0, state.stepIdx - 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
+  on("btnNext", function () { clearClinical(); state.stepIdx = Math.min(state.scenario.steps.length - 1, state.stepIdx + 1); applyRhythm(state.scenario.steps[state.stepIdx]); });
   on("btnManual", function () { toast("Modo Manual: usa Rhythm Keypad o Previous/Next"); });
 
   var fallbackFullscreen = false;
@@ -542,13 +560,13 @@
       var title = document.createElement("b"); setText(title, scenario.id + " " + scenario.title);
       var steps = document.createElement("small"); setText(steps, scenario.steps.join(" → "));
       item.appendChild(title); item.appendChild(steps);
-      item.onclick = function () { state.scenario = scenario; state.stepIdx = 0; applyRhythm(scenario.steps[0]); closeModal("modalScenarios"); toast("Escenario " + scenario.id + " cargado"); };
+      item.onclick = function () { clearClinical(); state.scenario = scenario; state.stepIdx = 0; applyRhythm(scenario.steps[0]); closeModal("modalScenarios"); toast("Escenario " + scenario.id + " cargado"); };
       list.appendChild(item);
     });
   }
   on("btnScenarios", function () { renderScenarios(); openModal("modalScenarios"); });
   on("btnRunSchedule", function () {
-    state.stepIdx = (state.stepIdx + 1) % state.scenario.steps.length;
+    clearClinical(); state.stepIdx = (state.stepIdx + 1) % state.scenario.steps.length;
     applyRhythm(state.scenario.steps[state.stepIdx]);
     toast("Paso " + (state.stepIdx + 1) + "/" + state.scenario.steps.length + ": " + state.rhythmKey);
   });
@@ -558,7 +576,7 @@
     var button = document.createElement("button"); button.type = "button";
     setText(button, rhythm.name); var description = document.createElement("small"); setText(description, rhythm.desc);
     button.appendChild(description);
-    button.onclick = function () { applyRhythm(key); closeModal("modalKeypad"); };
+    button.onclick = function () { clearClinical(); applyRhythm(key); closeModal("modalKeypad"); };
     keypad.appendChild(button);
   });
   on("btnKeypad", function () { openModal("modalKeypad"); });
@@ -737,6 +755,218 @@
     }
   });
 
+  // ===== LABORATORIO CLÍNICO, AUDIO Y PRÁCTICA =====
+  function clinicalText(es, en) { return presentationLanguage === "en" ? en : es; }
+  function clinicalLocal(value) { return window.DARTClinical.local(value, presentationLanguage); }
+  function clinicalElement(tag, text, className) { var element = document.createElement(tag); if (text !== undefined) setText(element, text); if (className) element.className = className; return element; }
+  function clinicalParagraph(container, label, value) { var paragraph = clinicalElement("p"); paragraph.appendChild(clinicalElement("strong", label + ": ")); paragraph.appendChild(document.createTextNode(value)); container.appendChild(paragraph); }
+  function clinicalSources(container, ids) {
+    if (!container) return; container.innerHTML = "";
+    if (!ids || !ids.length) return;
+    container.appendChild(clinicalElement("strong", clinicalText("Fuentes clínicas", "Clinical sources")));
+    each(ids, function (id) {
+      var source = window.DARTClinical.sources[id]; if (!source) return;
+      var link = clinicalElement("a", source.name); link.href = source.url; link.target = "_blank"; link.rel = "noopener noreferrer"; container.appendChild(link);
+    });
+  }
+  function activateClinicalTab(tab, focus) {
+    if (tab !== "sounds" && tab !== "cases" && tab !== "quiz") return;
+    clinicalState.tab = tab;
+    each($$("[data-clinical-tab]"), function (button) {
+      var active = data(button, "clinical-tab") === tab; button.setAttribute("aria-selected", active ? "true" : "false"); button.tabIndex = active ? 0 : -1;
+      var panel = byId(button.getAttribute("aria-controls")); setHidden(panel, !active); if (active && focus) button.focus();
+    });
+  }
+  function renderClinicalCategories() {
+    var target = byId("clinicalCategories"); if (!target) return; target.innerHTML = "";
+    var all = clinicalElement("button", clinicalText("Todas", "All")); all.type = "button"; all.setAttribute("data-category", "all");
+    function add(button, id) { setPressed(button, clinicalState.category === id); button.onclick = function () { clinicalState.category = id; renderClinicalCategories(); renderSoundList(); var next = target.querySelector('[data-category="' + id + '"]'); if (next) next.focus(); }; target.appendChild(button); }
+    add(all, "all");
+    each(window.DARTClinical.categories, function (category) { var button = clinicalElement("button", clinicalLocal(category.name)); button.type = "button"; button.setAttribute("data-category", category.id); add(button, category.id); });
+  }
+  function renderSoundList() {
+    var list = byId("clinicalList"); if (!list) return; list.innerHTML = "";
+    var sounds = window.DARTClinical.search(clinicalState.category, byId("clinicalSearch").value, presentationLanguage);
+    setText(byId("clinicalCount"), sounds.length + " " + clinicalText("sonidos", "sounds"));
+    if (!sounds.length) { list.appendChild(clinicalElement("p", clinicalText("No se encontraron sonidos. Prueba otra palabra o categoría.", "No sounds found. Try another word or category."), "clinical-empty")); return; }
+    each(sounds, function (sound) {
+      var button = clinicalElement("button"); button.type = "button"; button.setAttribute("data-sound", sound.id); setPressed(button, sound.id === clinicalState.soundId);
+      button.appendChild(clinicalElement("span", clinicalLocal(sound.name)));
+      var category = window.DARTClinical.findCategory(sound.category);
+      button.appendChild(clinicalElement("small", clinicalLocal(category.name) + (sound.rare ? " · " + clinicalText("Poco frecuente", "Less common") : "")));
+      button.onclick = function () { selectClinicalSound(sound.id, false); var next = list.querySelector('[data-sound="' + sound.id + '"]'); if (next) next.focus(); };
+      list.appendChild(button);
+    });
+  }
+  function renderSoundDetail() {
+    var detail = byId("clinicalDetail"); if (!detail) return; detail.innerHTML = "";
+    var sound = window.DARTClinical.findSound(clinicalState.soundId); if (!sound) return;
+    var category = window.DARTClinical.findCategory(sound.category);
+    detail.appendChild(clinicalElement("h3", clinicalLocal(sound.name)));
+    var tag = clinicalElement("span", clinicalLocal(category.name), "clinical-tag"); detail.appendChild(tag);
+    if (sound.rare) detail.appendChild(clinicalElement("span", clinicalText("Raro / poco frecuente", "Rare / less common"), "clinical-tag clinical-rare"));
+    clinicalParagraph(detail, clinicalText("Significado", "Meaning"), clinicalLocal(sound.meaning));
+    clinicalParagraph(detail, clinicalText("Localización", "Location"), clinicalLocal(sound.location));
+    clinicalParagraph(detail, clinicalText("Momento", "Timing"), clinicalLocal(sound.timing));
+    clinicalParagraph(detail, clinicalText("Pista clínica", "Clinical clue"), clinicalLocal(sound.tip));
+    var sources = clinicalElement("div", undefined, "clinical-sources"); detail.appendChild(sources); clinicalSources(sources, sound.sources);
+    var wrap = byId("clinicalManeuverWrap"); var select = byId("clinicalManeuver");
+    var maneuvers = sound.audio.maneuvers || [];
+    setHidden(wrap, !maneuvers.length); select.innerHTML = "";
+    if (maneuvers.length) {
+      if (maneuvers.indexOf(clinicalState.maneuver) === -1) clinicalState.maneuver = "rest";
+      each(maneuvers, function (id) {
+        var option = clinicalElement("option", id === "rest" ? clinicalText("Reposo", "Rest") : id === "valsalva" ? "Valsalva" : id === "squat" ? clinicalText("Sentadilla", "Squat") : id === "handgrip" ? clinicalText("Apretar manos", "Handgrip") : clinicalText("Inspiración", "Inspiration")); option.value = id; select.appendChild(option);
+      });
+      select.value = clinicalState.maneuver;
+    } else clinicalState.maneuver = "rest";
+    syncClinicalAudioStatus();
+  }
+  function syncClinicalAudioStatus() {
+    var status = byId("clinicalAudioStatus"); var audio = byId("clinicalAudio"); if (!status || !audio) return;
+    var sound = window.DARTClinical.findSound(clinicalState.soundId); if (!sound) return;
+    if (!clinicalAudioKey) setText(status, clinicalText("Selecciona un sonido y pulsa Reproducir. Usa volumen bajo.", "Select a sound and press Play. Use low volume."));
+    else if (!audio.paused && !audio.ended) setText(status, clinicalText("Reproduciendo: ", "Playing: ") + clinicalLocal(sound.name));
+    else if (audio.ended) setText(status, clinicalText("Finalizado: ", "Finished: ") + clinicalLocal(sound.name));
+    else setText(status, clinicalText("Listo: ", "Ready: ") + clinicalLocal(sound.name));
+  }
+  function stopClinicalAudio(clear) {
+    var audio = byId("clinicalAudio"); if (!audio) return;
+    if (audio.pause) audio.pause(); try { audio.currentTime = 0; } catch (error) {}
+    if (clear) {
+      audio.removeAttribute("src"); if (audio.load) audio.load();
+      if (clinicalAudioUrl && window.URL && window.URL.revokeObjectURL) window.URL.revokeObjectURL(clinicalAudioUrl);
+      clinicalAudioUrl = null; clinicalAudioKey = null;
+    }
+    byId("clinicalStop").disabled = !clinicalAudioKey;
+    syncClinicalAudioStatus();
+  }
+  function selectClinicalSound(id, reveal) {
+    var sound = window.DARTClinical.findSound(id); if (!sound) return;
+    if (reveal) { clinicalState.category = "all"; byId("clinicalSearch").value = ""; }
+    if (clinicalState.soundId !== id) { stopClinicalAudio(true); clinicalState.soundId = id; clinicalState.maneuver = "rest"; }
+    renderClinicalCategories(); renderSoundList(); renderSoundDetail();
+    if (reveal) byId("clinicalPlay").focus();
+  }
+  function prepareClinicalAudio() {
+    var sound = window.DARTClinical.findSound(clinicalState.soundId); var audio = byId("clinicalAudio");
+    if (!sound || !audio || !window.DARTAudio) { setText(byId("clinicalAudioStatus"), clinicalText("Este navegador no puede generar el audio.", "This browser cannot generate the audio.")); return false; }
+    var key = sound.id + ":" + clinicalState.maneuver;
+    if (clinicalAudioKey === key && audio.getAttribute("src")) return true;
+    stopClinicalAudio(true);
+    try {
+      var buffer = window.DARTAudio.wav(window.DARTAudio.render(sound.audio, 22050, clinicalState.maneuver));
+      if (window.Blob && window.URL && window.URL.createObjectURL) { clinicalAudioUrl = window.URL.createObjectURL(new window.Blob([buffer], { type: "audio/wav" })); audio.src = clinicalAudioUrl; }
+      else if (window.btoa) { var bytes = new Uint8Array(buffer); var binary = ""; for (var i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode.apply(null, bytes.subarray(i, i + 8192)); audio.src = "data:audio/wav;base64," + window.btoa(binary); }
+      else { setText(byId("clinicalAudioStatus"), clinicalText("Este navegador no puede abrir el audio sintetizado.", "This browser cannot open synthetic audio.")); return false; }
+      audio.volume = Number(byId("clinicalVolume").value); audio.loop = byId("clinicalLoop").checked;
+      if (audio.load) audio.load(); clinicalAudioKey = key; byId("clinicalStop").disabled = false; syncClinicalAudioStatus(); return true;
+    } catch (error) { setText(byId("clinicalAudioStatus"), clinicalText("No se pudo preparar el audio en este navegador.", "Could not prepare audio in this browser.")); return false; }
+  }
+  function playClinicalAudio() {
+    if (!prepareClinicalAudio()) return;
+    var audio = byId("clinicalAudio");
+    try { var playing = audio.play(); if (playing && playing.then) playing.then(syncClinicalAudioStatus, function () { setText(byId("clinicalAudioStatus"), clinicalText("No se pudo reproducir. Usa los controles nativos o comprueba el volumen.", "Could not play. Use native controls or check volume.")); }); }
+    catch (error) { setText(byId("clinicalAudioStatus"), clinicalText("No se pudo reproducir. Usa los controles nativos o comprueba el volumen.", "Could not play. Use native controls or check volume.")); }
+  }
+  function downloadClinicalAudio() {
+    if (!prepareClinicalAudio()) return;
+    var sound = window.DARTClinical.findSound(clinicalState.soundId); var audio = byId("clinicalAudio");
+    var link = document.createElement("a"); link.href = audio.getAttribute("src"); link.download = "dart-" + sound.id + (clinicalState.maneuver !== "rest" ? "-" + clinicalState.maneuver : "") + ".wav";
+    if (typeof link.download === "undefined") { setText(byId("clinicalAudioStatus"), clinicalText("Este navegador no permite descargar. Usa los controles del reproductor.", "This browser does not allow downloads. Use the player controls.")); return; }
+    document.body.appendChild(link); link.click(); document.body.removeChild(link);
+  }
+  function availableClinicalCases() { return window.DARTClinical.cases.filter(function (item) { return !clinicalState.rareOnly || item.rare; }); }
+  function renderCaseOptions() {
+    var select = byId("clinicalCaseSelect"); if (!select) return; select.innerHTML = "";
+    var cases = availableClinicalCases(); var selected = window.DARTClinical.findCase(clinicalState.caseId);
+    if (!selected || clinicalState.rareOnly && !selected.rare) clinicalState.caseId = cases[0].id;
+    each(cases, function (item) { var option = clinicalElement("option", clinicalLocal(item.name) + (item.rare ? " · " + clinicalText("Poco frecuente", "Less common") : "")); option.value = item.id; select.appendChild(option); });
+    select.value = clinicalState.caseId; byId("clinicalCaseRare").checked = clinicalState.rareOnly;
+  }
+  function caseVital(container, label, value) { var item = clinicalElement("div"); item.appendChild(clinicalElement("small", label)); item.appendChild(clinicalElement("b", value)); container.appendChild(item); }
+  function renderCaseDetail() {
+    var detail = byId("clinicalCaseDetail"); if (!detail) return; detail.innerHTML = "";
+    var item = window.DARTClinical.findCase(clinicalState.caseId); if (!item) return; var v = item.vitals;
+    detail.appendChild(clinicalElement("h3", clinicalLocal(item.name)));
+    if (item.rare) detail.appendChild(clinicalElement("span", clinicalText("Raro / poco frecuente", "Rare / less common"), "clinical-tag clinical-rare"));
+    detail.appendChild(clinicalElement("p", clinicalLocal(item.story)));
+    detail.appendChild(clinicalElement("p", clinicalText("Ejemplo ficticio para demostración; no son datos de pacientes.", "Fictional demonstration example; not patient data.")));
+    var vitals = clinicalElement("div", undefined, "clinical-vitals"); detail.appendChild(vitals);
+    caseVital(vitals, clinicalText("FC / ritmo", "HR / rhythm"), v.hr + " bpm · " + item.rhythm);
+    caseVital(vitals, clinicalText("Presión arterial", "Blood pressure"), v.sys ? v.sys + "/" + v.dia + " mmHg" : "--/--");
+    caseVital(vitals, clinicalText("PAM calculada", "Calculated MAP"), v.sys ? Math.round((v.sys + 2 * v.dia) / 3) + " mmHg" : "--");
+    caseVital(vitals, "SpO₂", v.spo2 ? v.spo2 + "%" : "--"); caseVital(vitals, "ETCO₂", v.co2 + " mmHg"); caseVital(vitals, clinicalText("Respiración", "Respiration"), v.resp + "/min");
+    caseVital(vitals, clinicalText("Temperatura", "Temperature"), v.tempF.toFixed(1) + " °F / " + (((v.tempF - 32) * 5) / 9).toFixed(1) + " °C");
+    if (v.legSys !== undefined) caseVital(vitals, clinicalText("Sistólica de pierna", "Leg systolic"), v.legSys + " mmHg · Δ " + (v.sys - v.legSys));
+    if (v.lactate !== undefined) caseVital(vitals, clinicalText("Lactato (ejemplo)", "Lactate (example)"), v.lactate + " mmol/L");
+    clinicalParagraph(detail, clinicalText("Referencia clínica", "Clinical reference"), clinicalLocal(item.reference));
+    clinicalParagraph(detail, clinicalText("Límite del ejemplo", "Example limitation"), clinicalLocal(item.notes));
+    var sources = clinicalElement("div", undefined, "clinical-sources"); detail.appendChild(sources); clinicalSources(sources, item.sources);
+  }
+  function applyClinicalCase() {
+    var item = window.DARTClinical.findCase(clinicalState.caseId); if (!item) return;
+    state.clinicalVitals = { rhythm: item.rhythm, id: item.id };
+    forEachKey(item.vitals, function (key, value) { state.clinicalVitals[key] = value; });
+    state.pacerOn = false; state.pacerPaused = false; setRunning(true); applyRhythm(item.rhythm); primeWaves();
+    setText(byId("clinicalStatus"), clinicalText("Caso aplicado al monitor: ", "Case applied to monitor: ") + clinicalLocal(item.name));
+  }
+  function quizScore() { var score = 0; each(clinicalState.quizAnswers, function (answer, index) { if (answer === window.DARTClinical.quiz[index].correct) score++; }); return score; }
+  function renderQuiz() {
+    var questionContainer = byId("clinicalQuizQuestion"); var options = byId("clinicalQuizOptions"); var feedback = byId("clinicalQuizFeedback"); var result = byId("clinicalQuizResult");
+    if (!questionContainer || !options || !feedback || !result) return;
+    questionContainer.innerHTML = ""; options.innerHTML = ""; feedback.innerHTML = ""; feedback.className = "clinical-feedback"; result.innerHTML = "";
+    var quiz = window.DARTClinical.quiz; var total = quiz.length; var score = quizScore();
+    setText(byId("clinicalQuizProgress"), clinicalText("Pregunta ", "Question ") + (clinicalState.quizIndex + 1) + " / " + total + " · " + score + " " + clinicalText("correctas", "correct"));
+    if (clinicalState.quizFinished) {
+      setHidden(result, false); setHidden(byId("clinicalQuizNext"), true); setHidden(byId("clinicalQuizListen"), true);
+      result.appendChild(clinicalElement("strong", clinicalText("Práctica completada: ", "Practice complete: ") + score + " / " + total));
+      result.appendChild(clinicalElement("p", clinicalText("Revisa las explicaciones y repite; no es una certificación clínica.", "Review the explanations and repeat; this is not clinical certification."))); clinicalSources(byId("clinicalQuizSources"), []); return;
+    }
+    setHidden(result, true); setHidden(byId("clinicalQuizNext"), false);
+    var question = quiz[clinicalState.quizIndex]; var answer = clinicalState.quizAnswers[clinicalState.quizIndex]; var answered = answer !== undefined;
+    var title = clinicalElement("h3", clinicalLocal(question.question)); title.tabIndex = -1; questionContainer.appendChild(title);
+    each(question.options, function (option, index) {
+      var button = clinicalElement("button", clinicalLocal(option)); button.type = "button"; button.setAttribute("data-quiz-option", String(index));
+      if (answered) { button.disabled = true; if (index === question.correct) setClass(button, "correct", true); if (index === answer && index !== question.correct) setClass(button, "incorrect", true); }
+      button.onclick = function () { if (clinicalState.quizAnswers[clinicalState.quizIndex] !== undefined) return; clinicalState.quizAnswers[clinicalState.quizIndex] = index; renderQuiz(); byId("clinicalQuizNext").focus(); };
+      options.appendChild(button);
+    });
+    if (answered) { setText(feedback, (answer === question.correct ? clinicalText("Correcto. ", "Correct. ") : clinicalText("No es la opción más adecuada. ", "Not the best option. ")) + clinicalLocal(question.explanation)); setClass(feedback, answer === question.correct ? "correct" : "incorrect", true); }
+    clinicalSources(byId("clinicalQuizSources"), answered ? question.sources : []);
+    setHidden(byId("clinicalQuizListen"), !question.soundId); byId("clinicalQuizNext").disabled = !answered;
+    setText(byId("clinicalQuizNext"), clinicalState.quizIndex === total - 1 ? clinicalText("Ver resultados", "View results") : clinicalText("Siguiente", "Next"));
+  }
+  function renderClinical() { renderClinicalCategories(); renderSoundList(); renderSoundDetail(); renderCaseOptions(); renderCaseDetail(); renderQuiz(); }
+  function initClinical() {
+    if (!window.DARTClinical || !byId("laboratorio")) return;
+    each($$("[data-clinical-tab]"), function (button) {
+      button.onclick = function () { activateClinicalTab(data(button, "clinical-tab"), false); };
+      listen(button, "keydown", function (event) {
+        var tabs = $$("[data-clinical-tab]"); var index = tabs.indexOf(button); var next = index;
+        if (event.key === "ArrowRight") next = (index + 1) % tabs.length; else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length; else if (event.key === "Home") next = 0; else if (event.key === "End") next = tabs.length - 1; else return;
+        event.preventDefault(); activateClinicalTab(data(tabs[next], "clinical-tab"), true);
+      });
+    });
+    listen(byId("clinicalSearch"), "input", renderSoundList);
+    listen(byId("clinicalManeuver"), "change", function () { clinicalState.maneuver = byId("clinicalManeuver").value; stopClinicalAudio(true); });
+    on("clinicalPlay", playClinicalAudio); on("clinicalStop", function () { stopClinicalAudio(false); }); on("clinicalDownload", downloadClinicalAudio);
+    listen(byId("clinicalVolume"), "input", function () { byId("clinicalAudio").volume = Number(byId("clinicalVolume").value); });
+    listen(byId("clinicalLoop"), "change", function () { byId("clinicalAudio").loop = byId("clinicalLoop").checked; });
+    each(["play", "pause", "ended"], function (type) { listen(byId("clinicalAudio"), type, syncClinicalAudioStatus); });
+    listen(byId("clinicalAudio"), "error", function () { if (clinicalAudioKey) setText(byId("clinicalAudioStatus"), clinicalText("Audio no compatible con este navegador.", "Audio is not supported by this browser.")); });
+    listen(byId("clinicalCaseSelect"), "change", function () { clinicalState.caseId = byId("clinicalCaseSelect").value; renderCaseDetail(); });
+    listen(byId("clinicalCaseRare"), "change", function () { clinicalState.rareOnly = byId("clinicalCaseRare").checked; renderCaseOptions(); renderCaseDetail(); });
+    on("clinicalApplyCase", applyClinicalCase);
+    on("clinicalCaseListen", function () { var item = window.DARTClinical.findCase(clinicalState.caseId); if (item) { activateClinicalTab("sounds", false); selectClinicalSound(item.soundId, true); playClinicalAudio(); } });
+    on("clinicalQuizListen", function () { var question = window.DARTClinical.quiz[clinicalState.quizIndex]; if (question && question.soundId) { activateClinicalTab("sounds", false); selectClinicalSound(question.soundId, true); playClinicalAudio(); } });
+    on("clinicalQuizNext", function () { if (clinicalState.quizAnswers[clinicalState.quizIndex] === undefined) return; if (clinicalState.quizIndex === window.DARTClinical.quiz.length - 1) clinicalState.quizFinished = true; else clinicalState.quizIndex++; renderQuiz(); var heading = $("#clinicalQuizQuestion h3"); if (heading) heading.focus(); });
+    on("clinicalQuizRestart", function () { clinicalState.quizIndex = 0; clinicalState.quizAnswers = []; clinicalState.quizFinished = false; renderQuiz(); });
+    on("btnLab", function () { var section = byId("laboratorio"); if (section.scrollIntoView) section.scrollIntoView(); else window.location.hash = "laboratorio"; });
+    listen(window, "beforeunload", function () { stopClinicalAudio(true); });
+    renderClinical(); activateClinicalTab("sounds", false); byId("laboratorio").setAttribute("data-ready", "true");
+  }
+
   // ===== INICIALIZACIÓN Y FALLBACK DE RECURSOS =====
   function checkStyles() {
     var link = byId("appStyles");
@@ -761,7 +991,7 @@
     var observer = new window.ResizeObserver(queueResize);
     observer.observe(byId("app"));
   }
-  applyRhythm("NSR"); syncHidden(); updateClock(); checkCanvas(); checkStyles(); primeWaves(); initialized = true;
+  applyRhythm("NSR"); syncHidden(); updateClock(); checkCanvas(); checkStyles(); primeWaves(); initClinical(); initialized = true;
   byId("app").setAttribute("data-ready", "true");
   window.setInterval(updateClock, 1000);
   if (canvasSupported) animationFrame = frameRequest.call(window, tick);

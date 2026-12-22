@@ -7,10 +7,7 @@ const { ensureCertificates } = require('./tls');
 const root = path.resolve(__dirname, '..');
 
 function planTrust(platform, home, files, exists = fs.existsSync) {
-  if (platform === 'win32') return [
-    { command: 'powershell.exe', args: ['-NoLogo', '-NoProfile', '-NonInteractive', '-Command', "$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.Security; $store = [System.Security.Cryptography.X509Certificates.X509Store]::new([System.Security.Cryptography.X509Certificates.StoreName]::Root, [System.Security.Cryptography.X509Certificates.StoreLocation]::CurrentUser); $store.Open([System.Security.Cryptography.X509Certificates.OpenFlags]::ReadWrite); try { $certificate = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($env:DART_CA_FILE); $store.Add($certificate); } finally { $store.Close(); }"], environment: { DART_CA_FILE: files.caCer }, alternative: true },
-    { command: 'certutil.exe', args: ['-silent', '-f', '-user', '-addstore', 'Root', files.caCer], alternative: true, last: true }
-  ];
+  if (platform === 'win32') return [{ command: 'certutil.exe', args: ['-addstore', '-f', '-user', 'Root', files.caCer] }];
   if (platform === 'darwin') {
     const database = path.posix.join(home, 'Library', 'Keychains', 'login.keychain-db');
     const legacy = path.posix.join(home, 'Library', 'Keychains', 'login.keychain');
@@ -33,22 +30,15 @@ function trustCertificate(options = {}) {
   const home = options.home || os.homedir();
   const directory = options.directory || process.env.TLS_DIR || path.join(root, '.tls');
   const certificates = options.certificates || ensureCertificates({ directory });
-  const run = options.run || ((command, args, environment) => spawnSync(command, args, { encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], timeout: 15000, env: { ...process.env, ...(environment || {}) } }));
+  if (platform === 'win32' && process.env.CI === 'true' && !options.allowInteractive && !options.run) throw new Error('Windows requiere confirmar la CA en una sesión interactiva. Ejecuta npm run trust en tu equipo y acepta el aviso de seguridad.');
+  const run = options.run || ((command, args) => spawnSync(command, args, { encoding: 'utf8', windowsHide: false, stdio: platform === 'win32' ? 'inherit' : ['ignore', 'pipe', 'pipe'], timeout: platform === 'win32' ? 0 : 15000 }));
   const commands = planTrust(platform, home, certificates.files, options.exists || fs.existsSync);
-  const failures = [];
-  let alternativeSucceeded = false;
   for (const entry of commands) {
-    if (entry.alternative && alternativeSucceeded) continue;
     if (entry.directory && !options.exists) fs.mkdirSync(entry.directory, { recursive: true });
-    const result = run(entry.command, entry.args, entry.environment);
-    let failure = '';
-    if (result && result.error && result.error.code === 'ENOENT') failure = platform === 'linux' ? 'No se encontró certutil. Instala libnss3-tools (Debian/Ubuntu) o nss-tools (Fedora) y vuelve a ejecutar npm run trust.' : 'No se encontró ' + entry.command + '. Importa manualmente el certificado público de la CA.';
-    else if (result && result.error && result.error.code === 'ETIMEDOUT') failure = 'La instalación de la CA excedió el tiempo permitido. Importa manualmente el certificado público de la CA.';
-    else if (result && result.status !== 0 && !entry.optional) failure = (result.stderr || result.stdout || (result.error && result.error.message) || 'No se pudo instalar la CA').trim();
-    if (entry.alternative) {
-      if (failure) { failures.push(entry.command + ': ' + failure); if (entry.last) throw new Error(failures.join(' | ')); }
-      else alternativeSucceeded = true;
-    } else if (failure) throw new Error(failure);
+    const result = run(entry.command, entry.args);
+    if (result && result.error && result.error.code === 'ENOENT') throw new Error(platform === 'linux' ? 'No se encontró certutil. Instala libnss3-tools (Debian/Ubuntu) o nss-tools (Fedora) y vuelve a ejecutar npm run trust.' : 'No se encontró ' + entry.command + '. Importa manualmente el certificado público de la CA.');
+    if (result && result.error && result.error.code === 'ETIMEDOUT') throw new Error('La instalación de la CA excedió el tiempo permitido. Importa manualmente el certificado público de la CA.');
+    if (result && result.status !== 0 && !entry.optional) throw new Error((result.stderr || result.stdout || (result.error && result.error.message) || 'No se pudo instalar la CA').trim());
   }
   return { platform, fingerprint: certificates.ca.fingerprint256, files: certificates.files, commands };
 }
@@ -56,9 +46,12 @@ function trustCertificate(options = {}) {
 function main(argv = process.argv.slice(2)) {
   if (argv.includes('--help') || argv.includes('-h')) { console.log('npm run trust — instala solo la CA pública en el almacén del usuario. No instala claves privadas.'); return; }
   if (argv.length) throw new Error('Opción desconocida: ' + argv.join(' '));
-  const result = trustCertificate();
+  const directory = process.env.TLS_DIR || path.join(root, '.tls');
+  const certificates = ensureCertificates({ directory });
+  console.log('Huella SHA-256 de la CA pública: ' + certificates.ca.fingerprint256);
+  if (process.platform === 'win32') console.log('Windows puede mostrar un aviso de seguridad. Acepta solo si reconoces esta CA local y su huella.');
+  const result = trustCertificate({ directory, certificates });
   console.log('CA pública instalada en el almacén del usuario (' + result.platform + ').');
-  console.log('Huella SHA-256: ' + result.fingerprint);
   console.log('Cierra y vuelve a abrir Chrome/Edge/Safari y visita https://localhost:3000/. Firefox puede requerir importación manual.');
 }
 

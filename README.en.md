@@ -21,6 +21,7 @@
 
 - 9 cardiac rhythms, ECG/BP/SpO₂/CO₂ waveforms and simulated vitals.
 - Preset scenarios, manual navigation and a rhythm keypad.
+- Bilingual clinical lab: 80 synthetic sounds in 6 categories, with meanings, locations, timing, clinical clues and sources; 16 fictional adult cases (7 less common) and 10 practice questions with feedback. Local playback and WAV downloads. [Sound guide](docs/SONIDOS-CLINICOS.md).
 - CPR mode with button/spacebar compressions and simulated metrics.
 - AED analysis, charge and shock demonstration; pacer frequency and amplitude.
 - Educational 12-lead view, local image/audio/video playback, keyboard and touch controls.
@@ -44,7 +45,7 @@ Open **https://localhost:3000/**. The server generates a local EC P-256 CA and c
 npm run trust
 ```
 
-On Windows, the portable ZIP also includes `Confiar-CA-Windows.bat`. The command installs only the public CA into the current user store (Windows `CurrentUser\Root`, macOS login keychain, Linux NSS if `certutil` is installed). Restart Chrome/Edge/Safari. Firefox may require manual import of `.tls/localhost-ca.pem`. Never share private keys.
+On Windows, the portable ZIP also includes `Confiar-CA-Windows.bat`. The command installs only the public CA into the current user store (Windows `CurrentUser\Root`, macOS login keychain, Linux NSS if `certutil` is installed). Windows may show a security confirmation: accept only if you recognize this local CA and its SHA-256 fingerprint. Restart Chrome/Edge/Safari. Firefox may require manual import of `.tls/localhost-ca.pem`. Never share private keys.
 
 ```bash
 npm start -- --lan                     # add local network IPs
@@ -70,7 +71,7 @@ npm run export
 
 After `npm run trust`, `npm run test:trust-browser` checks Chrome/Edge without ignoring TLS errors; on Linux/macOS enable it with `DART_TEST_TRUSTED_CA=1` and use a browser that supports the configured trust store.
 
-Tests cover ES5, 320/390/768/1280 px, high-DPI, Canvas, interactions, subpath routing, direct `file://`, HTTPS and the portable ZIP. Linux uses bundled Chromium; Windows can use installed Chrome/Edge or `CHROMIUM_EXECUTABLE`. The app itself needs no npm dependencies. The export generates `dart-ecg-simulator.zip` and a SHA-256 checksum; it excludes private keys, `.git` and `node_modules`.
+Tests cover ES5, 320/390/768/1280 px, high-DPI, Canvas, interactions, subpath routing, direct `file://`, HTTPS, the portable ZIP and the clinical lab: bilingual catalog, actual playback, WAV downloads, maneuvers, cases and practice. Linux uses bundled Chromium; Windows can use installed Chrome/Edge or `CHROMIUM_EXECUTABLE`. The app itself needs no npm dependencies. The export generates `dart-ecg-simulator.zip` and a SHA-256 checksum; it excludes private keys, `.git` and `node_modules`.
 
 ## Presentation references
 

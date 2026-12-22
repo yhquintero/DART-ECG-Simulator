@@ -7,6 +7,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+echo Windows puede pedir confirmacion de seguridad. Acepta solo si reconoces la CA local y su huella SHA-256.
 node tools/trust.js
 if errorlevel 1 (
   echo No se pudo instalar la CA automaticamente. Importa solo .tls\localhost-ca.cer en el almacen de confianza del usuario.

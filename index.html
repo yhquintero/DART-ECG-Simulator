@@ -7,18 +7,18 @@
 <meta name="theme-color" content="#141b22">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta name="description" content="DART ECG Simulator: simulador educativo de ECG, ritmos cardíacos y RCP. Interactivo, sin conexión y sin datos de pacientes. / Interactive ECG and CPR training, offline and without patient data.">
+<meta name="description" content="DART ECG Simulator: simulador educativo de ECG, RCP y sonidos clínicos bilingües. Interactivo, sin conexión y sin datos de pacientes. / Interactive ECG, CPR and bilingual clinical sound training, offline and without patient data.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="DART ECG Simulator">
 <meta property="og:title" content="DART ECG Simulator — Simulación que conecta">
-<meta property="og:description" content="ECG, RCP y escenarios interactivos para la formación. Sin conexión, sin datos de pacientes. / Interactive ECG and CPR training, offline and without patient data.">
+<meta property="og:description" content="ECG, RCP, sonidos clínicos y escenarios interactivos para la formación. Sin conexión, sin datos de pacientes. / Interactive ECG, CPR and clinical sound training, offline and without patient data.">
 <meta property="og:image" content="https://yhquintero.github.io/DART-ECG-Simulator/assets/social-preview.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
 <meta property="og:image:alt" content="DART ECG Simulator: monitor educativo de ECG y RCP con ondas cian y violetas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DART ECG Simulator — Simulación que conecta">
-<meta name="twitter:description" content="ECG y RCP para la formación. Sin conexión, sin datos de pacientes. / ECG and CPR for training. Offline, without patient data.">
+<meta name="twitter:description" content="ECG, RCP y sonidos clínicos para la formación. Sin conexión, sin datos de pacientes. / ECG, CPR and clinical sound training. Offline, without patient data.">
 <meta name="twitter:image" content="https://yhquintero.github.io/DART-ECG-Simulator/assets/social-preview.png">
 <title>DART ECG Simulator — Simulación que conecta / ECG &amp; CPR Training</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='13' fill='%230d1724'/%3E%3Cpath d='M6 33h12l6-13 9 28 8-20 5 5h12' fill='none' stroke='%2338e8d8' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -63,6 +63,7 @@
     <nav class="site-nav" aria-label="Secciones" data-es-label="Secciones" data-en-label="Sections">
       <a href="#simulador" data-es="Simulador" data-en="Simulator">Simulador</a>
       <a href="#capacidades" data-es="Capacidades" data-en="Features">Capacidades</a>
+      <a href="#laboratorio" data-es="Laboratorio" data-en="Lab">Laboratorio</a>
       <a href="https://github.com/yhquintero/DART-ECG-Simulator" target="_blank" rel="noopener noreferrer" aria-label="Ver repositorio en GitHub" data-es-label="Ver repositorio en GitHub" data-en-label="View repository on GitHub"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-github" xlink:href="#i-github"/></svg><span>GitHub</span></a>
     </nav>
     <div class="language-switch" role="group" aria-label="Idioma de la presentación" data-es-label="Idioma de la presentación" data-en-label="Presentation language"><button type="button" data-language="es" aria-pressed="true" aria-label="Español">ES</button><button type="button" data-language="en" aria-pressed="false" aria-label="English">EN</button></div>
@@ -77,7 +78,7 @@
       <div class="hero-copy">
         <p class="eyebrow"><span></span><span data-es="SIMULACIÓN CLÍNICA / EDUCACIÓN" data-en="CLINICAL SIMULATION / EDUCATION">SIMULACIÓN CLÍNICA / EDUCACIÓN</span></p>
         <h1 id="heroTitle"><span data-es="Simulación" data-en="Simulation">Simulación</span><br><em data-es="que conecta." data-en="that connects.">que conecta.</em></h1>
-        <p class="hero-description" data-es="Explora el ritmo del corazón. Practica ECG, RCP y escenarios de emergencia en un monitor interactivo, sin conexión y sin datos de pacientes." data-en="Explore the rhythm of the heart. Practice ECG, CPR and emergency scenarios on an interactive monitor, offline and without patient data.">Explora el ritmo del corazón. Practica ECG, RCP y escenarios de emergencia en un monitor interactivo, sin conexión y sin datos de pacientes.</p>
+        <p class="hero-description" data-es="Explora el ritmo del corazón. Practica ECG, RCP, auscultación y casos clínicos interactivos, sin conexión y sin datos de pacientes." data-en="Explore the rhythm of the heart. Practice ECG, CPR, auscultation and interactive clinical cases, offline and without patient data.">Explora el ritmo del corazón. Practica ECG, RCP, auscultación y casos clínicos interactivos, sin conexión y sin datos de pacientes.</p>
         <div class="hero-actions">
           <a class="action primary-action" href="#simulador"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-play" xlink:href="#i-play"/></svg><span data-es="Abrir simulador" data-en="Open simulator">Abrir simulador</span><svg class="icon action-arrow" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow" xlink:href="#i-arrow"/></svg></a>
           <a class="action secondary-action" href="./standalone.html" download="DART-ECG-Simulator.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-download" xlink:href="#i-download"/></svg><span data-es="Descargar offline" data-en="Download offline">Descargar offline</span></a>
@@ -215,6 +216,7 @@
       <button type="button" id="btnScenarios" aria-haspopup="dialog">Scenarios</button>
       <button type="button" id="btnKeypad" aria-haspopup="dialog">Rhythm Keypad</button>
       <button type="button" id="btnMediaPanel" aria-haspopup="dialog">Media Panel</button>
+      <button type="button" id="btnLab" data-es="Laboratorio clínico" data-en="Clinical lab">Laboratorio clínico</button>
     </div>
 
     <div class="deck-panel center" id="pacerDisplay">
@@ -266,6 +268,30 @@
     </div>
   </section>
 </div>
+<section class="clinical-lab" id="laboratorio" aria-labelledby="clinicalTitle" data-language-scope>
+  <div class="clinical-heading"><div><p class="eyebrow"><span></span><span data-es="AUSCULTACIÓN / FORMACIÓN" data-en="AUSCULTATION / TRAINING">AUSCULTACIÓN / FORMACIÓN</span></p><h2 id="clinicalTitle" data-es="Laboratorio clínico" data-en="Clinical lab">Laboratorio clínico</h2><p data-es="Escucha, interpreta y practica con casos ficticios y fuentes clínicas. Los audios son síntesis educativa, no grabaciones de pacientes." data-en="Listen, interpret and practice with fictional cases and clinical sources. Audio is educational synthesis, not patient recordings.">Escucha, interpreta y practica con casos ficticios y fuentes clínicas. Los audios son síntesis educativa, no grabaciones de pacientes.</p></div><span class="clinical-badge" data-es="SIN CONEXIÓN · SIN DATOS DE PACIENTES" data-en="OFFLINE · NO PATIENT DATA">SIN CONEXIÓN · SIN DATOS DE PACIENTES</span></div>
+  <div class="clinical-tabs" role="tablist" aria-label="Laboratorio clínico" data-es-label="Laboratorio clínico" data-en-label="Clinical lab">
+    <button type="button" role="tab" id="tabClinicalSounds" aria-controls="clinicalSounds" aria-selected="true" data-clinical-tab="sounds" data-es="Sonidos y significados" data-en="Sounds &amp; meanings">Sonidos y significados</button>
+    <button type="button" role="tab" id="tabClinicalCases" aria-controls="clinicalCases" aria-selected="false" tabindex="-1" data-clinical-tab="cases" data-es="Casos clínicos" data-en="Clinical cases">Casos clínicos</button>
+    <button type="button" role="tab" id="tabClinicalQuiz" aria-controls="clinicalQuiz" aria-selected="false" tabindex="-1" data-clinical-tab="quiz" data-es="Práctica del estudiante" data-en="Student practice">Práctica del estudiante</button>
+  </div>
+  <div class="clinical-panel" id="clinicalSounds" role="tabpanel" aria-labelledby="tabClinicalSounds">
+    <div class="clinical-toolbar"><label for="clinicalSearch" data-es="Buscar sonido, hallazgo o enfermedad" data-en="Search sound, finding or condition">Buscar sonido, hallazgo o enfermedad</label><input type="search" id="clinicalSearch" placeholder="Ej.: S3, estridor, coartación" data-es-placeholder="Ej.: S3, estridor, coartación" data-en-placeholder="E.g.: S3, stridor, coarctation"><div class="clinical-categories" id="clinicalCategories" role="group" aria-label="Categorías de sonidos" data-es-label="Categorías de sonidos" data-en-label="Sound categories"></div></div>
+    <div class="clinical-grid"><div class="clinical-browser"><div class="clinical-list-heading"><strong data-es="Biblioteca de sonidos" data-en="Sound library">Biblioteca de sonidos</strong><span id="clinicalCount" aria-live="polite"></span></div><div class="clinical-list" id="clinicalList" aria-label="Sonidos" data-es-label="Sonidos" data-en-label="Sounds"></div></div><article class="clinical-detail" id="clinicalDetail" aria-label="Significado y fuente" data-es-label="Significado y fuente" data-en-label="Meaning and source"></article></div>
+    <div class="clinical-player"><div><strong data-es="Reproductor local" data-en="Local player">Reproductor local</strong><p id="clinicalAudioStatus" role="status" aria-live="polite"></p></div><div class="clinical-player-actions"><button type="button" id="clinicalPlay" class="clinical-primary" data-es="Reproducir" data-en="Play">Reproducir</button><button type="button" id="clinicalStop" data-es="Detener" data-en="Stop" disabled>Detener</button><button type="button" id="clinicalDownload" data-es="Descargar WAV" data-en="Download WAV">Descargar WAV</button><label for="clinicalVolume"><span data-es="Volumen" data-en="Volume">Volumen</span><input type="range" id="clinicalVolume" min="0" max="1" step="0.05" value="0.6"></label><label class="clinical-check"><input type="checkbox" id="clinicalLoop"><span data-es="Repetir" data-en="Loop">Repetir</span></label></div><div class="clinical-maneuver hidden" id="clinicalManeuverWrap"><label for="clinicalManeuver" data-es="Maniobra" data-en="Maneuver">Maniobra</label><select id="clinicalManeuver"></select></div><audio id="clinicalAudio" controls preload="none" aria-label="Audio educativo sintetizado" data-es-label="Audio educativo sintetizado" data-en-label="Synthetic educational audio"></audio></div>
+  </div>
+  <div class="clinical-panel hidden" id="clinicalCases" role="tabpanel" aria-labelledby="tabClinicalCases">
+    <div class="clinical-toolbar clinical-case-toolbar"><label for="clinicalCaseSelect" data-es="Selecciona un caso" data-en="Select a case">Selecciona un caso</label><select id="clinicalCaseSelect"></select><label class="clinical-check"><input type="checkbox" id="clinicalCaseRare"><span data-es="Solo raros / poco frecuentes" data-en="Rare / less common only">Solo raros / poco frecuentes</span></label></div>
+    <div id="clinicalCaseDetail" class="clinical-case-detail"></div>
+    <div class="clinical-case-actions"><button type="button" id="clinicalApplyCase" class="clinical-primary" data-es="Aplicar al monitor" data-en="Apply to monitor">Aplicar al monitor</button><button type="button" id="clinicalCaseListen" data-es="Escuchar hallazgo" data-en="Listen to finding">Escuchar hallazgo</button></div>
+  </div>
+  <div class="clinical-panel hidden" id="clinicalQuiz" role="tabpanel" aria-labelledby="tabClinicalQuiz">
+    <div class="clinical-quiz-heading"><strong id="clinicalQuizProgress" aria-live="polite"></strong><button type="button" id="clinicalQuizRestart" data-es="Reiniciar práctica" data-en="Restart practice">Reiniciar práctica</button></div>
+    <div id="clinicalQuizQuestion"></div><div id="clinicalQuizOptions" class="clinical-quiz-options"></div><div id="clinicalQuizFeedback" class="clinical-feedback" role="status" aria-live="polite"></div><div id="clinicalQuizSources" class="clinical-sources"></div><div id="clinicalQuizResult" class="clinical-result hidden" aria-live="polite"></div>
+    <div class="clinical-quiz-actions"><button type="button" id="clinicalQuizListen" data-es="Escuchar pista" data-en="Listen to clue">Escuchar pista</button><button type="button" id="clinicalQuizNext" class="clinical-primary" data-es="Siguiente" data-en="Next" disabled>Siguiente</button></div>
+  </div>
+  <p id="clinicalStatus" class="clinical-status" role="status" aria-live="polite"></p>
+</section>
 </main>
 <footer class="site-footer" data-language-scope>
   <div><a class="footer-brand" href="#inicio">DART<span>.</span> <small>ECG SIMULATOR</small></a><p data-es="Formación, práctica y exploración. Sin datos de pacientes." data-en="Training, practice and exploration. No patient data.">Formación, práctica y exploración. Sin datos de pacientes.</p></div>
@@ -374,6 +400,8 @@
 
 <div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
+<script src="./js/clinical.js" id="clinicalScript" defer></script>
+<script src="./js/audio.js" id="audioScript" defer></script>
 <script src="./js/app.js" id="appScript" defer></script>
 </body>
 </html>

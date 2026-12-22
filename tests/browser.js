@@ -8,6 +8,7 @@ const acorn = require('acorn');
 const { createServer, createDualServer } = require('../tools/server');
 const { resolveBrowser, browserLibraries, browserArgs } = require('../tools/browser');
 const { ensureCertificates } = require('../tools/tls');
+const clinical = require('../js/clinical');
 
 const root = path.resolve(__dirname, '..');
 const app = fs.readFileSync(path.join(root, 'js', 'app.js'), 'utf8');
@@ -273,6 +274,68 @@ async function interactions(page) {
     await fallbackContext.close();
     console.log('✓ Alternativas para Canvas y pantalla completa no disponibles');
 
+    const clinicalPage = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+    clinicalPage.on('pageerror', error => errors.push(error.message));
+    await clinicalPage.goto(origin + '/index.html', { waitUntil: 'networkidle' });
+    await waitReady(clinicalPage);
+    await clinicalPage.locator('#btnLab').click();
+    assert.equal(await clinicalPage.locator('#clinicalList button').count(), 80);
+    assert.equal(await clinicalPage.locator('#clinicalCaseSelect option').count(), 16);
+    await clinicalPage.locator('#clinicalSearch').fill('coartacion');
+    assert.equal(await clinicalPage.locator('#clinicalList button').count(), 1);
+    await clinicalPage.locator('#clinicalList button').first().click();
+    assert.match(await clinicalPage.locator('#clinicalDetail').innerText(), /Coartación/);
+    await clinicalPage.locator('#clinicalPlay').click();
+    await clinicalPage.waitForFunction(() => document.getElementById('clinicalAudioStatus').textContent.includes('Reproduciendo'));
+    await clinicalPage.waitForFunction(() => { const audio = document.getElementById('clinicalAudio'); return audio.duration > 0 && !audio.paused && audio.currentTime > 0; });
+    await clinicalPage.locator('#clinicalStop').click();
+    assert.equal(await clinicalPage.locator('#clinicalAudio').evaluate(audio => audio.paused), true);
+    await clinicalPage.locator('#clinicalSearch').fill('');
+    for (const id of ['wheeze', 'bowel-normal', 'carotid-bruit', 'korotkoff-sequence', 'monitor-vf', 'egophony', 'silent-chest']) {
+      await clinicalPage.locator('#clinicalList button[data-sound="' + id + '"]').click();
+      await clinicalPage.locator('#clinicalPlay').click();
+      await clinicalPage.waitForFunction(id => { const audio = document.getElementById('clinicalAudio'); return audio.duration > 0 && !audio.paused && audio.currentTime > 0 && document.querySelector('#clinicalList button[data-sound="' + id + '"]').getAttribute('aria-pressed') === 'true'; }, id);
+      await clinicalPage.locator('#clinicalStop').click();
+    }
+    await clinicalPage.locator('#clinicalList button[data-sound="hocm"]').click();
+    assert.equal(await clinicalPage.locator('#clinicalManeuver').isVisible(), true);
+    await clinicalPage.locator('#clinicalManeuver').selectOption('valsalva');
+    const downloadEvent = clinicalPage.waitForEvent('download');
+    await clinicalPage.locator('#clinicalDownload').click();
+    const download = await downloadEvent; assert.equal(download.suggestedFilename(), 'dart-hocm-valsalva.wav');
+    assert.equal(fs.readFileSync(await download.path()).subarray(0, 4).toString(), 'RIFF');
+    await clinicalPage.locator('#tabClinicalCases').click();
+    await clinicalPage.locator('#clinicalCaseSelect').selectOption('coarctation');
+    assert.match(await clinicalPage.locator('#clinicalCaseDetail').innerText(), /104/);
+    assert.match(await clinicalPage.locator('#clinicalCaseDetail').innerText(), /68/);
+    await clinicalPage.locator('#clinicalApplyCase').click();
+    assert.equal(await clinicalPage.locator('#v-hr').textContent(), '88');
+    assert.equal(await clinicalPage.locator('#v-sys').textContent(), '172');
+    assert.match(await clinicalPage.locator('#clinicalStatus').innerText(), /Caso aplicado/);
+    await clinicalPage.locator('#clinicalCaseRare').check();
+    assert.equal(await clinicalPage.locator('#clinicalCaseSelect option').count(), 7);
+    await selectRhythm(clinicalPage, 'Ventricular Tachycardia');
+    assert.equal(await clinicalPage.locator('#v-sys').textContent(), '--');
+    assert.equal(await clinicalPage.locator('#v-spo2').textContent(), '--');
+    assert.equal(await clinicalPage.locator('#v-resp').textContent(), '0');
+    await clinicalPage.locator('#tabClinicalQuiz').click();
+    await clinicalPage.locator('#clinicalQuizOptions button').nth(clinical.quiz[0].correct).click();
+    assert.match(await clinicalPage.locator('#clinicalQuizFeedback').innerText(), /Correcto/);
+    await clinicalPage.locator('#clinicalQuizNext').click();
+    assert.match(await clinicalPage.locator('#clinicalQuizProgress').innerText(), /2 \/ 10/);
+    await clinicalPage.locator('[data-language="en"]').click();
+    assert.equal(await clinicalPage.locator('#tabClinicalSounds').textContent(), 'Sounds & meanings');
+    assert.match(await clinicalPage.locator('#clinicalQuizProgress').innerText(), /Question 2 \/ 10/);
+    await clinicalPage.locator('#tabClinicalSounds').click();
+    assert.equal(await clinicalPage.locator('#clinicalPlay').textContent(), 'Play');
+    for (const width of [320, 390, 768, 1280]) {
+      await clinicalPage.setViewportSize({ width, height: 900 });
+      await clinicalPage.locator('#laboratorio').scrollIntoViewIfNeeded();
+      const dimensions = await clinicalPage.locator('#laboratorio').evaluate(el => ({ scroll: el.scrollWidth, client: el.clientWidth, left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right }));
+      assert.ok(dimensions.scroll <= dimensions.client + 1 && dimensions.left >= -1 && dimensions.right <= width + 1, JSON.stringify({ width, dimensions }));
+    }
+    await clinicalPage.close();
+    console.log('✓ Laboratorio clínico: catálogo, audio real, WAV, casos, quiz y ES/EN');
     assert.deepEqual(errors, []);
   } finally {
     if (browser) await browser.close();
