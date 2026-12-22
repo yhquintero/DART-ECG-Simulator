@@ -254,7 +254,11 @@ async function interactions(page) {
     const privateResponse = await secureContext.request.get(secureOrigin + '/.tls/localhost-key.pem');
     assert.equal(privateResponse.status(), 404);
     await secureContext.close();
-    console.log('✓ HTTPS localhost: contexto seguro y CA pública sin exponer claves');
+    const untrustedContext = await browser.newContext();
+    const untrustedPage = await untrustedContext.newPage();
+    await assert.rejects(untrustedPage.goto(secureOrigin + '/standalone.html', { waitUntil: 'domcontentloaded' }), /ERR_CERT_AUTHORITY_INVALID/);
+    await untrustedContext.close();
+    console.log('✓ HTTPS localhost: contexto seguro, CA pública y rechazo de certificados no confiables');
 
     const fallbackContext = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await fallbackContext.addInitScript(() => {

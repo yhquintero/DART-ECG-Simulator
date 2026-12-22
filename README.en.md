@@ -39,13 +39,13 @@ Download [`standalone.html`](standalone.html) from GitHub using **Download raw f
 npm start
 ```
 
-Open **https://localhost:3000/**. The server generates a local EC P-256 CA and certificate with SANs `localhost`, `127.0.0.1` and `::1`. Local `http://localhost:3000/...` redirects to HTTPS on the same port; do not use `--http` for normal use. An EC key alone does not make a browser show a lock: the CA must be trusted. Run once:
+Open **https://localhost:3000/**. The server generates a local EC P-256 CA and certificate with SANs `localhost`, `127.0.0.1` and `::1`. Local `http://localhost:3000/...` redirects to HTTPS on the same port; do not use `--http` for normal use. In an interactive terminal, `npm start` offers to install the public CA and shows its SHA-256 fingerprint: press **Y** or Enter only if you recognize it. If there is no interactive terminal, or you prefer a separate step, run once:
 
 ```bash
 npm run trust
 ```
 
-On Windows, the portable ZIP also includes `Confiar-CA-Windows.bat`. The command installs only the public CA into the current user store (Windows `CurrentUser\Root`, macOS login keychain, Linux NSS if `certutil` is installed). Windows may show a security confirmation: accept only if you recognize this local CA and its SHA-256 fingerprint. Restart Chrome/Edge/Safari. Firefox may require manual import of `.tls/localhost-ca.pem`. Never share private keys.
+On Windows, the portable ZIP also includes `Confiar-CA-Windows.bat`. The command installs and verifies only the public CA in the current user store (Windows `CurrentUser\Root`, macOS login keychain, Linux NSS if `certutil` is installed). Windows may show a security confirmation: accept only if you recognize this local CA and its SHA-256 fingerprint. Close all Chrome/Edge/Safari windows and reopen HTTPS. Firefox may require manual import of `.tls/localhost-ca.pem`. Do not bypass the browser warning: a local CA cannot be publicly trusted on every machine. `npm run trust:check` verifies without modifying the store. Never share private keys.
 
 ```bash
 npm start -- --lan                     # add local network IPs
@@ -53,7 +53,8 @@ npm start -- --ip 192.168.1.25         # add a specific IP
 npm start -- --dns lab.example.local   # add a local DNS name
 npm start -- --cert-info               # show certificate metadata
 npm start -- --cert-renew              # renew the leaf certificate
-npm start -- --trust                   # install the public CA and start HTTPS
+npm start -- --trust                   # install/verify the public CA and start HTTPS
+npm start -- --no-trust                # skip the interactive offer; does not remove warnings
 npm start -- --http                    # preview/testing only; unencrypted, no redirect
 ```
 

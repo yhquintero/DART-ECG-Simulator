@@ -7,7 +7,7 @@ const http = require('node:http');
 const https = require('node:https');
 const crypto = require('node:crypto');
 const { ensureCertificates, certificateInfo, hostnames } = require('../tools/tls');
-const { createServer, createDualServer, argumentsFor, redirectHost } = require('../tools/server');
+const { createServer, createDualServer, argumentsFor, redirectHost, shouldOfferTrust } = require('../tools/server');
 
 function temporary(t) { const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'dart-security-')); t.after(() => fs.rmSync(directory, { recursive: true, force: true })); return directory; }
 function listen(server) { return new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', () => resolve(server.address().port)); }); }
@@ -51,7 +51,16 @@ test('custom DNS and IPs are included and invalid values are rejected', t => {
   const args = argumentsFor(['--lan', '--ip', '192.168.10.25', '--dns', 'aula.example.local', '--port', '3443']);
   assert.deepEqual(args.ips, ['192.168.10.25']); assert.deepEqual(args.dns, ['aula.example.local']); assert.equal(args.port, 3443); assert.equal(args.lan, true);
   assert.throws(() => argumentsFor(['--port', '0']), /Puerto/);
-  assert.equal(argumentsFor([]).http, false); assert.equal(argumentsFor(['--http']).http, true); assert.equal(argumentsFor(['--trust']).trust, true);
+  assert.equal(argumentsFor([]).http, false); assert.equal(argumentsFor(['--http']).http, true); assert.equal(argumentsFor(['--trust']).trust, true); assert.equal(argumentsFor(['--no-trust']).noTrust, true);
+  assert.throws(() => argumentsFor(['--trust', '--no-trust']), /no se pueden combinar/);
+});
+
+test('local CA setup is offered only in interactive HTTPS sessions', () => {
+  const tty = { isTTY: true };
+  assert.equal(shouldOfferTrust(argumentsFor([]), {}, tty, tty), true);
+  assert.equal(shouldOfferTrust(argumentsFor([]), { CI: 'true' }, tty, tty), false);
+  assert.equal(shouldOfferTrust(argumentsFor([]), {}, { isTTY: false }, tty), false);
+  for (const flag of ['--http', '--trust', '--no-trust', '--cert-init', '--cert-info', '--cert-renew']) assert.equal(shouldOfferTrust(argumentsFor([flag]), {}, tty, tty), false, flag);
 });
 
 test('static HTTP allowlist exposes only public assets and public CA', async t => {
