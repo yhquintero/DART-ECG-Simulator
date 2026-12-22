@@ -14,6 +14,6 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Cierra y vuelve a abrir Chrome o Edge. Luego ejecuta Iniciar-Windows.bat y abre https://localhost:3000/
+echo Cierra todas las ventanas de Chrome o Edge y vuelve a abrir https://localhost:3000/ despues de ejecutar Iniciar-Windows.bat.
 pause
 endlocal

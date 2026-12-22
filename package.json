@@ -11,6 +11,7 @@
     "export": "npm run build && node tools/export.js",
     "previews": "npm run build && node tools/previews.js",
     "trust": "node tools/trust.js",
+    "trust:check": "node tools/trust.js --check",
     "test:trust-browser": "node tests/trust-browser.js"
   },
   "devDependencies": {

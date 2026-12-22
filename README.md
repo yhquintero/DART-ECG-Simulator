@@ -55,13 +55,13 @@ Las capturas corresponden a la aplicación real; la imagen de portada es una ilu
 npm start
 ```
 
-Abre **https://localhost:3000/**. El servidor crea una CA local y un certificado EC P-256 con SAN `localhost`, `127.0.0.1` y `::1`. Si escribes `http://localhost:3000/standalone.html`, el servidor redirige al mismo puerto por HTTPS; no uses `--http` para la sesión normal. El tipo de clave no basta para mostrar el candado: el navegador también debe confiar en la CA. Ejecuta una vez:
+Abre **https://localhost:3000/**. El servidor crea una CA local y un certificado EC P-256 con SAN `localhost`, `127.0.0.1` y `::1`. Si escribes `http://localhost:3000/standalone.html`, el servidor redirige al mismo puerto por HTTPS; no uses `--http` para la sesión normal. En una terminal interactiva, `npm start` ofrece instalar la CA pública y muestra su huella SHA-256: pulsa **S** o Enter solo si la reconoces. Si no hay terminal interactiva, o prefieres hacerlo por separado, ejecuta una vez:
 
 ```bash
 npm run trust
 ```
 
-En Windows puedes usar `Confiar-CA-Windows.bat` en el ZIP. El comando instala **solo el certificado público** en el almacén del usuario (Windows: `CurrentUser\Root`; macOS: llavero de inicio de sesión; Linux: NSS si `certutil` está instalado). Windows puede mostrar un aviso de seguridad: acepta solo si reconoces esta CA local y su huella SHA-256. Reinicia Chrome/Edge/Safari y vuelve a abrir HTTPS. Firefox puede requerir importación manual de `.tls/localhost-ca.pem`. Las claves privadas nunca se incluyen en Git ni en el paquete portátil.
+En Windows puedes usar `Confiar-CA-Windows.bat` en el ZIP. El comando instala y verifica **solo el certificado público** en el almacén del usuario (Windows: `CurrentUser\Root`; macOS: llavero de inicio de sesión; Linux: NSS si `certutil` está instalado). Windows puede mostrar un aviso de seguridad: acepta solo si reconoces esta CA local y su huella SHA-256. Cierra todas las ventanas de Chrome/Edge/Safari y vuelve a abrir HTTPS. Firefox puede requerir importación manual de `.tls/localhost-ca.pem`. No pulses «Avanzado / Continuar» ni ignores la advertencia: una CA local no puede ser de confianza pública en todos los equipos. `npm run trust:check` comprueba la instalación sin modificarla. Las claves privadas nunca se incluyen en Git ni en el paquete portátil.
 
 ```bash
 npm start -- --lan                        # añade las IP locales al certificado
@@ -69,7 +69,8 @@ npm start -- --ip 192.168.1.25            # añade una IP específica
 npm start -- --dns aula.ejemplo.local     # añade un nombre DNS local
 npm start -- --cert-info                  # muestra la CA y el certificado
 npm start -- --cert-renew                 # renueva el certificado del servidor
-npm start -- --trust                      # instala la CA pública y arranca HTTPS
+npm start -- --trust                      # instala/verifica la CA pública y arranca HTTPS
+npm start -- --no-trust                   # omite la oferta interactiva; no elimina el aviso
 npm start -- --http                       # solo pruebas/vista previa; sin cifrado ni redirección
 ```
 

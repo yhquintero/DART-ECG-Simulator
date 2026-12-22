@@ -7,7 +7,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo Para el candado HTTPS, ejecuta Confiar-CA-Windows.bat una vez y reinicia Chrome o Edge.
+echo Al iniciar se ofrecera instalar la CA local para HTTPS. Acepta solo si reconoces su huella SHA-256; si no aparece, ejecuta Confiar-CA-Windows.bat.
 node tools/server.js %*
 if errorlevel 1 pause
 endlocal

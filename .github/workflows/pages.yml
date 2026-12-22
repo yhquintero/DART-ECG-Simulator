@@ -61,6 +61,8 @@ jobs:
         run: npm start -- --cert-init
       - name: Instalar la CA de prueba en el almacén de máquina del runner desechable
         run: certutil.exe -addstore -f Root .tls\localhost-ca.cer
+      - name: Verificar que el almacén reconoce la CA exacta
+        run: npm run trust:check
       - name: Comprobar el candado real de Chrome/Edge sin ignorar TLS
         env:
           DART_TEST_TRUST_SCOPE: machine

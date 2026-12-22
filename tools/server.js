@@ -4,7 +4,7 @@ const net = require('node:net');
 const fs = require('node:fs');
 const path = require('node:path');
 const { ensureCertificates, certificateInfo } = require('./tls');
-const { trustCertificate } = require('./trust');
+const { trustCertificate, trustStatus } = require('./trust');
 
 const root = path.resolve(__dirname, '..');
 const mime = {
@@ -92,13 +92,14 @@ function createDualServer(options = {}) {
 }
 
 function argumentsFor(argv) {
-  const result = { dns: [], ips: [], host: process.env.HOST || '0.0.0.0', port: Number(process.env.PORT) || 3000, basePath: process.env.BASE_PATH || '/', http: false, lan: false, renew: false, renewCa: false, info: false, init: false, trust: false };
+  const result = { dns: [], ips: [], host: process.env.HOST || '0.0.0.0', port: Number(process.env.PORT) || 3000, basePath: process.env.BASE_PATH || '/', http: false, lan: false, renew: false, renewCa: false, info: false, init: false, trust: false, noTrust: false };
   for (let index = 0; index < argv.length; index++) {
     const argument = argv[index];
     if (argument === '--http') result.http = true;
     else if (argument === '--https') result.http = false;
     else if (argument === '--lan') result.lan = true;
     else if (argument === '--trust') result.trust = true;
+    else if (argument === '--no-trust') result.noTrust = true;
     else if (argument === '--renew-cert' || argument === '--cert-renew') result.renew = true;
     else if (argument === '--renew-ca') { result.renewCa = true; result.renew = true; }
     else if (argument === '--cert-info') result.info = true;
@@ -116,20 +117,46 @@ function argumentsFor(argv) {
     else throw new Error('Opción desconocida: ' + argument);
   }
   if (!Number.isInteger(result.port) || result.port < 1 || result.port > 65535) throw new Error('Puerto no válido (1–65535).');
+  if (result.trust && result.noTrust) throw new Error('--trust y --no-trust no se pueden combinar.');
   return result;
+}
+
+function shouldOfferTrust(options, env = process.env, input = process.stdin, output = process.stdout) {
+  return !!(input && input.isTTY && output && output.isTTY && !env.CI && !options.http && !options.trust && !options.noTrust && !options.info && !options.init && !options.renew && !options.renewCa);
+}
+function installLocalTrust(directory, tls) {
+  console.log('Huella SHA-256 de la CA pública: ' + tls.ca.fingerprint256);
+  if (process.platform === 'win32') console.log('Windows puede mostrar un aviso de seguridad. Acepta solo si reconoces esta CA local y su huella.');
+  try {
+    const trusted = trustCertificate({ directory, certificates: tls, checkExisting: true, verify: true });
+    console.log(trusted.alreadyTrusted ? 'CA ya confiable en el almacén ' + trusted.scope + ' (' + trusted.platform + ').' : 'CA pública instalada y verificada en el almacén del usuario (' + trusted.platform + ').');
+    console.log('Cierra todas las ventanas de Chrome/Edge/Safari y vuelve a abrir HTTPS. No ignores la advertencia del navegador.');
+    return true;
+  } catch (error) { console.error('No se pudo instalar o verificar la CA: ' + error.message); return false; }
+}
+function offerLocalTrust(directory, tls) {
+  const status = trustStatus({ directory, certificates: tls });
+  if (status.trusted) { console.log('CA ya confiable en el almacén ' + status.scope + ' (' + status.platform + ').'); return; }
+  if (!status.available && status.platform === 'linux') { console.log('No se encontró certutil. Instala libnss3-tools (Debian/Ubuntu) o nss-tools (Fedora) y ejecuta npm run trust.'); return; }
+  console.log('HTTPS usa una CA local. Para eliminar «No seguro», instálala solo si reconoces su huella.');
+  console.log('Huella SHA-256 de la CA pública: ' + tls.ca.fingerprint256);
+  const readline = require('node:readline');
+  const prompt = readline.createInterface({ input: process.stdin, output: process.stdout });
+  prompt.question('¿Instalar la CA pública en tu usuario para confiar en HTTPS? [S/n] ', answer => {
+    prompt.close();
+    if (/^(n|no)$/i.test(String(answer || '').trim())) console.log('No se instaló la CA. Puedes ejecutar npm run trust más tarde; no ignores la advertencia del navegador.');
+    else installLocalTrust(directory, tls);
+  });
 }
 
 function main(argv = process.argv.slice(2)) {
   const options = argumentsFor(argv);
-  if (options.help) { console.log('npm start [-- --http|--lan|--trust|--ip IP|--dns NOMBRE|--port PUERTO|--host HOST|--base-path RUTA]\nnpm start -- --cert-init | --cert-info | --cert-renew\nnpm run trust'); return; }
+  if (options.help) { console.log('npm start [-- --http|--lan|--trust|--no-trust|--ip IP|--dns NOMBRE|--port PUERTO|--host HOST|--base-path RUTA]\nnpm start -- --cert-init | --cert-info | --cert-renew\nnpm run trust | npm run trust:check'); return; }
   const directory = process.env.TLS_DIR || path.join(root, '.tls');
   const tls = options.http ? null : ensureCertificates({ directory, dns: options.dns, ips: options.ips, lan: options.lan, renew: options.renew, renewCa: options.renewCa });
   if (options.trust) {
     if (!tls) throw new Error('--trust requiere HTTPS.');
-    console.log('Huella SHA-256 de la CA pública: ' + tls.ca.fingerprint256);
-    if (process.platform === 'win32') console.log('Windows puede mostrar un aviso de seguridad. Acepta solo si reconoces esta CA local y su huella.');
-    try { const trusted = trustCertificate({ directory, certificates: tls }); console.log('CA pública instalada en el almacén del usuario (' + trusted.platform + '). Reinicia el navegador.'); }
-    catch (error) { console.error('No se pudo instalar la CA: ' + error.message); }
+    if (!installLocalTrust(directory, tls)) throw new Error('HTTPS no se inició porque la confianza no se pudo verificar. Usa npm start -- --no-trust solo si comprendes el aviso del navegador.');
   }
   if (options.info || options.init || options.renew || options.renewCa) {
     if (!tls) throw new Error('Las opciones de certificados requieren HTTPS.');
@@ -137,14 +164,16 @@ function main(argv = process.argv.slice(2)) {
   }
   const base = normalizeBase(options.basePath);
   const server = tls ? createDualServer({ basePath: base, tlsDirectory: directory, tls }) : createServer({ basePath: base, tlsDirectory: directory });
-  server.on('error', error => { if (error.code === 'EADDRINUSE') console.error('El puerto ' + options.port + ' ya está en uso. Cierra el proceso que lo ocupa (por ejemplo, un servidor HTTP anterior) o usa --port OTRO_PUERTO.'); else console.error(error.message); process.exitCode = 1; });
+  server.on('error', error => { if (error.code === 'EADDRINUSE') console.error('El puerto ' + options.port + ' ya está ocupado. Puede ser un servidor HTTP anterior: ciérralo antes de abrir localhost o usa npm start -- --port ' + (options.port < 65535 ? options.port + 1 : 3001) + '. No uses el servidor anterior.'); else console.error(error.message); process.exitCode = 1; });
   server.listen(options.port, options.host, () => {
     console.log('DART ECG disponible en ' + (tls ? 'https' : 'http') + '://localhost:' + options.port + (base ? base + '/' : '/'));
-    if (tls) console.log('HTTP local redirige a HTTPS en el mismo puerto. Para el candado: npm run trust (o Confiar-CA-Windows.bat en el ZIP); luego reinicia el navegador.');
+    if (tls) console.log('HTTP local redirige a HTTPS en el mismo puerto. La CA local debe estar instalada en el equipo donde se abre el navegador.');
     if (tls) console.log('CA pública: ' + (base || '') + '/.tls/localhost-ca.pem (Windows: /.tls/localhost-ca.cer). Nunca compartas las claves privadas.');
-    if (options.http) console.log('HTTP explícito: sin cifrado; úsalo solo para pruebas locales o entornos de vista previa.');
+    if (tls && shouldOfferTrust(options)) offerLocalTrust(directory, tls);
+    else if (tls && !options.trust && !options.noTrust) console.log('Entorno no interactivo: ejecuta npm run trust en tu equipo y reinicia todas las ventanas del navegador. La vista previa externa usa el HTTPS del proxy.');
+    if (options.http) console.log('HTTP explícito: sin cifrado y «No seguro» en localhost; úsalo solo para pruebas o vistas previas, nunca para acceso normal.');
   });
 }
 
 if (require.main === module) { try { main(); } catch (error) { console.error(error.message); process.exitCode = 1; } }
-module.exports = { createServer, createDualServer, argumentsFor, main, normalizeBase, redirectHost };
+module.exports = { createServer, createDualServer, argumentsFor, main, normalizeBase, redirectHost, shouldOfferTrust };
